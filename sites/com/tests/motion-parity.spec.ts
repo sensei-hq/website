@@ -1,3 +1,4 @@
+import { writeFileSync } from 'node:fs';
 import { test, expect, type Browser, type Page } from '@playwright/test';
 import { PNG } from 'pngjs';
 import pixelmatch from 'pixelmatch';
@@ -59,9 +60,9 @@ async function settledShot(page: Page) {
   return prev;
 }
 
-const diffPixels = (a: Buffer, b: Buffer) => {
+const diffPixels = (a: Buffer, b: Buffer, out?: PNG) => {
   const p1 = PNG.sync.read(a), p2 = PNG.sync.read(b);
-  return pixelmatch(p1.data, p2.data, null, p1.width, p1.height, { threshold: THRESHOLD });
+  return pixelmatch(p1.data, p2.data, out?.data ?? null, p1.width, p1.height, { threshold: THRESHOLD });
 };
 
 for (const slug of CONVERTED) {
@@ -70,9 +71,23 @@ for (const slug of CONVERTED) {
       const fromJs = await shoot(browser, slug, o, 'js');
       const fromJson = await shoot(browser, slug, o, 'json');
       expect(fromJson.samples.map((s) => s.t)).toEqual(fromJs.samples.map((s) => s.t));
-      fromJson.shots.forEach((shot, i) => {
-        expect(diffPixels(shot, fromJs.shots[i]), `${fromJson.samples[i].id} at ${fromJson.samples[i].t.toFixed(2)}s`).toBeLessThanOrEqual(MAX_DIFF_PIXELS);
-      });
+      for (const [i, shot] of fromJson.shots.entries()) {
+        const label = `${fromJson.samples[i].id} at ${fromJson.samples[i].t.toFixed(2)}s`;
+        const { width, height } = PNG.sync.read(shot);
+        const diff = new PNG({ width, height });
+        const n = diffPixels(shot, fromJs.shots[i], diff);
+        // A failing frame keeps its evidence as files in test-results (CI uploads it): both renders and the diff.
+        // (An attachment with a body lives only in the report, which CI does not keep.)
+        if (n > MAX_DIFF_PIXELS) {
+          const name = label.replace(/[^\w.]+/g, '-');
+          for (const [kind, png] of [['js', fromJs.shots[i]], ['json', shot], ['diff', PNG.sync.write(diff)]] as const) {
+            const path = test.info().outputPath(`${name}-${kind}.png`);
+            writeFileSync(path, png);
+            await test.info().attach(`${label} ${kind}`, { path, contentType: 'image/png' });
+          }
+        }
+        expect(n, label).toBeLessThanOrEqual(MAX_DIFF_PIXELS);
+      }
     });
   }
 }
