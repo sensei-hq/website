@@ -1,3 +1,4 @@
+import { writeFileSync } from 'node:fs';
 import { test, expect, type Browser, type Page } from '@playwright/test';
 import { PNG } from 'pngjs';
 import pixelmatch from 'pixelmatch';
@@ -75,11 +76,15 @@ for (const slug of CONVERTED) {
         const { width, height } = PNG.sync.read(shot);
         const diff = new PNG({ width, height });
         const n = diffPixels(shot, fromJs.shots[i], diff);
-        // A failing frame keeps its evidence (CI uploads test-results): both renders and the diff.
+        // A failing frame keeps its evidence as files in test-results (CI uploads it): both renders and the diff.
+        // (An attachment with a body lives only in the report, which CI does not keep.)
         if (n > MAX_DIFF_PIXELS) {
-          await test.info().attach(`${label} js`, { body: fromJs.shots[i], contentType: 'image/png' });
-          await test.info().attach(`${label} json`, { body: shot, contentType: 'image/png' });
-          await test.info().attach(`${label} diff`, { body: PNG.sync.write(diff), contentType: 'image/png' });
+          const name = label.replace(/[^\w.]+/g, '-');
+          for (const [kind, png] of [['js', fromJs.shots[i]], ['json', shot], ['diff', PNG.sync.write(diff)]] as const) {
+            const path = test.info().outputPath(`${name}-${kind}.png`);
+            writeFileSync(path, png);
+            await test.info().attach(`${label} ${kind}`, { path, contentType: 'image/png' });
+          }
         }
         expect(n, label).toBeLessThanOrEqual(MAX_DIFF_PIXELS);
       }
