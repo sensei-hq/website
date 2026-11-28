@@ -18,9 +18,24 @@
   const image = $derived(articleImage(site, a));
   const productName = $derived(PRODUCT_NAMES[a.product]);
   const home = $derived(site.productHome[a.product]);
+  const href = (h: string) => (h.startsWith('/') ? base + h : h);
+  // Links the posting desk recorded after this page was built (the catalog). Without one the page just shows none.
+  let posted = $state<Record<string, string>>({});
+  // Per article: the page component stays mounted when navigating from one article to the next.
+  $effect(() => {
+    const slug = a.slug;
+    posted = {};
+    if (!site.catalog || a.social?.youtube) return;
+    let current = true;
+    fetch(href(site.catalog))
+      .then((r) => (r.ok ? r.json() : {}))
+      .then((all: Record<string, Record<string, string>>) => { if (current) posted = all[slug] ?? {}; })
+      .catch(() => {});
+    return () => { current = false; };
+  });
   const posts = $derived(
     [
-      ['Watch on YouTube', a.social?.youtube ?? (a.youtube ? `https://www.youtube.com/watch?v=${a.youtube}` : '')],
+      ['Watch on YouTube', a.social?.youtube || posted.youtube || (a.youtube ? `https://www.youtube.com/watch?v=${a.youtube}` : '')],
       ['See it on Instagram', a.social?.instagram ?? ''],
       ['Discuss on X', a.social?.x ?? ''],
     ].filter(([, h]) => h)
@@ -28,7 +43,6 @@
   const shareX = $derived(`https://x.com/intent/post?text=${encodeURIComponent(a.title)}&url=${encodeURIComponent(url)}`);
   const shareLinkedIn = $derived(`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}`);
   const date = $derived(new Date(a.date + 'T12:00:00Z').toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' }));
-  const href = (h: string) => (h.startsWith('/') ? base + h : h);
   // Shared film-level state for the player and its figures: captions follow anywhere, and sound stays
   // per player (sharing it would sound every figure with the film). The voice cut reaches the figures
   // only under review, where takes are checked scene by scene; on the article the film carries the VO

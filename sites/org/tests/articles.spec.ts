@@ -67,6 +67,14 @@ test.describe('articles on sensei-hq.org', () => {
     await take;
   });
 
+  test('an article links its YouTube video from the catalog on sensei-hq.com', async ({ page }) => {
+    // The posting desk records each upload in the catalog (D1 on sensei-hq.com); the prebuilt article reads it.
+    await page.route('https://sensei-hq.com/api/catalog', (r) =>
+      r.fulfill({ json: { 'forms-from-a-schema': { youtube: 'https://www.youtube.com/shorts/FROMCAT' } }, headers: { 'access-control-allow-origin': '*' } }));
+    await page.goto('/articles/forms-from-a-schema');
+    await expect(page.getByRole('link', { name: /Watch on YouTube/ })).toHaveAttribute('href', 'https://www.youtube.com/shorts/FROMCAT');
+  });
+
   test('the playing stage fills its box edge-to-edge', async ({ page }) => {
     await page.goto('/articles/schema-as-code');
     await page.waitForLoadState('networkidle');
