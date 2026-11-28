@@ -26,6 +26,9 @@ export interface ArticlesSite {
   elsewhere?: { text: string; label: string; href: string };
   /** Legacy URLs of articles that moved to the other site answer with a 301 there (sensei-hq.com only). */
   redirectMoved: boolean;
+  /** Where each live article has been posted ({ slug: { youtube: url } }), read in the browser: the posting desk's
+   *  catalog on sensei-hq.com (/api/catalog). A video published from /admin shows on the article without a rebuild. */
+  catalog?: string;
 }
 
 /** The site's link-preview fallback image. */

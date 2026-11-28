@@ -22,4 +22,5 @@ export const ARTICLES_SITE: ArticlesSite = {
   productHome: { sensei: '/sensei' },
   elsewhere: { text: 'Writing about our open-source libraries lives at', label: 'sensei-hq.org/articles', href: 'https://sensei-hq.org/articles' },
   redirectMoved: true,
+  catalog: '/api/catalog',
 };

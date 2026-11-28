@@ -122,3 +122,18 @@ test.describe('Articles at /articles', () => {
     expect(takes).toHaveLength(0);
   });
 });
+
+test.describe('YouTube links from the catalog', () => {
+  test('an article links its video once the catalog has it', async ({ page }) => {
+    await page.route('**/api/catalog', (r) => r.fulfill({ json: { 'ai-security-essentials': { youtube: 'https://www.youtube.com/watch?v=FROMCAT' } } }));
+    await page.goto('/articles/ai-security-essentials');
+    await expect(page.getByRole('link', { name: /Watch on YouTube/ })).toHaveAttribute('href', 'https://www.youtube.com/watch?v=FROMCAT');
+  });
+
+  test('an article without a catalog entry shows no YouTube link', async ({ page }) => {
+    await page.route('**/api/catalog', (r) => r.fulfill({ json: {} }));
+    await page.goto('/articles/ai-security-essentials');
+    await page.waitForLoadState('networkidle');
+    await expect(page.getByRole('link', { name: /Watch on YouTube/ })).toHaveCount(0);
+  });
+});
