@@ -1,40 +1,35 @@
-# Checkpoint: narration PR #10 waiting on GitHub Actions billing
+# Checkpoint: catalog + YouTube publish from /admin (PR #22)
 
 ## Slice
-.com / .org split (#4) — plan docs/plan/site-split.md.
+Publish desk (docs/plan/publish-desk.md on feat/publish-desk), owner-agreed 2026-11-28: a D1 catalog of where each
+article is posted, /admin/catalog with Publish, both sites read /api/catalog.
 
 ## Done
-- Live 2026-11-26 (#6 → develop, #7 → main, cfe1f39): sensei-hq.com company
-  home, /sensei + /torii mini-sites, pricing, shared @site/* packages, articles
-  split (library articles 301 → .org). Verified in production.
-- sensei-hq.org → Pages `sensei-hq-org` (Squarespace records replaced, owner
-  OK; old values in docs/dns-sensei-hq-org-squarespace.md). www 301 → apex
-  (zone redirect rule). Pages domain status "pending" until its cert flips.
-- Media: private `sensei-posting` (MEDIA), public `sensei-hq-media` on
-  media.sensei-hq.com/.org, both ENAM. Posting desk works again since deploy.
-- CI fixed: films/-dependent tests skip without films/; chromium installed for
-  the sites' pinned Playwright; @site/articles unit tests; parity ≤100 px.
-- Live (#8 → develop, #9 → main, 6f9de01): sensei-hq.org/projects/<lib> from
-  READMEs, licence + contribute links, cross-links. Org profile links them.
-
-- PR #10 (feat/voice): takes for 14 published films (78) uploaded to
-  sensei-hq-media voice/<film>/take-NN.mp3; prod player reads them. The 3
-  wide films speak; the 11 library shorts need fitting (no voice cues).
-  Local: check/unit/scripts/build/e2e all 0. CI blocked: Actions billing.
+- #21 merged: article films with a cover show only the toolbar's play.
+- #20 merged: a failing parity frame writes js/json/diff PNGs to test-results (CI keeps them). The 221 px
+  "close at 42.54s" portrait failure is intermittent (#20's own run passed).
+- YouTube keys set by owner as `website` Pages secrets. No GitHub contents token needed any more.
+- PR #22 (feat/catalog): migration 0003 `catalog` view over posts (+ the hand-uploaded d8CqyKoBFto),
+  /admin/catalog (all 41 articles, ✓ link / Review and publish / not staged), publish from the worker
+  (sha check, approve, R2 → YouTube resumable, captions, thumbnail), public /api/catalog, article pages fetch it.
+  Local: check, unit, scripts, build green; catalog e2e green on both sites.
+- Local only (gitignored): films/tools/short_build.py (+ test): retime build copy, render dark, build with VO.
 
 ## Remain
-0. Owner: fix Actions billing → CI on #10 → merge → release to main.
-   Then: design the review/approve/publish desk (owner ask 2026-11-26).
-1. Library repos (Phase E): homepage/README links → .org.
-2. Phase D items (request-access, analytics, deploy hooks for both sites).
-3. Sensei #539/#540 (owner); #541 live check after daemon install. #5 post.yml.
+1. CI on #22 → merge → release PR #18 (develop→main) → `bunx wrangler d1 migrations apply sensei-site --remote`.
+2. Render dark + VO for the 16 live articles (13 Shorts via short_build.py, 3 films via render.py + build.py).
+3. Stage them: needs a stager Access service token in films/.env (STAGER_CLIENT_ID/SECRET) and in
+   STAGER_CLIENT_IDS on the site. Owner decision pending.
+4. Add D4 (dark renders) and the catalog decision to docs/plan/publish-desk.md.
+5. Phase E (library READMEs → .org); Phase D; Sensei #539/#540/#541.
 
 ## Next command
-gh pr checks 10 (after billing fix), then gh pr merge 10 --merge.
+gh pr checks 22, then gh pr merge 22 --merge.
 
 ## Open questions
+- Stager service token: create it (Cloudflare API) or owner makes it?
 - Same tier prices for Sensei and Torii?
 
 ## Known broken
-- post.yml (#5). films/tools edits local-only (gitignored). qlty out of minutes.
-- Film title card: on phones the play button overlaps the title (pre-existing).
+- motion-parity portrait frame flakes on CI (evidence now kept). qlty out of minutes.
+- /admin's main plan is empty until pieces are scheduled; the catalog is the full list.
