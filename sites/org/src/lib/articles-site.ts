@@ -17,4 +17,5 @@ export const ARTICLES_SITE: ArticlesSite = {
   productHome: Object.fromEntries(libraryList().map((l) => [l.id, l.href])),
   elsewhere: { text: 'Articles about Sensei, and on working with AI, live at', label: 'sensei-hq.com/articles', href: 'https://sensei-hq.com/articles' },
   redirectMoved: false,
+  catalog: 'https://sensei-hq.com/api/catalog',
 };

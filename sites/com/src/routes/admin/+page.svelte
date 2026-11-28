@@ -26,7 +26,7 @@
       <p class="mono eyebrow">Admin · posting</p>
       <h1 class="display">Posting desk</h1>
     </div>
-    <div class="who mono">{data.who} · today {fmt(data.today)}</div>
+    <div class="who mono"><a href="/admin/catalog">Catalog: every article and its YouTube link →</a><br />{data.who} · today {fmt(data.today)}</div>
   </header>
 
   {#if !data.ready}<p class="warn">No database is bound (DB). See docs/posting.md, step 2.</p>{/if}

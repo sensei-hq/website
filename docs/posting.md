@@ -50,7 +50,7 @@ Run these from `sites/com` (where `wrangler.jsonc` and `migrations/` live since 
 ```sh
 bunx wrangler login
 bunx wrangler d1 create sensei-site                 # copy the database_id into wrangler.jsonc
-bunx wrangler d1 migrations apply sensei-site --remote   # 0001 posting, 0002 planning (run again after new migrations)
+bunx wrangler d1 migrations apply sensei-site --remote   # 0001 posting, 0002 planning, 0003 catalog (run again after new migrations)
 bunx wrangler r2 bucket create sensei-posting --location enam   # private: leave public access off
 ```
 
@@ -147,6 +147,19 @@ Until `POST_MODE` exists the scheduled job is skipped (not failed); with it set 
   waits for the rebuilt site: nothing is posted for an article the site has not published yet.
 - **Motion requests**: *Ask Muse to generate / edit the motion* adds a request with your notes; Muse sees it with
   `stage.py requests`, does the work on the Mac, renders, restages, and answers in the thread (`stage.py reply`).
+
+## The catalog and publishing to YouTube from /admin
+
+`/admin/catalog` lists every article of both sites with its YouTube state: **✓ On YouTube** (opens the video),
+**Review and publish** (a video is staged: watch it, check the title and description, publish), or **not staged**.
+Publishing runs in the site's worker: it approves exactly the staged content, streams the video from the private
+bucket to YouTube (public), then sends the captions and thumbnail when they were staged. The keys are Pages secrets
+on the `website` project (`YT_CLIENT_ID`, `YT_CLIENT_SECRET`, `YT_REFRESH_TOKEN`); .org needs none.
+
+The record is D1's `catalog` view (migrations/0003_catalog.sql): each article's latest successful post per channel,
+read from `posts`. `GET /api/catalog` (public) returns the links of live articles as `{ slug: { youtube: url } }`;
+the article pages of both sites read it in the browser, so a published video shows on its article without a rebuild.
+A link written in index.json (`social.youtube`) still wins.
 
 ## Every day
 
