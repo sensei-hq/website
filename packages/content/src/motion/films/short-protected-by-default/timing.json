@@ -1,0 +1,20 @@
+{
+  "scenes": {
+    "hook": {
+      "voice": 0.6
+    },
+    "open-door": {
+      "voice": 0.6
+    },
+    "flip-default": {
+      "voice": 0.6,
+      "dur": 6.7
+    },
+    "fails-closed": {
+      "voice": 0.6
+    },
+    "close": {
+      "voice": 0.6
+    }
+  }
+}
