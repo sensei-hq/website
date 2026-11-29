@@ -70,5 +70,8 @@
       "dur": 5.5,
       "desc": "Assistants unregister and rejoin, the controller hands over, then the Sensei Relay end card."
     }
-  ]
+  ],
+  "cover": {
+    "scene": "handover"
+  }
 }
