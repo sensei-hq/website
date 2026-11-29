@@ -48,6 +48,6 @@
     position: relative;
     width: 100%;
     overflow: hidden;
-    background: #f3f0e9;
+    background: var(--paper, #f3f0e9); /* shows until the cover draws; follows light and dark */
   }
 </style>

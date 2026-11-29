@@ -120,7 +120,9 @@
 
 <style>
   :global(body) { margin: 0; }
-  .shell { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; background: #e9e5dc; color: #48413d; }
+  /* the site's paper, a shade deeper, so the frame follows light and dark (the film itself does) */
+  .shell { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center;
+    background: color-mix(in srgb, var(--ink, #48413d) 7%, var(--paper, #f3f0e9)); color: var(--ink, #48413d); }
   .shell.capture { align-items: flex-start; justify-content: flex-start; background: var(--bg); }
   .player { display: flex; flex-direction: column; align-items: center; gap: 18px; --emk-accent: #c25237; }
   .player > :global(.emk-bar) { width: 100%; box-sizing: border-box; }
