@@ -21,5 +21,8 @@
 		"test:scripts": "cd scripts && python3 -m unittest discover -s tests",
 		"publish:youtube": "films/.venv/bin/python films/tools/publish.py youtube",
 		"publish:instagram": "films/.venv/bin/python films/tools/publish.py instagram"
+	},
+	"devDependencies": {
+		"@senseihq/emaki-cli": "0.10.0"
 	}
 }

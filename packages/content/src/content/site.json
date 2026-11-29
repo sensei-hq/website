@@ -1,0 +1,7 @@
+{
+  "name": "Sensei HQ",
+  "url": "https://sensei-hq.com",
+  "timeZone": "America/Chicago",
+  "locales": ["en"],
+  "defaultLocale": "en"
+}

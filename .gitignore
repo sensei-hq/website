@@ -20,3 +20,6 @@ vite.config.ts.timestamp-*
 # Film masters, voiceover takes and renders (large; published on YouTube, not in git)
 /films
 __pycache__/
+
+# emaki-cli production: takes, renders, contact sheets, finished videos (never committed)
+/production/
