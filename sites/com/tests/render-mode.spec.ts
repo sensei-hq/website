@@ -1,6 +1,6 @@
 import { test, expect, type Page } from '@playwright/test';
 
-// Owner, 2026-11-28: postable videos render dark ("dark feels better for yt"). render.py captures /show/<film>?capture=1,
+// Owner, 2026-11-28: postable videos render dark ("dark feels better for yt"). emaki render captures /show/<film>?capture=1,
 // which draws light by default (so a render never depends on the machine); ?mode=dark|light picks the look.
 const FILM = 'sensei-relay';
 

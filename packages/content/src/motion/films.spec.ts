@@ -17,9 +17,9 @@ const jsonScenes = import.meta.glob<SceneSpec>('./films/*/scene-*.json', { eager
 
 // Recorded voiceover takes for stop-repeating-yourself, in seconds, rounded UP to 0.1 s from the
 // ElevenLabs takes measured 2026-11-14 (Jeremy, eleven_v4). The build starts each take LEAD s into
-// its scene and needs TAIL s after it (films/tools/build.py); a scene shorter than LEAD + take +
+// its scene and needs TAIL s after it (emaki build: lead/tail); a scene shorter than LEAD + take +
 // TAIL freezes its last frame to fit. If the takes are ever regenerated, re-measure with
-// `build.py <slug> --check`, update these, and re-sync films/<slug>/film.json.
+// `bunx emaki build <slug> --check` and update these.
 const LEAD = 0.6;
 const TAIL = 1.2;
 const TAKES: Record<string, number> = {
@@ -103,8 +103,8 @@ describe('motion films', () => {
     expect(timeline(f).duration).toBeCloseTo(82, 6);
   });
 
-  // Running totals after fit.py stretches each scene to its recorded take (LEAD + take + TAIL).
-  // Measured 2026-11-15; regenerating takes changes these (run fit.py, update, re-render).
+  // Running totals after `emaki fit` stretches each scene to its recorded take (LEAD + take + TAIL).
+  // Measured 2026-11-15; regenerating takes changes these (run `emaki fit`, update, re-render).
   it('runs each film long enough for its recorded takes', () => {
     const expected: Record<string, number> = {
       'stop-repeating-yourself': 82,

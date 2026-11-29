@@ -17,9 +17,12 @@
 		"check": "bun run --filter '*' check",
 		"test:unit": "bun run --filter '*' test:unit",
 		"test:e2e": "bun run --filter './sites/*' test:e2e",
-		"test:tools": "cd films/tools && python3 -m unittest discover -s tests",
 		"test:scripts": "cd scripts && python3 -m unittest discover -s tests",
-		"publish:youtube": "films/.venv/bin/python films/tools/publish.py youtube",
-		"publish:instagram": "films/.venv/bin/python films/tools/publish.py instagram"
+		"publish:youtube": "emaki publish youtube",
+		"publish:instagram": "emaki publish instagram"
+	},
+	"devDependencies": {
+		"@senseihq/emaki-cli": "0.12.0",
+		"playwright": "1.65.0"
 	}
 }

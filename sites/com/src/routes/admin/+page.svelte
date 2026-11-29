@@ -75,7 +75,7 @@
               {#if c.last && c.last.status !== 'posted'}<p class="meta mono">last run: {c.last.status}{c.last.detail ? ` · ${c.last.detail}` : ''}</p>{/if}
               {#if c.url}<p class="meta"><a href={c.url} target="_blank" rel="noopener">View the post ↗</a></p>{/if}
             {:else}
-              <p class="empty">Not staged yet: run <code>films/tools/stage.py {n.slug}</code> after the build.</p>
+              <p class="empty">Not staged yet: run <code>bunx emaki stage {n.slug}</code> after the build.</p>
             {/if}
           </article>
         {/each}
@@ -122,7 +122,7 @@
             <div class="detail">
               <div>
                 <p class="label mono">Script{r.reported ? ` · reported ${r.reported.slice(0, 10)}` : ''}</p>
-                {#if r.script}<pre class="script">{r.script}</pre>{:else}<p class="empty">Not reported yet: Muse runs <code>films/tools/stage.py status</code> on the Mac.</p>{/if}
+                {#if r.script}<pre class="script">{r.script}</pre>{:else}<p class="empty">Not reported yet: Muse runs <code>bunx emaki stage status</code> on the Mac.</p>{/if}
               </div>
               <div>
                 <p class="label mono">Article points</p>

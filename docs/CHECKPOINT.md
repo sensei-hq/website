@@ -1,28 +1,27 @@
-# Checkpoint: all 16 live articles' videos staged; owner reviews and publishes in /admin/catalog
+# Checkpoint — video pipeline onto emaki-cli (2026-11-29)
 
-## Slice
-Publish desk (docs/plan/publish-desk.md on feat/publish-desk): D1 catalog, /admin/catalog with Publish to
-YouTube, both sites read /api/catalog. Owner-agreed 2026-11-28.
+**Slice:** website PR #33 (branch feat/emaki-cli): the film pipeline moves from films/tools/*.py to emaki-cli.
 
 ## Done
-- Live on main (300dde2, #25): catalog (#22), narration for protected-by-default (#23), checkpoint (#24).
-- Stager Access service token `sensei-stager` (expires 2027-11-29): films/.env (STAGER_CLIENT_ID/SECRET),
-  own non_identity policy on the "sensei-hq admin" Access app only, STAGER_CLIENT_IDS on `website`.
-- Staged (prod D1 `staged`: 16 youtube rows, 16 slugs): 13 dark Shorts + 3 films (video, captions, thumb).
-- films/tools/stage.py (local, gitignored, tests pass): links .org articles to sensei-hq.org; sends its own
-  User-Agent (Cloudflare 1010 blocks urllib's) and Origin (SvelteKit CSRF blocks cross-site text/plain PUT).
+- emaki 0.11.0 + 0.12.0 published; website on 0.12.0. storyUrl by app (.com / .org); layout.shortFilm short-{slug}.
+- Verified against Python: film (55.8 s, 48 kHz), Short (frames identical), stage posts (same text), voice-web
+  (manifest + timing byte-identical). Staged films' post text in `<film>/post.en.json`.
+- Retired to films/tools/retired/ (local): render, build, stage, short_build, fit, publish (+ tests).
+  publish:youtube/instagram → `emaki publish`. Docs: posting.md "Making a piece on the Mac", motion README.
+- Dev /campaign routes read production/<film>/en; "Stage for approval" runs `emaki stage`. Old takes folders are
+  symlinks to production/ (originals kept as takes.pre-emaki), so gen_takes.py and sync_voice.py still work.
 
-## Remain
-1. Owner reviews each in /admin/catalog ("Live, not on YouTube") and presses Publish.
-2. Add D4 (dark renders) + the catalog decision to docs/plan/publish-desk.md.
-3. Phase E (library READMEs → .org); Phase D; Sensei #539/#540/#541.
+## Remaining
+1. emaki `voice-web --published` (every published story's film, as sync_voice.py) → release → retire
+   scripts/sync_voice.py. Until then sync_voice.py stays (docs say so).
+2. Merge website #33 after CI.
+3. emaki follow-up: name the missing libass (ffmpeg-full) when --captions cannot burn (optional burn-in).
 
 ## Next command
-open https://sensei-hq.com/admin/catalog
+`gh pr checks 33 --watch && gh pr merge 33 --merge`
 
 ## Open questions
-- Same tier prices for Sensei and Torii?
+- Short end cards show `sensei-hq.com/articles/<slug>` on screen for library articles (301s to .org; works).
 
 ## Known broken
-- motion-parity portrait frame flakes on CI (evidence kept). qlty out of minutes.
-- Large uploads from the Mac sometimes drop (broken pipe / TLS); rerunning stage.py succeeds.
+- None. The 16 staged videos await owner review at /admin/catalog/<slug>.

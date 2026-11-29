@@ -1,0 +1,23 @@
+{
+  "youtube": {
+    "title": "Stop repeating yourself",
+    "description": "Stop Repeating Yourself\n\n0:00 Again\n0:10 Two reasons\n0:22 Sensei reads\n0:37 Repeats become rules\n0:50 Thin asks\n1:05 Measured + Sensei\n\nhttps://sensei-hq.com/articles/stop-repeating-yourself",
+    "tags": [
+      "ai-assisted-development",
+      "transcript-analysis",
+      "sensei",
+      "prompting",
+      "first-time-right"
+    ],
+    "short": false
+  },
+  "instagram_reel": {
+    "caption": "Stop repeating yourself. Do you keep reminding your AI which pattern to follow, or telling it again not to do something? Sensei reads your sessions, turns the corrections you keep making into rules the AI loads next time, and catches thin asks before work starts.\n\nFull explainer: link in bio (sensei-hq.com/articles).\n\n#aiassisteddevelopment #transcriptanalysis #sensei #prompting #firsttimeright"
+  },
+  "x": {
+    "text": "Stop repeating yourself: Do you keep reminding your AI which pattern to follow, or telling it again not to do something? Sensei reads your sessions, turns the corrections you keep making into rules the AI loads next time, and catches thin asks before work starts.",
+    "thread": [
+      "The full explainer, with the film: https://sensei-hq.com/articles/stop-repeating-yourself"
+    ]
+  }
+}

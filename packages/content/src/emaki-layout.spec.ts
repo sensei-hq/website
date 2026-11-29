@@ -1,0 +1,62 @@
+import { describe, it, expect } from 'vitest';
+import { fileURLToPath } from 'node:url';
+import { readFileSync } from 'node:fs';
+// @ts-expect-error: emaki-cli ships plain JS without types
+import { postsFor, project, storyUrl, validate } from '@senseihq/emaki-cli';
+
+// The video pipeline runs on emaki-cli (docs/spec/layout.md in sensei-hq/emaki): emaki.config.json at the repo root
+// names where this site keeps its films, articles and campaign, so `emaki` reads them where they are.
+const ROOT = fileURLToPath(new URL('../../..', import.meta.url));
+
+describe('emaki reads this site where it is', () => {
+  it('finds every film and article through the layout', () => {
+    const p = project(ROOT);
+    expect(p.site.defaultLocale).toBe('en');
+    expect(p.layout.film('sensei-relay')).toBe(`${ROOT}packages/content/src/motion/films/sensei-relay`);
+    expect(p.layout.story('sensei-relay', 'en')).toBe(`${ROOT}packages/content/src/content/articles/sensei-relay.json`);
+  });
+
+  it('validates clean (problems only; notes allowed)', () => {
+    const r = validate(project(ROOT));
+    expect(r.lines.filter((l: string) => !l.includes('(info)'))).toEqual([]);
+  });
+
+  // Product articles (app sensei, practice) live on .com; library articles on .org (stage.py's site_links rule).
+  it('links each article on the site it lives on', () => {
+    const p = project(ROOT);
+    expect(storyUrl(p, 'sensei-relay', 'en')).toBe('https://sensei-hq.com/articles/sensei-relay');
+    const index: { slug: string; app?: string }[] = JSON.parse(readFileSync(p.layout.storyIndex, 'utf-8'));
+    const lib = index.find((s) => s.app === 'dbd')!.slug;
+    expect(lib).toBeTruthy();
+    expect(storyUrl(p, lib, 'en')).toBe(`https://sensei-hq.org/articles/${lib}`);
+  });
+
+  // The films already staged keep the text they were staged with (films/<slug>/post.json, stage.py's), now where
+  // `emaki stage` reads it; every article link in it points at the site the article lives on.
+  it.each(['ai-security-essentials', 'sensei-relay', 'stop-repeating-yourself', 'working-with-ai-without-overload'])(
+    '%s: emaki stages its post text, linking the article on its own site',
+    (slug) => {
+      const p = project(ROOT);
+      const posts = postsFor(p, slug, 'en') as Record<string, [Record<string, unknown>, unknown[]]>;
+      expect(Object.keys(posts).sort()).toEqual(['instagram_reel', 'x', 'youtube']);
+      const text = JSON.stringify(Object.values(posts).map(([post]) => post));
+      const links = [...text.matchAll(/https:\/\/sensei-hq\.(?:com|org)\/articles\/[\w-]+/g)].map((m) => m[0]);
+      expect(links.length).toBeGreaterThan(0);
+      for (const l of links) expect(l).toBe(storyUrl(p, slug, 'en'));
+    }
+  );
+
+  // A campaign day's Short is its own film, short-<slug>, beside the story's wide film (articles-data.ts plays it).
+  it('stages a campaign day from its Short film', () => {
+    const p = project(ROOT);
+    expect(p.layout.shortFilm('how-ai-goes-wrong')).toBe('short-how-ai-goes-wrong');
+    expect(p.layout.shortFilm('sensei-relay')).toBe('sensei-relay');
+  });
+
+  // The pipeline runs on emaki; the retired Python tools (films/tools/retired/) are not wired into any script.
+  it('no package script runs a retired film tool', () => {
+    const pkg = JSON.parse(readFileSync(`${ROOT}package.json`, 'utf-8')) as { scripts: Record<string, string> };
+    const retired = /films\/tools\/(render|build|stage|short_build|fit|publish)\.py|cd films\/tools/;
+    expect(Object.entries(pkg.scripts).filter(([, cmd]) => retired.test(cmd))).toEqual([]);
+  });
+});

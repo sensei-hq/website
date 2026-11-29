@@ -1,0 +1,25 @@
+{
+  "layout": {
+    "site": "packages/content/src/content/site.json",
+    "logos": "packages/content/src/motion/logos",
+    "film": "packages/content/src/motion/films/{film}",
+    "storyIndex": "packages/content/src/content/articles/index.json",
+    "story": "packages/content/src/content/articles/{slug}.json",
+    "campaign": "films/campaign",
+    "timing": "timing.json",
+    "shortFilm": "short-{slug}"
+  },
+  "voiceWeb": {
+    "bucket": "sensei-hq-media",
+    "key": "voice/{film}/take-{n}.mp3",
+    "manifest": "packages/content/src/motion/voice-manifest.json",
+    "wrangler": "bunx wrangler",
+    "cwd": "sites/com"
+  },
+  "storyUrl": {
+    "by": "app",
+    "sensei": "{url}/articles/{slug}",
+    "practice": "{url}/articles/{slug}",
+    "default": "https://sensei-hq.org/articles/{slug}"
+  }
+}

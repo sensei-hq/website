@@ -47,7 +47,7 @@
             {:else if r.youtube.state === 'staged'}
               <a class="state awaiting" href="/admin/catalog/{r.slug}">Review and publish</a>
             {:else}
-              <span class="state" title="Render it, then run films/tools/stage.py {r.slug}">not staged</span>
+              <span class="state" title="Render and build it, then run bunx emaki stage {r.slug}">not staged</span>
             {/if}
           </td>
         </tr>

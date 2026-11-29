@@ -8,7 +8,7 @@ A scene is a pure function of time, so the **same files** render:
 |---|---|---|
 | Article figures | `<MotionScene film scene />` (from `@senseihq/emaki-svelte`) via `motion: { film, scene }` on an article section | `figure`: the scene's artwork only, its words left out (the article says them) |
 | Slide show | `/show/<film>` (arrows, space, O for orientation, F fullscreen; `?o=portrait`, `?slide=N`) | `landscape` 1920×1080 or `portrait` 1080×1920 |
-| Video | `python3 films/tools/render.py <film> --o portrait\|landscape\|both` | Playwright drives `/show/<film>?capture=1` frame by frame into ffmpeg |
+| Video | `bunx emaki render <film> --o portrait\|landscape\|both` | Playwright drives `/show/<film>?capture=1` frame by frame into ffmpeg (docs/posting.md) |
 
 ## A film folder
 
@@ -23,7 +23,7 @@ films/<slug>/
   scene-<id>.json the same scene as data, optional: the loader prefers it over the module
                 (components, tracks, portrait — see JSON scenes below)
   score.js      the music and sound effects (Motion's score API), played by the site (score.ts): live in the show
-                and the article figures, and rendered into the videos by render.py
+                and the article figures, and rendered into the videos by `emaki render`
 ```
 
 Every scene ends its `init` with `W.portrait(kit, { hoist, frame, crop, css })`:
@@ -49,14 +49,14 @@ portrait recomposes columns into rows, and figure hides the words and frames the
 Make it in Motion (or write it here), then copy the modules over: the Motion artifact stores each module as a
 document `{ kind, text }`, and `text` is the file content (`modules/scenes.json` → `film.json`, minus
 width/height/fps). Add the `W.portrait` adapter to `shared.js` and a spec at the end of each scene's `init`
-(see the three films here). Check it at `/show/<slug>` in both orientations, then `render.py`.
+(see the three films here). Check it at `/show/<slug>` in both orientations, then `emaki render`.
 
 ## The closing card is the cover
 
 Every film ends on a short closing scene: its punchline as the title (with the product's mark for a product film, from
 `logos/`), on the paper, no card behind it. That frame is the film's **cover**: the YouTube thumbnail
-(`build.py` poster), the vertical poster, and the article's link-preview image and film card (`static/covers/<slug>.jpg`,
-written by `render.py`). It is not an article section; its line is the article's `takeaway`, as text, without the
+(`emaki build` poster), the vertical poster, and the article's link-preview image and film card (`static/covers/<slug>.jpg`,
+written by `emaki render`). It is not an article section; its line is the article's `takeaway`, as text, without the
 logo. Set `"cover": { "scene": "close", "at": 4.5 }` in film.json to pick another frame.
 
 ## JSON scenes
@@ -77,7 +77,7 @@ scene by scene from both sources and fails on any visible difference.
 
 Scenes are animated to a design length (`dur` in film.json). When a voice take needs longer, there are two ways:
 
-1. **Stretch or pause** (no code): `python3 films/tools/fit.py <slug>` measures the takes and writes `timing.json`,
+1. **Stretch or pause** (no code): `bunx emaki fit <slug>` measures the takes and writes `timing.json`,
    lengthening a scene that is too short so it plays as animated and then holds its last picture, with its ambient
    motion still going, until the voice is done. To stop the clock at a moment instead, add a pause by hand:
    `{ "scenes": { "read": { "holds": [[4.5, 1.5]] } } }` holds scene `read` for 1.5 s at 4.5 s of its animation.
@@ -86,8 +86,8 @@ Scenes are animated to a design length (`dur` in film.json). When a voice take n
    matching `T.<scene> + …` times in score.js; set the scene's `dur` in film.json if it needs to be longer. Comment
    the cue ("lands on 'or the ask is thin'"). Stop Repeating Yourself was timed this way.
 
-Either way, keep `films/<slug>/film.json` (the build copy) in step: `fit.py` does that; after a manual retime, run
-`fit.py <slug>` once (it only lengthens what is still too short and syncs the starts).
+After a manual retime, run `bunx emaki fit <slug>` once (it only lengthens what is still too short and syncs the
+starts).
 
 ## Sound
 
