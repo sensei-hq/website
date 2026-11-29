@@ -1,4 +1,4 @@
-# Checkpoint: all 16 live articles' videos staged; owner reviews and publishes in /admin/catalog
+# Checkpoint: review screen live; 16 videos staged; owner publishes from /admin/catalog/<slug>
 
 ## Slice
 Publish desk (docs/plan/publish-desk.md on feat/publish-desk): D1 catalog, /admin/catalog with Publish to
@@ -12,8 +12,14 @@ YouTube, both sites read /api/catalog. Owner-agreed 2026-11-28.
 - films/tools/stage.py (local, gitignored, tests pass): links .org articles to sensei-hq.org; sends its own
   User-Agent (Cloudflare 1010 blocks urllib's) and Origin (SvelteKit CSRF blocks cross-site text/plain PUT).
 
+- Live on main (7c34e0f, #28/#31): per-video review screen (/admin/catalog/<slug>, YouTube layout, Publish);
+  whole description, centred column (#29); sensei-relay soft dark borders, re-rendered + restaged; /show frame and
+  campaign cover placeholder follow dark mode (#30).
+- emaki #29 merged: `emaki sheet|render --mode dark|light`; skills/agents check the dark look; voiceToggle documented.
+
 ## Remain
-1. Owner reviews each in /admin/catalog ("Live, not on YouTube") and presses Publish.
+1. Owner reviews each in /admin/catalog → Review and publish, and presses Publish.
+   emaki 0.9.0 npm release: waits for the owner's OK.
 2. Add D4 (dark renders) + the catalog decision to docs/plan/publish-desk.md.
 3. Phase E (library READMEs → .org); Phase D; Sensei #539/#540/#541.
 
