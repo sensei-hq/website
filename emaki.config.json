@@ -6,7 +6,8 @@
     "storyIndex": "packages/content/src/content/articles/index.json",
     "story": "packages/content/src/content/articles/{slug}.json",
     "campaign": "films/campaign",
-    "timing": "timing.json"
+    "timing": "timing.json",
+    "shortFilm": "short-{slug}"
   },
   "voiceWeb": {
     "bucket": "sensei-hq-media",
