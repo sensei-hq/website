@@ -1,28 +1,29 @@
-# Checkpoint: all 16 live articles' videos staged; owner reviews and publishes in /admin/catalog
+# Checkpoint: moving the video pipeline onto emaki-cli (emaki docs/spec/layout.md)
 
 ## Slice
-Publish desk (docs/plan/publish-desk.md on feat/publish-desk): D1 catalog, /admin/catalog with Publish to
-YouTube, both sites read /api/catalog. Owner-agreed 2026-11-28.
+Owner 2026-11-29: emaki gets a configurable layout + one language standard; this site adopts it and retires
+films/tools/*.py and scripts/sync_voice.py. Decisions: production files → production/<slug>/en/; stay single-language.
 
 ## Done
-- Live on main (300dde2, #25): catalog (#22), narration for protected-by-default (#23), checkpoint (#24).
-- Stager Access service token `sensei-stager` (expires 2027-11-29): films/.env (STAGER_CLIENT_ID/SECRET),
-  own non_identity policy on the "sensei-hq admin" Access app only, STAGER_CLIENT_IDS on `website`.
-- Staged (prod D1 `staged`: 16 youtube rows, 16 slugs): 13 dark Shorts + 3 films (video, captions, thumb).
-- films/tools/stage.py (local, gitignored, tests pass): links .org articles to sensei-hq.org; sends its own
-  User-Agent (Cloudflare 1010 blocks urllib's) and Origin (SvelteKit CSRF blocks cross-site text/plain PUT).
+- emaki 0.9.0 (`--mode dark|light`) and 0.10.0 (layout, `emaki layout`, single-language rules, voice-web bucket) published.
+- emaki #32 (one story link for build+stage, per-site storyUrl by index field, 48 kHz audio): green, NOT merged.
+- This branch (#33): emaki.config.json + site.json, emaki-cli 0.10.0 + playwright, production/ ignored, sensei-relay
+  cover; test emaki-layout.spec.ts. Takes copied (not moved) to production/ for 44 films (films/ untouched).
+- emaki render+build of sensei-relay matches Python (55.80 vs 55.82 s, −14.2 vs −14.3 LUFS, same end frame).
+- Earlier today: review screen, dark fixes, 16 videos staged (production desk) — all live.
 
 ## Remain
-1. Owner reviews each in /admin/catalog ("Live, not on YouTube") and presses Publish.
-2. Add D4 (dark renders) + the catalog decision to docs/plan/publish-desk.md.
-3. Phase E (library READMEs → .org); Phase D; Sensei #539/#540/#541.
+1. Owner OK to release emaki 0.11.0 (merge #32, `bun run bump 0.11.0`), then here: emaki-cli 0.11.0 + storyUrl
+   `{by: app, sensei|practice: .com, default: .org}`.
+2. Compare `emaki stage <slug> --dry-run` with stage.py; switch stage + voice-web (bucket); then all films.
+3. Retire films/tools/{render,build,stage,short_build,fit,publish}.py + scripts/sync_voice.py; docs/posting.md.
+4. emaki follow-up: name missing libass (ffmpeg-full) when --captions cannot burn.
 
 ## Next command
-open https://sensei-hq.com/admin/catalog
+gh pr merge 32 -R sensei-hq/emaki --merge && (cd ../../emaki && bun run bump 0.11.0 --yes)   # after the owner's OK
 
 ## Open questions
-- Same tier prices for Sensei and Torii?
+- Release emaki 0.11.0 now?   - Same tier prices for Sensei and Torii?
 
 ## Known broken
-- motion-parity portrait frame flakes on CI (evidence kept). qlty out of minutes.
-- Large uploads from the Mac sometimes drop (broken pipe / TLS); rerunning stage.py succeeds.
+- Burned-in captions need ffmpeg with libass (ffmpeg-full); the linked ffmpeg 9.0.2 has none.
