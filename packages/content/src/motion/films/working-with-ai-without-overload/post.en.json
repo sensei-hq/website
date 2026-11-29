@@ -1,0 +1,22 @@
+{
+  "youtube": {
+    "title": "Working with AI without the overload",
+    "description": "Working with AI Without Overload\n\n0:00 The flood\n0:13 The questions\n0:26 Define first\n0:46 Design, plan, results\n1:05 Read less, check more + End card\n\nhttps://sensei-hq.com/articles/working-with-ai-without-overload",
+    "tags": [
+      "ai-assisted-development",
+      "practice",
+      "code-quality",
+      "requirements"
+    ],
+    "short": false
+  },
+  "instagram_reel": {
+    "caption": "Working with AI without the overload. AI produces more code, analysis and answers than anyone can read. Reviewing it all is real cognitive load. A cycle that keeps the work on track: define it, verify it, then trust the results.\n\nFull explainer: link in bio (sensei-hq.com/articles).\n\n#aiassisteddevelopment #practice #codequality #requirements"
+  },
+  "x": {
+    "text": "Working with AI without the overload: AI produces more code, analysis and answers than anyone can read. Reviewing it all is real cognitive load. A cycle that keeps the work on track: define it, verify it, then trust the results.",
+    "thread": [
+      "The full explainer, with the film: https://sensei-hq.com/articles/working-with-ai-without-overload"
+    ]
+  }
+}
