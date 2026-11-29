@@ -8,7 +8,7 @@ until voice exists). Preview at `/show/short-<slug>?o=portrait`.
 
 - `film.json` — title (the article title), the Zen-Sumi `look` line, `background #F3F0E9`,
   the shared palette/fonts block, scenes in beat order (`hook` first, `close` last).
-  `dur`: voice words ÷ 2.5 + 2 s, at least 6 s; `close` 5.5 s. `fit.py` stretches to takes later.
+  `dur`: voice words ÷ 2.5 + 2 s, at least 6 s; `close` 5.5 s. `emaki fit` stretches to takes later.
 - `look.css` — copy `short-schema-as-code/look.css` verbatim (the shared Zen-Sumi look).
 - `scene-<id>.json` — one per beat, semantic kebab-case ids. Class names start with the scene id.
 - `score.js` — action tones only (no bed): one note per beat on the pilot's three programs

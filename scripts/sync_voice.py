@@ -12,7 +12,7 @@ API played them, so deployed films were silent. This script:
   5. writes packages/content/src/motion/voice-manifest.json ({film: take count}), which the player
      reads in production,
   6. cues every scene of each published film in its timing.json (the player narrates only cued scenes):
-     the voice starts LEAD s in, and a scene shorter than LEAD + take + TAIL runs that long (as films/tools/fit.py).
+     the voice starts LEAD s in, and a scene shorter than LEAD + take + TAIL runs that long (as emaki fit).
   Commit the manifest and the timing files; the next deploy speaks.
 
     python3 scripts/sync_voice.py              # encode, upload, write the manifest and the cues
@@ -35,7 +35,7 @@ from zoneinfo import ZoneInfo
 import site_paths
 
 BUCKET = 'sensei-hq-media'
-LEAD = 0.6   # the voice starts this long into each scene (films/tools/build.py)
+LEAD = 0.6   # the voice starts this long into each scene (emaki build's lead)
 TAIL = 1.2   # at least this long between the end of a take and the cut
 MANIFEST = site_paths.CONTENT / 'motion' / 'voice-manifest.json'
 

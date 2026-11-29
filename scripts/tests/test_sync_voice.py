@@ -72,7 +72,7 @@ class SyncVoicePlan(unittest.TestCase):
 
 class VoiceCues(unittest.TestCase):
     """The player narrates only scenes with a voice cue in timing.json; the library shorts had none (website: .org
-    films silent with their takes published). Each published film is cued as films/tools/fit.py fits it: the voice
+    films silent with their takes published). Each published film is cued as emaki fit fits it: the voice
     starts LEAD (0.6 s) into the scene, and the scene runs at least LEAD + take + TAIL (1.2 s), rounded up to 0.1 s."""
 
     SCENES = [{'id': 'hook', 'dur': 6}, {'id': 'close', 'dur': 5.5}]

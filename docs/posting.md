@@ -14,8 +14,8 @@ Instagram and X every morning. Nothing is posted unless all of these hold:
 
 ```
 Mac (Muse)                       sensei-hq.com (Cloudflare)                     GitHub Actions (06:41 Chicago)
-build.py → stage.py ──upload──▶  /api/admin/media  → R2 (private)
-                     ──stage───▶ /api/admin/stage  → D1 staged
+emaki build → emaki stage ─up─▶ /api/admin/media  → R2 (private)
+                       ─stage──▶ /api/admin/stage  → D1 staged
                                   /admin  ◀── you: review, approve, pause
                                   /api/admin/queue ─────────────────────────▶ scripts/post.py: fetch, check sha256,
                                   /m/<file>?sig    ◀── Instagram (1-hour link)   post to YouTube / Instagram / X
@@ -128,7 +128,7 @@ Until `POST_MODE` exists the scheduled job is skipped (not failed); with it set 
 
 ## Test, then go live
 
-1. **Dry run.** Stage a published piece (`python3 films/tools/stage.py sensei-relay`), approve it in `/admin`,
+1. **Dry run.** Stage a published piece (`bunx emaki stage sensei-relay`), approve it in `/admin`,
    **Resume posting**, then **Actions → post → Run workflow**. The timeline shows *dry-run* with what it would post;
    nothing is posted. Pause again.
 2. **One live channel at a time**, on test accounts if you have them: set `POST_MODE=live`, resume, run the workflow
@@ -146,7 +146,7 @@ Until `POST_MODE` exists the scheduled job is skipped (not failed); with it set 
   (`.github/workflows/schedule-sync.yml`, 04:51 Chicago) writes it into `index.json` before the 05:07 rebuild. Posting
   waits for the rebuilt site: nothing is posted for an article the site has not published yet.
 - **Motion requests**: *Ask Muse to generate / edit the motion* adds a request with your notes; Muse sees it with
-  `stage.py requests`, does the work on the Mac, renders, restages, and answers in the thread (`stage.py reply`).
+  `emaki stage requests`, does the work on the Mac, renders, restages, and answers in the thread (`emaki stage reply`).
 
 ## The catalog and publishing to YouTube from /admin
 
@@ -164,12 +164,30 @@ A link written in index.json (`social.youtube`) still wins.
 
 ## Every day
 
-1. Muse builds the piece, then runs `python3 films/tools/stage.py <slug>` (the video, the slides and the day script's
-   text go up; the posts appear in `/admin`) and `python3 films/tools/stage.py status` (the plan's production chips and
-   scripts), and checks `stage.py requests` for motion requests from you.
+1. Muse builds the piece with emaki (below), then runs `bunx emaki stage <slug>` (the video, the slides and the post
+   text go up; the posts appear in `/admin`) and `bunx emaki stage status` (the plan's production chips and scripts),
+   and checks `bunx emaki stage requests` for motion requests from you.
 2. You open `/admin`, read the next piece, watch the video, and approve the channels you want.
 3. At 06:41 Chicago on the article's date the job posts them and records the links; the commit triggers a rebuild, so
    the article embeds the video and links the posts.
+
+## Making a piece on the Mac (emaki-cli)
+
+The pipeline is `@senseihq/emaki-cli`; `emaki.config.json` at the repo root says where this site keeps its films,
+articles and campaign (`bunx emaki layout` shows it). Takes, renders and outputs live in `production/<film>/en/`
+(gitignored). Keys are in `films/.env` (ELEVENLABS_API_KEY, STAGER_CLIENT_ID/SECRET, YT_*); load them first
+(`set -a; source films/.env; set +a`).
+
+| Step | Command |
+|---|---|
+| Takes, timing | `bunx emaki voice <film>`, `bunx emaki fit <film>` |
+| Picture (dark, as posted) | `bunx emaki render <film> --mode dark --url http://localhost:5199` (a Short: `--o portrait`) |
+| Final videos, captions | `bunx emaki build <film>` (the `.srt` goes to YouTube separately; burning it in is optional) |
+| Stage for approval | `bunx emaki stage <slug> [--dry-run]`: a film's text is `<film>/post.en.json`, drafted on the first run; a campaign day's from its day script and its Short film `short-<slug>` (`layout.shortFilm`) |
+| Narration on the site | `python3 scripts/sync_voice.py` (until emaki's voice-web publishes every published film) |
+
+Article links: product articles (`app` sensei, practice) on .com, library articles on .org (`storyUrl` in
+emaki.config.json). The old Python tools are in `films/tools/retired/` (local).
 
 **To stop everything:** *Pause all posting* in `/admin` (takes effect at once). **To withdraw one post:** *Withdraw
 approval*. **If a key leaks:** revoke the service token in Access (instant), or the platform key, and rotate it.
