@@ -45,4 +45,11 @@ describe('emaki reads this site where it is', () => {
       for (const l of links) expect(l).toBe(storyUrl(p, slug, 'en'));
     }
   );
+
+  // A campaign day's Short is its own film, short-<slug>, beside the story's wide film (articles-data.ts plays it).
+  it('stages a campaign day from its Short film', () => {
+    const p = project(ROOT);
+    expect(p.layout.shortFilm('how-ai-goes-wrong')).toBe('short-how-ai-goes-wrong');
+    expect(p.layout.shortFilm('sensei-relay')).toBe('sensei-relay');
+  });
 });
