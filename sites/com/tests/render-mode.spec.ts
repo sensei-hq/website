@@ -34,3 +34,24 @@ test.describe('render look', () => {
     expect(await stageMode(page, '&mode=light')).toBe('light');
   });
 });
+
+// Owner, 2026-11-29: the end card's border was the light-mode hairline (#DCD7CD) on the dark render, a bright outline.
+test('the end card border stays a soft hairline in dark mode', async ({ page }) => {
+  await page.goto(`/show/${FILM}?capture=1&mode=dark`);
+  await page.waitForFunction(() => (window as unknown as { __show?: { ready: unknown } }).__show?.ready);
+  const lum = await page.evaluate(async () => {
+    const s = (window as unknown as { __show: { ready: Promise<unknown>; meta: { duration: number }; seek: (t: number) => Promise<void> } }).__show;
+    await s.ready;
+    await s.seek(s.meta.duration - 0.5);
+    const find = (root: Document | ShadowRoot): HTMLElement | null => {
+      const hit = root.querySelector<HTMLElement>('.handover-end');
+      if (hit) return hit;
+      for (const el of root.querySelectorAll('*')) if (el.shadowRoot) { const f = find(el.shadowRoot); if (f) return f; }
+      return null;
+    };
+    const card = find(document)!;
+    const [r, g, b] = getComputedStyle(card).borderTopColor.match(/[\d.]+/g)!.map(Number);
+    return (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255;
+  });
+  expect(lum).toBeLessThan(0.3);
+});
