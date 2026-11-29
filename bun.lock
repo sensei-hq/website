@@ -5,7 +5,7 @@
     "": {
       "name": "sensei-site",
       "devDependencies": {
-        "@senseihq/emaki-cli": "0.10.0",
+        "@senseihq/emaki-cli": "0.11.0",
         "playwright": "1.65.0",
       },
     },
@@ -416,7 +416,7 @@
 
     "@senseihq/emaki": ["@senseihq/emaki@0.8.0", "", {}, "sha512-g87oQnhZUjrBijF/5weFlrvXKKOFayTg1paLoOJAO9oZNzQvw7LmRnIWSRqsG5AtRk2Ysk970hD/Pq7/N877mg=="],
 
-    "@senseihq/emaki-cli": ["@senseihq/emaki-cli@0.10.0", "", { "dependencies": { "@senseihq/emaki": "0.10.0", "@senseihq/emaki-posting": "0.10.0", "sade": "^1.8.1" }, "peerDependencies": { "playwright": ">=1.40" }, "optionalPeers": ["playwright"], "bin": { "emaki": "src/index.js" } }, "sha512-GuHpg3ltzOuG2yFGI+l4/9deijRuO4m4anpNLo67jBySL0Z+UnVZCnh8FdN9cPqNw6DM1uAfA+CM951kLv7zAg=="],
+    "@senseihq/emaki-cli": ["@senseihq/emaki-cli@0.11.0", "", { "dependencies": { "@senseihq/emaki": "0.11.0", "@senseihq/emaki-posting": "0.11.0", "sade": "^1.8.1" }, "peerDependencies": { "playwright": ">=1.40" }, "optionalPeers": ["playwright"], "bin": { "emaki": "src/index.js" } }, "sha512-KNZBDfw/vIPoBr2Ic3E+I3oVqwExkgl69p5tL0w37JSrm9ZM8bG8v4++ijMU4hpA/mp8wQHBF1a/TPacrkepgA=="],
 
     "@senseihq/emaki-posting": ["@senseihq/emaki-posting@0.8.0", "", {}, "sha512-IrJT5OAGYtqBpE7hRDGN7C/hhfgwwgD8E0nTrduNFl3MzHT/7hd5ethnBOs0T0I/E72inAw1tslpqd/ZA+xbig=="],
 
@@ -1042,9 +1042,9 @@
 
     "@cspotcode/source-map-support/@jridgewell/trace-mapping": ["@jridgewell/trace-mapping@0.3.9", "", { "dependencies": { "@jridgewell/resolve-uri": "^3.0.3", "@jridgewell/sourcemap-codec": "^1.4.10" } }, "sha512-3Belt6tdc8bPgAtbcmdtNJlirVoTmEb5e2gC94PnkwEW9jI6CAHUeoG85tjWP5WquqfavoMtMwiG4P926ZKKuQ=="],
 
-    "@senseihq/emaki-cli/@senseihq/emaki": ["@senseihq/emaki@0.10.0", "", {}, "sha512-rAe9eadouiQcGRT2omNpS5/pAIqy5Xme/GsKQyY9qvXHDnH0bUpM9aJjVWMqZb1Dz+2flRDOciNvFV8OB8sH1g=="],
+    "@senseihq/emaki-cli/@senseihq/emaki": ["@senseihq/emaki@0.11.0", "", {}, "sha512-Oy/6j9wcEom+s34E52SdKHSSH9h79llBvQacQLn+AzmMlg1b0WnZ1TZ8x4McV1sJZSosnDSTB5He774BQuTosg=="],
 
-    "@senseihq/emaki-cli/@senseihq/emaki-posting": ["@senseihq/emaki-posting@0.10.0", "", {}, "sha512-Z9PH4xml32Td/AfCBavFjxWxGTaEMSU1fB2dqGInHysavL32OOYgS3Ic/dM79rEZUwsxwSS9LwfSCZ5IaD8CpQ=="],
+    "@senseihq/emaki-cli/@senseihq/emaki-posting": ["@senseihq/emaki-posting@0.11.0", "", {}, "sha512-R1lopk7hMzNMMWzfT2wHcjIHsOInsvN5EkcHZuyQ6YFiRlehUoN9fW+l4M4baDnJu5MI+1QxqmvllAyCAAqP2g=="],
 
     "@sveltejs/vite-plugin-svelte/magic-string": ["magic-string@1.4.5", "", { "dependencies": { "@jridgewell/sourcemap-codec": "^1.6.0" } }, "sha512-oLLC2+YvQUfAa+vxoufE/yc1icb87M9iXIRqAoR/2EhE/8cb3SF/+Gi0c2By1B+5Vz2e2vQtUvHiu1+63Znh+w=="],
 

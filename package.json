@@ -23,7 +23,7 @@
 		"publish:instagram": "films/.venv/bin/python films/tools/publish.py instagram"
 	},
 	"devDependencies": {
-		"@senseihq/emaki-cli": "0.10.0",
+		"@senseihq/emaki-cli": "0.11.0",
 		"playwright": "1.65.0"
 	}
 }
