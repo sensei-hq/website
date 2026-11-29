@@ -14,3 +14,6 @@ export function repoRoot(start: string = process.cwd()): string {
 
 /** A path inside the repo's films/ tree (masters, takes, renders, campaign). */
 export const filmsDir = (...parts: string[]) => join(repoRoot(), 'films', ...parts);
+
+/** A path in a film's production folder, production/<film>/en/ (gitignored; emaki's takes, render, out). */
+export const productionDir = (film: string, ...parts: string[]) => join(repoRoot(), 'production', film, 'en', ...parts);

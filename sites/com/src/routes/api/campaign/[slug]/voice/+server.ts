@@ -2,9 +2,8 @@ import { error, json } from '@sveltejs/kit';
 import { dev } from '$app/environment';
 import { execFile } from 'node:child_process';
 import { existsSync, readFileSync } from 'node:fs';
-import { join } from 'node:path';
 import { promisify } from 'node:util';
-import { shortDir, takesStatus } from '$lib/server/campaign.js';
+import { isShort, takesStatus } from '$lib/server/campaign.js';
 import { filmsDir, repoRoot } from '$lib/server/repo.js';
 
 // Dev-only voice generation (ElevenLabs, Jeremy): runs films/tools/gen_takes.py for the short.
@@ -12,7 +11,7 @@ import { filmsDir, repoRoot } from '$lib/server/repo.js';
 export const prerender = false;
 
 const run = promisify(execFile);
-const validSlug = (slug: string) => /^[a-z0-9-]+$/.test(slug) && existsSync(join(shortDir(slug), 'film.json'));
+const validSlug = isShort;
 const hasKey = () => {
   try {
     return /^ELEVENLABS_API_KEY=\S+/m.test(readFileSync(filmsDir('.env'), 'utf8'));
