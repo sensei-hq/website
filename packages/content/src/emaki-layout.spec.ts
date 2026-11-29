@@ -2,7 +2,7 @@ import { describe, it, expect } from 'vitest';
 import { fileURLToPath } from 'node:url';
 import { readFileSync } from 'node:fs';
 // @ts-expect-error: emaki-cli ships plain JS without types
-import { project, storyUrl, validate } from '@senseihq/emaki-cli';
+import { postsFor, project, storyUrl, validate } from '@senseihq/emaki-cli';
 
 // The video pipeline runs on emaki-cli (docs/spec/layout.md in sensei-hq/emaki): emaki.config.json at the repo root
 // names where this site keeps its films, articles and campaign, so `emaki` reads them where they are.
@@ -30,4 +30,19 @@ describe('emaki reads this site where it is', () => {
     expect(lib).toBeTruthy();
     expect(storyUrl(p, lib, 'en')).toBe(`https://sensei-hq.org/articles/${lib}`);
   });
+
+  // The films already staged keep the text they were staged with (films/<slug>/post.json, stage.py's), now where
+  // `emaki stage` reads it; every article link in it points at the site the article lives on.
+  it.each(['ai-security-essentials', 'sensei-relay', 'stop-repeating-yourself', 'working-with-ai-without-overload'])(
+    '%s: emaki stages its post text, linking the article on its own site',
+    (slug) => {
+      const p = project(ROOT);
+      const posts = postsFor(p, slug, 'en') as Record<string, [Record<string, unknown>, unknown[]]>;
+      expect(Object.keys(posts).sort()).toEqual(['instagram_reel', 'x', 'youtube']);
+      const text = JSON.stringify(Object.values(posts).map(([post]) => post));
+      const links = [...text.matchAll(/https:\/\/sensei-hq\.(?:com|org)\/articles\/[\w-]+/g)].map((m) => m[0]);
+      expect(links.length).toBeGreaterThan(0);
+      for (const l of links) expect(l).toBe(storyUrl(p, slug, 'en'));
+    }
+  );
 });
