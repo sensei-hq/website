@@ -52,4 +52,11 @@ describe('emaki reads this site where it is', () => {
     expect(p.layout.shortFilm('how-ai-goes-wrong')).toBe('short-how-ai-goes-wrong');
     expect(p.layout.shortFilm('sensei-relay')).toBe('sensei-relay');
   });
+
+  // The pipeline runs on emaki; the retired Python tools (films/tools/retired/) are not wired into any script.
+  it('no package script runs a retired film tool', () => {
+    const pkg = JSON.parse(readFileSync(`${ROOT}package.json`, 'utf-8')) as { scripts: Record<string, string> };
+    const retired = /films\/tools\/(render|build|stage|short_build|fit|publish)\.py|cd films\/tools/;
+    expect(Object.entries(pkg.scripts).filter(([, cmd]) => retired.test(cmd))).toEqual([]);
+  });
 });
