@@ -184,7 +184,7 @@ articles and campaign (`bunx emaki layout` shows it). Takes, renders and outputs
 | Picture (dark, as posted) | `bunx emaki render <film> --mode dark --url http://localhost:5199` (a Short: `--o portrait`) |
 | Final videos, captions | `bunx emaki build <film>` (the `.srt` goes to YouTube separately; burning it in is optional) |
 | Stage for approval | `bunx emaki stage <slug> [--dry-run]`: a film's text is `<film>/post.en.json`, drafted on the first run; a campaign day's from its day script and its Short film `short-<slug>` (`layout.shortFilm`) |
-| Narration on the site | `python3 scripts/sync_voice.py` (until emaki's voice-web publishes every published film) |
+| Narration on the site | `bun run voice:sync` (`emaki voice-web --published`: every published story's film, else its Short film, to the media bucket; writes `voice-manifest.json` and the films' `timing.json`) |
 
 Article links: product articles (`app` sensei, practice) on .com, library articles on .org (`storyUrl` in
 emaki.config.json). The old Python tools are in `films/tools/retired/` (local).
