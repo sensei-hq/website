@@ -14,5 +14,11 @@
     "manifest": "packages/content/src/motion/voice-manifest.json",
     "wrangler": "bunx wrangler",
     "cwd": "sites/com"
+  },
+  "storyUrl": {
+    "by": "app",
+    "sensei": "{url}/articles/{slug}",
+    "practice": "{url}/articles/{slug}",
+    "default": "https://sensei-hq.org/articles/{slug}"
   }
 }
