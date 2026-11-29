@@ -11,6 +11,7 @@
   "short-migrations-from-snapshots": 5,
   "short-one-schema-many-engines": 4,
   "short-protected-by-default": 5,
+  "short-roles-in-one-place": 5,
   "short-schema-as-code": 6,
   "short-seed-data-as-code": 5,
   "short-themes-with-data-attributes": 5,

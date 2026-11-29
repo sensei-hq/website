@@ -2,7 +2,7 @@
   "scenes": {
     "flood": {
       "voice": 0.6,
-      "dur": 13.0
+      "dur": 13
     },
     "define": {
       "voice": 0.6,
