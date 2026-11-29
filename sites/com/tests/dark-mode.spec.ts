@@ -184,3 +184,28 @@ test.describe('Dark mode switching', () => {
     expect(darkBg).not.toBe(lightBg);
   });
 });
+
+// Owner, 2026-11-29: "anywhere else the colors are hardcoded to light mode?" The show page's frame and the campaign
+// cover placeholder were fixed light colours, so a dark film sat on a light page.
+test.describe('Surfaces around films follow the mode', () => {
+  const luminance = (rgb: string) => {
+    const [r, g, b] = rgb.match(/[\d.]+/g)!.map(Number);
+    return (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255;
+  };
+  const goDark = (page: import('@playwright/test').Page) =>
+    page.evaluate(() => { document.documentElement.dataset.mode = 'dark'; document.body.dataset.mode = 'dark'; });
+
+  test('the full-screen show page frame is dark in dark mode', async ({ page }) => {
+    await page.goto('/show/sensei-relay');
+    await page.waitForSelector('.shell');
+    await goDark(page);
+    expect(luminance(await page.locator('.shell').evaluate((el) => getComputedStyle(el).backgroundColor))).toBeLessThan(0.3);
+  });
+
+  test('the campaign cover placeholder is dark in dark mode', async ({ page }) => {
+    await page.goto('/campaign');
+    await page.waitForSelector('.short-cover');
+    await goDark(page);
+    expect(luminance(await page.locator('.short-cover').first().evaluate((el) => getComputedStyle(el).backgroundColor))).toBeLessThan(0.3);
+  });
+});
