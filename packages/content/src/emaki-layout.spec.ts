@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { fileURLToPath } from 'node:url';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 // @ts-expect-error: emaki-cli ships plain JS without types
 import { postsFor, project, storyUrl, validate } from '@senseihq/emaki-cli';
 
@@ -58,5 +58,13 @@ describe('emaki reads this site where it is', () => {
     const pkg = JSON.parse(readFileSync(`${ROOT}package.json`, 'utf-8')) as { scripts: Record<string, string> };
     const retired = /films\/tools\/(render|build|stage|short_build|fit|publish)\.py|cd films\/tools/;
     expect(Object.entries(pkg.scripts).filter(([, cmd]) => retired.test(cmd))).toEqual([]);
+  });
+
+  // Narration on the site: every published story's film (or its Short film) to the media bucket, as
+  // scripts/sync_voice.py did; emaki 0.13 `voice-web --published` replaces it.
+  it('narration syncs with emaki voice-web --published; sync_voice.py is retired', () => {
+    const pkg = JSON.parse(readFileSync(`${ROOT}package.json`, 'utf-8')) as { scripts: Record<string, string> };
+    expect(pkg.scripts['voice:sync']).toBe('emaki voice-web --published');
+    expect(existsSync(`${ROOT}scripts/sync_voice.py`)).toBe(false);
   });
 });

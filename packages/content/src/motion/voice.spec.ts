@@ -3,7 +3,8 @@ import { voiceUrl, VOICE } from './voice.js';
 import { film } from './films.js';
 
 // Narration in production (owner, 2026-11-26): the takes are published to the public media bucket by
-// scripts/sync_voice.py, which writes voice-manifest.json; the player asks voiceUrl for each scene's take.
+// `bun run voice:sync` (emaki voice-web --published), which writes voice-manifest.json; the player asks voiceUrl
+// for each scene's take.
 describe('production narration', () => {
   const [slug, takes] = Object.entries(VOICE)[0] ?? [];
 

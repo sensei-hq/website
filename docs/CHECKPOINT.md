@@ -1,27 +1,26 @@
 # Checkpoint — video pipeline onto emaki-cli (2026-11-29)
 
-**Slice:** website PR #33 (branch feat/emaki-cli): the film pipeline moves from films/tools/*.py to emaki-cli.
+**Slice:** website branch chore/retire-sync-voice: narration moves from scripts/sync_voice.py to emaki 0.13.
 
 ## Done
-- emaki 0.11.0 + 0.12.0 published; website on 0.12.0. storyUrl by app (.com / .org); layout.shortFilm short-{slug}.
-- Verified against Python: film (55.8 s, 48 kHz), Short (frames identical), stage posts (same text), voice-web
-  (manifest + timing byte-identical). Staged films' post text in `<film>/post.en.json`.
-- Retired to films/tools/retired/ (local): render, build, stage, short_build, fit, publish (+ tests).
-  publish:youtube/instagram → `emaki publish`. Docs: posting.md "Making a piece on the Mac", motion README.
-- Dev /campaign routes read production/<film>/en; "Stage for approval" runs `emaki stage`. Old takes folders are
-  symlinks to production/ (originals kept as takes.pre-emaki), so gen_takes.py and sync_voice.py still work.
+- emaki 0.11.0–0.13.0 published; website on 0.13.0. Website #33 (pipeline on emaki) merged into develop.
+- Python film tools retired to films/tools/retired/ (local); dev /campaign routes read production/<film>/en and
+  stage with `emaki stage`. Old takes folders are symlinks to production/ (originals kept as takes.pre-emaki).
+- Narration: `bun run voice:sync` = `emaki voice-web --published`. Real sync done: 17 films to sensei-hq-media
+  (takes return 200 audio/mpeg); manifest gains short-roles-in-one-place. scripts/sync_voice.py + test removed.
+- Unit (130), check (0 errors), test:scripts green.
 
 ## Remaining
-1. emaki `voice-web --published` (every published story's film, as sync_voice.py) → release → retire
-   scripts/sync_voice.py. Until then sync_voice.py stays (docs say so).
-2. Merge website #33 after CI.
-3. emaki follow-up: name the missing libass (ffmpeg-full) when --captions cannot burn (optional burn-in).
+1. Push chore/retire-sync-voice, open PR to develop, merge on green.
+2. emaki follow-up (optional): name the missing libass (ffmpeg-full) when --captions cannot burn.
+3. films/tools still holds campaign.py, carousel.py, gen_takes.py, uploader.py (dev voice route uses gen_takes.py).
 
 ## Next command
-`gh pr checks 33 --watch && gh pr merge 33 --merge`
+`git push -u origin chore/retire-sync-voice && gh pr create --base develop`
 
 ## Open questions
 - Short end cards show `sensei-hq.com/articles/<slug>` on screen for library articles (301s to .org; works).
+- stash@{0} (no-op voice-web outputs) is superseded by the real sync; safe to drop when the owner agrees.
 
 ## Known broken
 - None. The 16 staged videos await owner review at /admin/catalog/<slug>.

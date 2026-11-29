@@ -1,0 +1,19 @@
+{
+  "scenes": {
+    "hook": {
+      "voice": 0.6
+    },
+    "one-list": {
+      "voice": 0.6
+    },
+    "deepest-path": {
+      "voice": 0.6
+    },
+    "two-arrows": {
+      "voice": 0.6
+    },
+    "close": {
+      "voice": 0.6
+    }
+  }
+}
