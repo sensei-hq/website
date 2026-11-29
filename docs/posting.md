@@ -151,8 +151,9 @@ Until `POST_MODE` exists the scheduled job is skipped (not failed); with it set 
 ## The catalog and publishing to YouTube from /admin
 
 `/admin/catalog` lists every article of both sites with its YouTube state: **✓ On YouTube** (opens the video),
-**Review and publish** (a video is staged: watch it, check the title and description, publish), or **not staged**.
-Publishing runs in the site's worker: it approves exactly the staged content, streams the video from the private
+**Review and publish** (a video is staged), or **not staged**. Review and publish opens `/admin/catalog/<slug>`: the
+video full screen as YouTube shows it (a watch page for a film, with its captions and thumbnail; the upright player for
+a Short), the title, the description with its links and hashtags, and **Publish to YouTube**. Publishing runs in the site's worker: it approves exactly the staged content, streams the video from the private
 bucket to YouTube (public), then sends the captions and thumbnail when they were staged. The keys are Pages secrets
 on the `website` project (`YT_CLIENT_ID`, `YT_CLIENT_SECRET`, `YT_REFRESH_TOKEN`); .org needs none.
 
