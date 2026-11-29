@@ -46,6 +46,25 @@ test.describe('Catalog review screen', () => {
     await expect(page.getByRole('link', { name: /Catalog/ })).toHaveAttribute('href', '/admin/catalog');
   });
 
+  test('the whole description shows, nothing clipped, and the page scrolls to it', async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 720 });
+    await page.goto('/admin/catalog/sensei-relay');
+    const box = page.locator('.watch .box');
+    expect(await box.evaluate((el) => el.scrollHeight - el.clientHeight)).toBeLessThanOrEqual(1);
+    await page.mouse.wheel(0, 2000);
+    await expect(page.locator('.desc a[href="https://sensei-hq.com/articles/sensei-relay"]')).toBeInViewport();
+  });
+
+  test('the player and the text below it share one centred column', async ({ page }) => {
+    await page.setViewportSize({ width: 1600, height: 800 });
+    await page.goto('/admin/catalog/sensei-relay');
+    const player = (await page.locator('.watch .player').boundingBox())!;
+    const below = (await page.locator('.watch .below').boundingBox())!;
+    expect(Math.abs(player.x - below.x)).toBeLessThanOrEqual(1);
+    expect(Math.abs(player.width - below.width)).toBeLessThanOrEqual(1);
+    expect(Math.abs(player.x + player.width / 2 - 800)).toBeLessThanOrEqual(10);
+  });
+
   test('a Short shows upright, as the Shorts player does', async ({ page }) => {
     await page.goto('/admin/catalog/schema-as-code');
     await expect(page.locator('.short video')).toHaveAttribute('src', '/api/admin/media/schema-as-code/schema-as-code-vo.mp4');
