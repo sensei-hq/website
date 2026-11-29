@@ -19,10 +19,11 @@
 		"test:e2e": "bun run --filter './sites/*' test:e2e",
 		"test:scripts": "cd scripts && python3 -m unittest discover -s tests",
 		"publish:youtube": "emaki publish youtube",
-		"publish:instagram": "emaki publish instagram"
+		"publish:instagram": "emaki publish instagram",
+		"voice:sync": "emaki voice-web --published"
 	},
 	"devDependencies": {
-		"@senseihq/emaki-cli": "0.12.0",
+		"@senseihq/emaki-cli": "0.13.0",
 		"playwright": "1.65.0"
 	}
 }
