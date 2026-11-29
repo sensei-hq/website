@@ -6,6 +6,7 @@
       "name": "sensei-site",
       "devDependencies": {
         "@senseihq/emaki-cli": "0.10.0",
+        "playwright": "1.65.0",
       },
     },
     "packages/articles": {
