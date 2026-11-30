@@ -1,0 +1,16 @@
+{
+  "scenes": {
+    "hook": {
+      "dur": 11.7
+    },
+    "machine": {
+      "dur": 13.7
+    },
+    "gateway": {
+      "dur": 15.1
+    },
+    "close": {
+      "dur": 6.9
+    }
+  }
+}
