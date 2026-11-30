@@ -187,7 +187,7 @@ articles and campaign (`bunx emaki layout` shows it). Takes, renders and outputs
 | Narration on the site | `bun run voice:sync` (`emaki voice-web --published`: every published story's film, else its Short film, to the media bucket; writes `voice-manifest.json` and the films' `timing.json`) |
 
 Article links: product articles (`app` sensei, practice) on .com, library articles on .org (`storyUrl` in
-emaki.config.json). The old Python tools are in `films/tools/retired/` (local).
+emaki.config.json). The old Python film tools (render, build, stage, short_build, fit, publish, sync_voice) are retired.
 
 **To stop everything:** *Pause all posting* in `/admin` (takes effect at once). **To withdraw one post:** *Withdraw
 approval*. **If a key leaks:** revoke the service token in Access (instant), or the platform key, and rotate it.
