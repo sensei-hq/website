@@ -1,0 +1,23 @@
+{
+  "youtube": {
+    "title": "What Sensei sees, and what stays yours",
+    "description": "What Sensei Sees\n\n0:00 Watching\n0:11 Four streams\n0:26 Sessions\n0:39 The code graph\n0:52 Stays local\n1:04 Your choice + Sensei\n\nhttps://sensei-hq.com/articles/what-sensei-captures",
+    "tags": [
+      "sensei",
+      "privacy",
+      "local-first",
+      "ai-assisted-development",
+      "observability"
+    ],
+    "short": false
+  },
+  "instagram_reel": {
+    "caption": "What Sensei sees, and what stays yours. A mentor learns by watching the work. Sensei captures your folders, git history, assistant sessions and usage, maps the code, and keeps all of it on your machine unless you choose to share.\n\nFull story: link in bio.\n\n#sensei #privacy #localfirst #aiassisteddevelopment #observability"
+  },
+  "x": {
+    "text": "What Sensei sees, and what stays yours: A mentor learns by watching the work. Sensei captures your folders, git history, assistant sessions and usage, maps the code, and keeps all of it on your machine unless you choose to share.",
+    "thread": [
+      "The full story, with the film: https://sensei-hq.com/articles/what-sensei-captures"
+    ]
+  }
+}

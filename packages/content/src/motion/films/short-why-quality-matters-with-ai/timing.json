@@ -1,0 +1,16 @@
+{
+  "scenes": {
+    "hook": {
+      "dur": 6.7
+    },
+    "review-bottleneck": {
+      "dur": 6.9
+    },
+    "rework-loop": {
+      "dur": 6.1
+    },
+    "close": {
+      "dur": 5.7
+    }
+  }
+}

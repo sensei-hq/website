@@ -1,0 +1,19 @@
+{
+  "scenes": {
+    "hook": {
+      "dur": 5.1
+    },
+    "single-provider": {
+      "dur": 5.5
+    },
+    "chain": {
+      "dur": 5.7
+    },
+    "order-kept": {
+      "dur": 6.5
+    },
+    "close": {
+      "dur": 6.1
+    }
+  }
+}

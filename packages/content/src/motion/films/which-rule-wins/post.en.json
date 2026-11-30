@@ -1,0 +1,23 @@
+{
+  "youtube": {
+    "title": "Which rule wins?",
+    "description": "Which Rule Wins?\n\n0:00 Two rules\n0:13 Stronger first\n0:28 Then closer\n0:41 Resolved\n0:53 Rule packs\n1:07 It sticks + Sensei\n\nhttps://sensei-hq.com/articles/which-rule-wins",
+    "tags": [
+      "sensei",
+      "governance",
+      "rules",
+      "ai-assisted-development",
+      "teams"
+    ],
+    "short": false
+  },
+  "instagram_reel": {
+    "caption": "Which rule wins? Your team, your workspace and your repository can all have rules, and sometimes they disagree. Sensei settles it the same way every time: the stronger rule wins, then the closer one. With examples from the rule packs it ships.\n\nFull story: link in bio.\n\n#sensei #governance #rules #aiassisteddevelopment #teams"
+  },
+  "x": {
+    "text": "Which rule wins?: Your team, your workspace and your repository can all have rules, and sometimes they disagree. Sensei settles it the same way every time: the stronger rule wins, then the closer one. With examples from the rule packs it ships.",
+    "thread": [
+      "The full story, with the film: https://sensei-hq.com/articles/which-rule-wins"
+    ]
+  }
+}

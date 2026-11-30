@@ -1,19 +1,24 @@
 {
   "scenes": {
     "hook": {
-      "voice": 0.6
+      "voice": 0.6,
+      "dur": 5.7
     },
     "one-list": {
-      "voice": 0.6
+      "voice": 0.6,
+      "dur": 5.1
     },
     "deepest-path": {
-      "voice": 0.6
+      "voice": 0.6,
+      "dur": 7.4
     },
     "two-arrows": {
-      "voice": 0.6
+      "voice": 0.6,
+      "dur": 7.5
     },
     "close": {
-      "voice": 0.6
+      "voice": 0.6,
+      "dur": 5.2
     }
   }
 }

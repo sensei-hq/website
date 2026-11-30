@@ -1,0 +1,19 @@
+{
+  "scenes": {
+    "hook": {
+      "dur": 5.5
+    },
+    "client-server": {
+      "dur": 6.2
+    },
+    "route": {
+      "dur": 4.6
+    },
+    "rules": {
+      "dur": 7.2
+    },
+    "close": {
+      "dur": 5.3
+    }
+  }
+}

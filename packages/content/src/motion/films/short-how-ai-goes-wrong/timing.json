@@ -1,0 +1,22 @@
+{
+  "scenes": {
+    "hook": {
+      "dur": 6.2
+    },
+    "patterns": {
+      "dur": 16.2
+    },
+    "trace": {
+      "dur": 6.1
+    },
+    "sensei": {
+      "dur": 8.8
+    },
+    "prevent": {
+      "dur": 15.5
+    },
+    "close": {
+      "dur": 4.4
+    }
+  }
+}

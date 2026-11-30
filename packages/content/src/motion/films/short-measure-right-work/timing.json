@@ -1,0 +1,16 @@
+{
+  "scenes": {
+    "hook": {
+      "dur": 5.9
+    },
+    "busy": {
+      "dur": 7.1
+    },
+    "pair": {
+      "dur": 17.6
+    },
+    "grouped": {
+      "dur": 8.1
+    }
+  }
+}

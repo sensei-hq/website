@@ -1,0 +1,19 @@
+{
+  "scenes": {
+    "hook": {
+      "dur": 4.8
+    },
+    "tangle": {
+      "dur": 7.2
+    },
+    "adapters": {
+      "dur": 6.9
+    },
+    "swap": {
+      "dur": 6.3
+    },
+    "close": {
+      "dur": 4
+    }
+  }
+}
