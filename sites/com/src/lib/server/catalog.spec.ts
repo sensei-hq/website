@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { DatabaseSync } from 'node:sqlite';
-import { catalogRows, publicLinks, readLinks, catalogResponse, type LinkRow } from './catalog';
+import { catalogCounts, catalogRows, publicLinks, readLinks, catalogResponse, type LinkRow } from './catalog';
 import type { StagedRow } from '@senseihq/emaki-posting';
 
 // The catalog: every article of both sites with where it has been posted. The posting state lives in D1 (the desk's
@@ -81,6 +81,17 @@ describe('catalogRows', () => {
 
   it('a link already written in the article counts as posted', () => {
     expect(by('in-index').youtube).toEqual({ state: 'posted', url: 'https://www.youtube.com/watch?v=d8CqyKoBFto' });
+  });
+
+  // The header counts every video on YouTube, a scheduled article's too (stop-repeating-yourself went up before its
+  // date), beside how many live articles have one and how many videos wait for review.
+  it('counts every article on YouTube, the live ones on YouTube, and the staged videos', () => {
+    const withScheduled = catalogRows({
+      articles: [A('early', '2026-12-07', 'sensei', 'd8CqyKoBFto'), A('ready', '2026-11-20'), A('old', '2026-11-12')],
+      links: [], staged: [staged('ready')], schedule: [], today: '2026-11-28',
+    });
+    expect(catalogCounts(withScheduled)).toEqual({ articles: 3, onYouTube: 1, live: 2, liveOnYouTube: 0, staged: 1 });
+    expect(catalogCounts(rows)).toEqual({ articles: 5, onYouTube: 2, live: 4, liveOnYouTube: 2, staged: 1 });
   });
 });
 
