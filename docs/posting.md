@@ -50,7 +50,7 @@ Run these from `sites/com` (where `wrangler.jsonc` and `migrations/` live since 
 ```sh
 bunx wrangler login
 bunx wrangler d1 create sensei-site                 # copy the database_id into wrangler.jsonc
-bunx wrangler d1 migrations apply sensei-site --remote   # 0001 posting, 0002 planning, 0003 catalog (run again after new migrations)
+bunx wrangler d1 migrations apply sensei-site --remote   # 0001 posting, 0002 planning, 0003 catalog, 0004 dark video (run again after new migrations)
 bunx wrangler r2 bucket create sensei-posting --location enam   # private: leave public access off
 ```
 

@@ -58,4 +58,11 @@ describe('articles data', () => {
       expect(target!.date <= a.date, `${a.slug} related target is live first`).toBe(true);
     }
   });
+
+  // The dark render replaced the first, light upload (d8CqyKoBFto, now private) on 2026-11-30.
+  it('stop-repeating-yourself links its dark video, not the private light one', () => {
+    const a = ARTICLES.find((a) => a.slug === 'stop-repeating-yourself') as unknown as { youtube?: string; social?: { youtube?: string } };
+    expect(a.youtube).toBe('EXRy3E66fi4');
+    expect(a.social?.youtube).toBe('https://www.youtube.com/watch?v=EXRy3E66fi4');
+  });
 });
