@@ -1,0 +1,19 @@
+{
+  "scenes": {
+    "hook": {
+      "dur": 6.4
+    },
+    "four-tiers": {
+      "dur": 8
+    },
+    "locked": {
+      "dur": 7.8
+    },
+    "scope-ladder": {
+      "dur": 7
+    },
+    "close": {
+      "dur": 4.7
+    }
+  }
+}

@@ -9,13 +9,16 @@
       "voice": 0.6
     },
     "diff-and-generate": {
-      "voice": 0.6
+      "voice": 0.6,
+      "dur": 5.6
     },
     "three-renders": {
-      "voice": 0.6
+      "voice": 0.6,
+      "dur": 7.4
     },
     "close": {
-      "voice": 0.6
+      "voice": 0.6,
+      "dur": 5.4
     }
   }
 }

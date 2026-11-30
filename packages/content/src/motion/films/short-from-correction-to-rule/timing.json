@@ -1,0 +1,19 @@
+{
+  "scenes": {
+    "hook": {
+      "dur": 5.4
+    },
+    "finding": {
+      "dur": 6.1
+    },
+    "ladder": {
+      "dur": 5.9
+    },
+    "dojo-loop": {
+      "dur": 7.1
+    },
+    "close": {
+      "dur": 6.3
+    }
+  }
+}

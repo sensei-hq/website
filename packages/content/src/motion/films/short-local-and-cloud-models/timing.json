@@ -1,0 +1,19 @@
+{
+  "scenes": {
+    "hook": {
+      "dur": 4.3
+    },
+    "laptop": {
+      "dur": 5.4
+    },
+    "engines": {
+      "dur": 8.2
+    },
+    "socket": {
+      "dur": 4.9
+    },
+    "close": {
+      "dur": 5.7
+    }
+  }
+}

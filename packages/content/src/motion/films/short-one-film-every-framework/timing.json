@@ -1,0 +1,19 @@
+{
+  "scenes": {
+    "hook": {
+      "dur": 4.4
+    },
+    "framework-free-core": {
+      "dur": 7.3
+    },
+    "three-wrappers": {
+      "dur": 5.8
+    },
+    "one-element-tag": {
+      "dur": 4.7
+    },
+    "close": {
+      "dur": 5.2
+    }
+  }
+}

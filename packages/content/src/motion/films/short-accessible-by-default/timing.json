@@ -1,0 +1,19 @@
+{
+  "scenes": {
+    "hook": {
+      "dur": 5.1
+    },
+    "captions": {
+      "dur": 5.1
+    },
+    "keyboard": {
+      "dur": 7.1
+    },
+    "chrome": {
+      "dur": 6.3
+    },
+    "close": {
+      "dur": 4.7
+    }
+  }
+}
