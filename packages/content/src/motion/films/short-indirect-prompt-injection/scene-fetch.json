@@ -1,0 +1,71 @@
+{
+ "components": [
+  {
+   "type": "board",
+   "id": "fetch-bg"
+  },
+  {
+   "type": "box",
+   "id": "fetch-card",
+   "cls": "card",
+   "style": "left:900px;top:200px;width:880px;height:560px;padding:32px",
+   "children": [
+    {
+     "type": "text",
+     "id": "fetch-label",
+     "tag": "h4",
+     "text": "{{fetch.label}}"
+    }
+   ]
+  },
+  {
+   "type": "head",
+   "id": "fetch-head",
+   "at": "ground",
+   "eyebrow": "{{fetch.eyebrow}}",
+   "line": "{{fetch.line}}",
+   "sub": "{{fetch.sub}}",
+   "style": "left:110px;top:300px;width:700px"
+  }
+ ],
+ "tracks": [
+  {
+   "kind": "effect",
+   "effect": "push",
+   "target": ".cam",
+   "t0": 0,
+   "dur": 10,
+   "from": 1,
+   "to": 1.02
+  },
+  {
+   "kind": "effect",
+   "effect": "showHead",
+   "target": ".fetch-head",
+   "t0": -0.4
+  },
+  {
+   "kind": "effect",
+   "effect": "fade",
+   "target": ".fetch-card",
+   "t0": 0.8
+  }
+ ],
+ "css": ".fetch-card { position:absolute; box-sizing:border-box; box-shadow:0 14px 30px rgba(0,0,0,.07) } .fetch-label { margin:0; font-size:24px; font-weight:600; letter-spacing:.08em; color:var(--mute) }",
+ "portrait": {
+  "hoist": [
+   ".fetch-head"
+  ],
+  "frame": [
+   640,
+   1000
+  ],
+  "crop": [
+   880,
+   180,
+   920,
+   600
+  ],
+  "css": ".fetch-head{left:70px!important;top:150px!important;width:940px!important}"
+ }
+}

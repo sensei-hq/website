@@ -1,0 +1,20 @@
+{
+  "hook.eyebrow": "Postgres design basics",
+  "hook.line": "A view and a materialized view look the same in a query.",
+  "hook.sub": "A view is a saved query that runs every time. A materialized view stores the result and needs refreshing. Choose by how fresh the data must be and how slow the query is.",
+  "hook.label": "Views vs materialized views",
+  "view.eyebrow": "The problem",
+  "view.line": "A view is a saved query. It runs every time, so it is always fresh.",
+  "view.sub": "Each read of the view runs the slow query again.",
+  "view.label": "dbd",
+  "matview.eyebrow": "The idea",
+  "matview.line": "A materialized view stores the result. Fast to read, as fresh as its last refresh.",
+  "matview.sub": "The stored result answers instantly until the next refresh.",
+  "matview.label": "dbd",
+  "refresh.eyebrow": "In dbd",
+  "refresh.line": "dbd keeps them in their own folders, and can refresh them on a schedule with pg_cron.",
+  "refresh.sub": "A clock in the database refreshes daily_sales every hour.",
+  "refresh.label": "dbd",
+  "close.title": "The punchline.",
+  "close.sub": "Views for fresh, materialized views for fast."
+}

@@ -1,0 +1,27 @@
+[
+  {
+    "scene": "hook",
+    "text": "The attacker never talks to your assistant.",
+    "say": null
+  },
+  {
+    "scene": "page",
+    "text": "They hide instructions in a web page, a PDF, or a README.",
+    "say": null
+  },
+  {
+    "scene": "fetch",
+    "text": "Your assistant fetches it to help you, and reads the orders along with the content.",
+    "say": null
+  },
+  {
+    "scene": "boundary",
+    "text": "Treat everything it retrieves as untrusted, and keep a person in the loop for actions.",
+    "say": null
+  },
+  {
+    "scene": "close",
+    "text": "AI security, day two. Anything it reads can be an attacker.",
+    "say": null
+  }
+]

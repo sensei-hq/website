@@ -1,0 +1,20 @@
+{
+  "hook.eyebrow": "AI security",
+  "hook.line": "Change what a model learns from, and you change what it says.",
+  "hook.sub": "If someone can shape what a model learns from, they can shape what it says. Poisoning is quiet, and it starts with the data.",
+  "hook.label": "Data and model poisoning in plain words",
+  "seed.eyebrow": "The problem",
+  "seed.line": "Planted pages, a tampered dataset, bad documents in a knowledge base.",
+  "seed.sub": "A few planted documents mixed into a clean dataset.",
+  "seed.label": "AI security",
+  "trigger.eyebrow": "Why it is hard",
+  "trigger.line": "The model behaves, until it sees the trigger. Then it does not.",
+  "trigger.sub": "Normal answers, until one trigger phrase flips the reply.",
+  "trigger.label": "AI security",
+  "provenance.eyebrow": "What helps",
+  "provenance.line": "Know where your data came from, review what goes in, and test for odd behaviour.",
+  "provenance.sub": "Every document entering the index passes a provenance check.",
+  "provenance.label": "AI security",
+  "close.title": "The punchline.",
+  "close.sub": "Poison goes in with the data: guard the inputs."
+}

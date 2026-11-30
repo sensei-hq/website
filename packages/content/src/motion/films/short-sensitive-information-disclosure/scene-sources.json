@@ -1,0 +1,71 @@
+{
+ "components": [
+  {
+   "type": "board",
+   "id": "sources-bg"
+  },
+  {
+   "type": "box",
+   "id": "sources-card",
+   "cls": "card",
+   "style": "left:900px;top:200px;width:880px;height:560px;padding:32px",
+   "children": [
+    {
+     "type": "text",
+     "id": "sources-label",
+     "tag": "h4",
+     "text": "{{sources.label}}"
+    }
+   ]
+  },
+  {
+   "type": "head",
+   "id": "sources-head",
+   "at": "ground",
+   "eyebrow": "{{sources.eyebrow}}",
+   "line": "{{sources.line}}",
+   "sub": "{{sources.sub}}",
+   "style": "left:110px;top:300px;width:700px"
+  }
+ ],
+ "tracks": [
+  {
+   "kind": "effect",
+   "effect": "push",
+   "target": ".cam",
+   "t0": 0,
+   "dur": 10,
+   "from": 1,
+   "to": 1.02
+  },
+  {
+   "kind": "effect",
+   "effect": "showHead",
+   "target": ".sources-head",
+   "t0": -0.4
+  },
+  {
+   "kind": "effect",
+   "effect": "fade",
+   "target": ".sources-card",
+   "t0": 0.8
+  }
+ ],
+ "css": ".sources-card { position:absolute; box-sizing:border-box; box-shadow:0 14px 30px rgba(0,0,0,.07) } .sources-label { margin:0; font-size:24px; font-weight:600; letter-spacing:.08em; color:var(--mute) }",
+ "portrait": {
+  "hoist": [
+   ".sources-head"
+  ],
+  "frame": [
+   640,
+   1000
+  ],
+  "crop": [
+   880,
+   180,
+   920,
+   600
+  ],
+  "css": ".sources-head{left:70px!important;top:150px!important;width:940px!important}"
+ }
+}

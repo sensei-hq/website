@@ -1,0 +1,71 @@
+{
+ "components": [
+  {
+   "type": "board",
+   "id": "drawer-bg"
+  },
+  {
+   "type": "box",
+   "id": "drawer-card",
+   "cls": "card",
+   "style": "left:900px;top:200px;width:880px;height:560px;padding:32px",
+   "children": [
+    {
+     "type": "text",
+     "id": "drawer-label",
+     "tag": "h4",
+     "text": "{{drawer.label}}"
+    }
+   ]
+  },
+  {
+   "type": "head",
+   "id": "drawer-head",
+   "at": "ground",
+   "eyebrow": "{{drawer.eyebrow}}",
+   "line": "{{drawer.line}}",
+   "sub": "{{drawer.sub}}",
+   "style": "left:110px;top:300px;width:700px"
+  }
+ ],
+ "tracks": [
+  {
+   "kind": "effect",
+   "effect": "push",
+   "target": ".cam",
+   "t0": 0,
+   "dur": 10,
+   "from": 1,
+   "to": 1.02
+  },
+  {
+   "kind": "effect",
+   "effect": "showHead",
+   "target": ".drawer-head",
+   "t0": -0.4
+  },
+  {
+   "kind": "effect",
+   "effect": "fade",
+   "target": ".drawer-card",
+   "t0": 0.8
+  }
+ ],
+ "css": ".drawer-card { position:absolute; box-sizing:border-box; box-shadow:0 14px 30px rgba(0,0,0,.07) } .drawer-label { margin:0; font-size:24px; font-weight:600; letter-spacing:.08em; color:var(--mute) }",
+ "portrait": {
+  "hoist": [
+   ".drawer-head"
+  ],
+  "frame": [
+   640,
+   1000
+  ],
+  "crop": [
+   880,
+   180,
+   920,
+   600
+  ],
+  "css": ".drawer-head{left:70px!important;top:150px!important;width:940px!important}"
+ }
+}

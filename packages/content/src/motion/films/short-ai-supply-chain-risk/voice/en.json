@@ -1,0 +1,27 @@
+[
+  {
+    "scene": "hook",
+    "text": "You didn't write the model. You still ship it.",
+    "say": null
+  },
+  {
+    "scene": "parts",
+    "text": "Downloaded weights, a third-party plugin, a public dataset, a fine-tuned adapter.",
+    "say": null
+  },
+  {
+    "scene": "swap",
+    "text": "Any of them can be tampered with, abandoned, or not what its name says.",
+    "say": null
+  },
+  {
+    "scene": "pin",
+    "text": "Know where each came from, pin versions and checksums, and review plugins like code.",
+    "say": null
+  },
+  {
+    "scene": "close",
+    "text": "AI security, day five. Your AI has a supply chain.",
+    "say": null
+  }
+]

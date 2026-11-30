@@ -1,0 +1,64 @@
+{
+  "title": "Indirect prompt injection: when the web page is the attacker",
+  "look": "Session board on a dot-grid desk: A web page with an instruction hidden in invisible text; The assistant fetches the page, and the hidden line enters its context; Retrieved text stays on the untrusted side of the line; and the AI security end card. Plain. Colors and type from the Zen-Sumi design system: washi paper, sumi ink, rationed vermillion for what is wrong, jade for what is right.",
+  "background": "#F3F0E9",
+  "dark": {
+    "background": "#1E1B18"
+  },
+  "fonts": {
+    "display": {
+      "family": "Fraunces",
+      "or": "fraunces",
+      "weights": [
+        300,
+        400
+      ]
+    },
+    "sans": {
+      "family": "Inter",
+      "or": "instrument-sans",
+      "weights": [
+        400,
+        600
+      ]
+    }
+  },
+  "scenes": [
+    {
+      "id": "hook",
+      "name": "hook",
+      "dur": 6,
+      "desc": "The question, large: “The attacker never talks to your assistant.”"
+    },
+    {
+      "id": "page",
+      "name": "page",
+      "dur": 6,
+      "desc": "A web page with an instruction hidden in invisible text."
+    },
+    {
+      "id": "fetch",
+      "name": "fetch",
+      "dur": 6,
+      "desc": "The assistant fetches the page, and the hidden line enters its context."
+    },
+    {
+      "id": "boundary",
+      "name": "boundary",
+      "dur": 6,
+      "desc": "Retrieved text stays on the untrusted side of the line."
+    },
+    {
+      "id": "close",
+      "name": "close",
+      "dur": 6,
+      "desc": "End card: AI security, “Anything the assistant reads can be an attacker.” and the article link."
+    }
+  ],
+  "palette": [
+    "#F9F6F1",
+    "#48413D",
+    "#1F1916",
+    "#C25237"
+  ]
+}

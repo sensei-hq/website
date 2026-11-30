@@ -1,0 +1,64 @@
+{
+  "title": "Data and model poisoning in plain words",
+  "look": "Session board on a dot-grid desk: A few planted documents mixed into a clean dataset; Normal answers, until one trigger phrase flips the reply; Every document entering the index passes a provenance check; and the AI security end card. Plain. Colors and type from the Zen-Sumi design system: washi paper, sumi ink, rationed vermillion for what is wrong, jade for what is right.",
+  "background": "#F3F0E9",
+  "dark": {
+    "background": "#1E1B18"
+  },
+  "fonts": {
+    "display": {
+      "family": "Fraunces",
+      "or": "fraunces",
+      "weights": [
+        300,
+        400
+      ]
+    },
+    "sans": {
+      "family": "Inter",
+      "or": "instrument-sans",
+      "weights": [
+        400,
+        600
+      ]
+    }
+  },
+  "scenes": [
+    {
+      "id": "hook",
+      "name": "hook",
+      "dur": 6,
+      "desc": "The question, large: “Change what a model learns from, and you change what it says.”"
+    },
+    {
+      "id": "seed",
+      "name": "seed",
+      "dur": 6,
+      "desc": "A few planted documents mixed into a clean dataset."
+    },
+    {
+      "id": "trigger",
+      "name": "trigger",
+      "dur": 6,
+      "desc": "Normal answers, until one trigger phrase flips the reply."
+    },
+    {
+      "id": "provenance",
+      "name": "provenance",
+      "dur": 6,
+      "desc": "Every document entering the index passes a provenance check."
+    },
+    {
+      "id": "close",
+      "name": "close",
+      "dur": 6,
+      "desc": "End card: AI security, “Poison goes in with the data: guard the inputs.” and the article link."
+    }
+  ],
+  "palette": [
+    "#F9F6F1",
+    "#48413D",
+    "#1F1916",
+    "#C25237"
+  ]
+}

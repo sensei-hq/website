@@ -1,0 +1,27 @@
+[
+  {
+    "scene": "hook",
+    "text": "The wiki says prices are positive. The database disagrees.",
+    "say": null
+  },
+  {
+    "scene": "bad",
+    "text": "Negative prices, orphan rows, two accounts with one email.",
+    "say": null
+  },
+  {
+    "scene": "rules",
+    "text": "Not null, unique, check and foreign keys state the rule, and enforce it.",
+    "say": null
+  },
+  {
+    "scene": "read",
+    "text": "In dbd they live in the table's file, and dbd dbml carries them into the docs.",
+    "say": null
+  },
+  {
+    "scene": "close",
+    "text": "dbd. Rules the database keeps.",
+    "say": null
+  }
+]

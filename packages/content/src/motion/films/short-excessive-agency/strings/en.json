@@ -1,0 +1,20 @@
+{
+  "hook.eyebrow": "AI security",
+  "hook.line": "An agent that can do everything will, one day, do the wrong thing.",
+  "hook.sub": "An agent that can read mail, send mail, move money and delete files will one day do one of those for the wrong reason. Give it less.",
+  "hook.label": "Excessive agency: the agent with the keys to everything",
+  "keys.eyebrow": "The problem",
+  "keys.line": "Full mailbox, full drive, an admin token. Just in case.",
+  "keys.sub": "An agent holding a ring of keys: mail, files, payments, admin.",
+  "keys.label": "AI security",
+  "wrong.eyebrow": "Why it matters",
+  "wrong.line": "One bad instruction, one misread request, and it acts with all of it.",
+  "wrong.sub": "One misread request, and the agent deletes instead of archiving.",
+  "wrong.label": "AI security",
+  "least.eyebrow": "What helps",
+  "least.line": "Give it the fewest tools and the narrowest access, and ask before anything irreversible.",
+  "least.sub": "Two keys left on the ring, and an approval step.",
+  "least.label": "AI security",
+  "close.title": "The punchline.",
+  "close.sub": "Give agents the least they need, and approve the rest."
+}

@@ -1,0 +1,20 @@
+{
+  "hook.eyebrow": "Postgres design basics",
+  "hook.line": "Names outlive the people who chose them.",
+  "hook.sub": "Names outlive the people who chose them. Lower-case snake_case, one rule for plurals, and keys named the same way everywhere.",
+  "hook.label": "Naming conventions that age well",
+  "mixed.eyebrow": "The problem",
+  "mixed.line": "UserID, user_id, usr, and a table called Data2.",
+  "mixed.sub": "UserID, user_id, usr and Data2 side by side.",
+  "mixed.label": "dbd",
+  "rules.eyebrow": "The idea",
+  "rules.line": "Lower-case snake case. One rule for plurals. Foreign keys named for what they point at.",
+  "rules.sub": "Four rules, written down once.",
+  "rules.label": "dbd",
+  "files.eyebrow": "In dbd",
+  "files.line": "In dbd, the file name is the table name, so the rule shows in every review.",
+  "files.sub": "A file rename in a pull request fixes a table name.",
+  "files.label": "dbd",
+  "close.title": "The punchline.",
+  "close.sub": "Decide the naming rules once, and let reviews keep them."
+}

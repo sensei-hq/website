@@ -1,0 +1,20 @@
+{
+  "hook.eyebrow": "AI security",
+  "hook.line": "Every model call costs money.",
+  "hook.sub": "Every model call costs money and compute. Without limits, one script, one loop or one curious user can run up the bill or take the service down.",
+  "hook.label": "Unbounded consumption: the denial-of-wallet attack",
+  "flood.eyebrow": "The problem",
+  "flood.line": "A script sends ten thousand long requests. Or an agent loops all night.",
+  "flood.sub": "A wall of long requests, and an agent looping overnight.",
+  "flood.label": "AI security",
+  "bill.eyebrow": "Why it matters",
+  "bill.line": "The service slows, the quota runs out, and the bill arrives.",
+  "bill.sub": "Latency climbs, the quota hits zero, and the invoice lands.",
+  "bill.label": "AI security",
+  "limits.eyebrow": "What helps",
+  "limits.line": "Rate-limit each user, cap tokens and steps, and set a budget that stops spending.",
+  "limits.sub": "Each request passes a rate limit, a token cap and a budget gate.",
+  "limits.label": "AI security",
+  "close.title": "The punchline.",
+  "close.sub": "Put a limit on every call: requests, tokens, steps and spend."
+}
