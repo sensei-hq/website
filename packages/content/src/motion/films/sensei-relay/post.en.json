@@ -1,0 +1,22 @@
+{
+  "youtube": {
+    "title": "Many assistants, one goal",
+    "description": "Sensei Relay\n\n0:00 In silos + You relay\n0:18 Register + Plan and dispatch\n0:35 Review and gate + Always on\n\nhttps://sensei-hq.com/articles/sensei-relay",
+    "tags": [
+      "multi-agent",
+      "ai-assisted-development",
+      "orchestration",
+      "sensei"
+    ],
+    "short": false
+  },
+  "instagram_reel": {
+    "caption": "Many assistants, one goal. Assistants work in silos, and you end up as the relay between them. Sensei Relay aims to turn them into one collaborative workflow, with a controller, contributors, cross-review and a gate that decides when the goal is met.\n\nFull explainer: link in bio (sensei-hq.com/articles).\n\n#multiagent #aiassisteddevelopment #orchestration #sensei"
+  },
+  "x": {
+    "text": "Many assistants, one goal: Assistants work in silos, and you end up as the relay between them. Sensei Relay aims to turn them into one collaborative workflow, with a controller, contributors, cross-review and a gate that decides when the goal is met.",
+    "thread": [
+      "The full explainer, with the film: https://sensei-hq.com/articles/sensei-relay"
+    ]
+  }
+}

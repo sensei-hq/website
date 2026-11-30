@@ -1,6 +1,7 @@
-// Narration in production. scripts/sync_voice.py publishes each published article's film takes to the public media
-// bucket as voice/<film>/take-NN.mp3 (scene N plays take N) and writes voice-manifest.json; the player asks voiceUrl
-// for a scene's take. Each site serves them from its own media domain (one bucket behind both).
+// Narration in production. `bun run voice:sync` (emaki voice-web --published) publishes each published article's
+// film takes to the public media bucket as voice/<film>/take-NN.mp3 (scene N plays take N) and writes
+// voice-manifest.json; the player asks voiceUrl for a scene's take. Each site serves them from its own media
+// domain (one bucket behind both).
 import MANIFEST from './voice-manifest.json';
 import { film } from './films.js';
 

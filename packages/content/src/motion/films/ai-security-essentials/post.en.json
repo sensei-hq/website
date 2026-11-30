@@ -1,0 +1,23 @@
+{
+  "youtube": {
+    "title": "AI security essentials",
+    "description": "AI Security Essentials\n\n0:00 New doors\n0:12 The top ten\n0:37 Prompt injection\n0:56 AI phishing\n1:14 Too much power\n1:28 Protect data\n1:44 Responsible AI\n2:03 Defence in depth + End card\n\nhttps://sensei-hq.com/articles/ai-security-essentials",
+    "tags": [
+      "ai-security",
+      "owasp",
+      "prompt-injection",
+      "responsible-ai",
+      "governance"
+    ],
+    "short": false
+  },
+  "instagram_reel": {
+    "caption": "AI security essentials. Every assistant you add is a new way into your data and systems. The ten risks to know, the three that bite most often, and the controls that keep AI useful without making it a liability.\n\nFull explainer: link in bio (sensei-hq.com/articles).\n\n#aisecurity #owasp #promptinjection #responsibleai #governance"
+  },
+  "x": {
+    "text": "AI security essentials: Every assistant you add is a new way into your data and systems. The ten risks to know, the three that bite most often, and the controls that keep AI useful without making it a liability.",
+    "thread": [
+      "The full explainer, with the film: https://sensei-hq.com/articles/ai-security-essentials"
+    ]
+  }
+}

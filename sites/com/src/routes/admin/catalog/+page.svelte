@@ -9,8 +9,7 @@
     data.rows.filter((r) =>
       filter === 'live' ? r.live : filter === 'scheduled' ? !r.live : filter === 'missing' ? r.live && r.youtube.state !== 'posted' : true),
   );
-  const onYouTube = $derived(data.rows.filter((r) => r.live && r.youtube.state === 'posted').length);
-  const liveCount = $derived(data.rows.filter((r) => r.live).length);
+  const c = $derived(data.counts);
 </script>
 
 <svelte:head><title>Admin · Catalog · Sensei HQ</title><meta name="robots" content="noindex" /></svelte:head>
@@ -21,7 +20,9 @@
       <p class="mono eyebrow"><a href="/admin">Admin</a> · catalog</p>
       <h1 class="display">Catalog</h1>
     </div>
-    <p class="mono who">{onYouTube} of {liveCount} live articles on YouTube</p>
+    <p class="mono who">
+      {c.onYouTube} of {c.articles} articles on YouTube · {c.liveOnYouTube} of {c.live} live · {c.staged} staged for review
+    </p>
   </header>
 
   {#if !data.ready}<p class="warn">No database is bound (DB). See docs/posting.md, step 2.</p>{/if}
@@ -47,7 +48,7 @@
             {:else if r.youtube.state === 'staged'}
               <a class="state awaiting" href="/admin/catalog/{r.slug}">Review and publish</a>
             {:else}
-              <span class="state" title="Render it, then run films/tools/stage.py {r.slug}">not staged</span>
+              <span class="state" title="Render and build it, then run bunx emaki stage {r.slug}">not staged</span>
             {/if}
           </td>
         </tr>

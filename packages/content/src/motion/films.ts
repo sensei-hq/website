@@ -29,7 +29,7 @@ const voiceText = import.meta.glob('./films/*/voice/*.json', { eager: true, impo
 const { filmSource } = viteSource({ films, scenes, timings, raw, logos, voiceText });
 
 // Narration: in dev, takes stream from the review API (films/, gitignored) so fresh takes can be checked; deployed,
-// the published takes come from the media bucket (voice.ts, written by scripts/sync_voice.py).
+// the published takes come from the media bucket (voice.ts, written by `bun run voice:sync`).
 const narration = async (slug: string, locale: string, scene: string) =>
   (import.meta.env.DEV ? takeUrl(slug, scene) : typeof location === 'undefined' ? null : voiceUrl(slug, scene, location.hostname)) ??
   ((await filmSource.voice?.(slug, locale, scene)) ?? null);

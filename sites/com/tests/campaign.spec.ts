@@ -112,3 +112,23 @@ test.describe('Campaign scenes inspector', () => {
     }
   });
 });
+
+// Staging runs on emaki-cli: a dry run prints the day's posts with its Short film's video and sends nothing.
+// production/ is gitignored, so this needs a checkout where emaki built that Short.
+test('stage dry run posts the Short film emaki built', async ({ request }) => {
+  const { existsSync } = await import('node:fs');
+  test.skip(!existsSync('../../production/short-schema-as-code/en/out/short-schema-as-code-en-9x16.mp4'), 'no emaki build here');
+  const res = await request.post('/api/campaign/schema-as-code/publish', { data: { dryRun: true } });
+  expect(res.ok()).toBe(true);
+  const body = (await res.json()) as { dryRun: boolean; log: string };
+  expect(body.dryRun).toBe(true);
+  expect(body.log).toContain('schema-as-code/short-schema-as-code-en-9x16.mp4');
+  expect(body.log).toContain('https://sensei-hq.org/articles/schema-as-code');
+});
+
+test('takes play from production/', async ({ request }) => {
+  const { existsSync } = await import('node:fs');
+  test.skip(!existsSync('../../production/short-schema-as-code/en/takes/take-01.wav'), 'no takes here');
+  const res = await request.get('/api/campaign/schema-as-code/takes/1');
+  expect(res.headers()['content-type']).toBe('audio/wav');
+});

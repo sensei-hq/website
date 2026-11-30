@@ -33,6 +33,16 @@ export function catalogRows(o: {
     .sort((a, b) => b.date.localeCompare(a.date) || a.slug.localeCompare(b.slug));
 }
 
+/** The catalog header: every article on YouTube (a scheduled one's video can go up early), the live articles that
+ *  have one, and the videos staged for review. */
+export function catalogCounts(rows: CatalogRow[]) {
+  const live = rows.filter((r) => r.live), on = (r: CatalogRow) => r.youtube.state === 'posted';
+  return {
+    articles: rows.length, onYouTube: rows.filter(on).length, live: live.length, liveOnYouTube: live.filter(on).length,
+    staged: rows.filter((r) => r.youtube.state === 'staged').length,
+  };
+}
+
 /** The links of live articles, by slug: what a public page may show. A scheduled article's link stays unannounced. */
 export function publicLinks(links: LinkRow[], live: Set<string>): Record<string, Record<string, string>> {
   const out: Record<string, Record<string, string>> = {};

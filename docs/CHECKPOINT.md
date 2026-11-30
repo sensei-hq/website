@@ -1,28 +1,25 @@
-# Checkpoint: all 16 live articles' videos staged; owner reviews and publishes in /admin/catalog
+# Checkpoint — video pipeline onto emaki-cli (2026-11-30)
 
-## Slice
-Publish desk (docs/plan/publish-desk.md on feat/publish-desk): D1 catalog, /admin/catalog with Publish to
-YouTube, both sites read /api/catalog. Owner-agreed 2026-11-28.
+**Slice:** done. The film pipeline and narration run on emaki-cli 0.13.0; the Python film tools are retired.
 
 ## Done
-- Live on main (300dde2, #25): catalog (#22), narration for protected-by-default (#23), checkpoint (#24).
-- Stager Access service token `sensei-stager` (expires 2027-11-29): films/.env (STAGER_CLIENT_ID/SECRET),
-  own non_identity policy on the "sensei-hq admin" Access app only, STAGER_CLIENT_IDS on `website`.
-- Staged (prod D1 `staged`: 16 youtube rows, 16 slugs): 13 dark Shorts + 3 films (video, captions, thumb).
-- films/tools/stage.py (local, gitignored, tests pass): links .org articles to sensei-hq.org; sends its own
-  User-Agent (Cloudflare 1010 blocks urllib's) and Origin (SvelteKit CSRF blocks cross-site text/plain PUT).
+- emaki 0.11.0–0.13.0 published. Website #33 (pipeline on emaki) and #34 (narration via
+  `bun run voice:sync` = `emaki voice-web --published`; sync_voice.py removed) merged into develop.
+- Real narration sync: 17 films in sensei-hq-media; manifest includes short-roles-in-one-place.
+- Cleanup: films/tools/retired deleted; takes.pre-emaki backups deleted after a byte-for-byte match with
+  production/ (takes folders are symlinks to production/<film>/en/takes); merged branches pruned.
 
-## Remain
-1. Owner reviews each in /admin/catalog ("Live, not on YouTube") and presses Publish.
-2. Add D4 (dark renders) + the catalog decision to docs/plan/publish-desk.md.
-3. Phase E (library READMEs → .org); Phase D; Sensei #539/#540/#541.
+## Remaining
+1. films/tools still holds campaign.py, carousel.py, gen_takes.py, uploader.py (the dev voice route runs
+   gen_takes.py); launchd plist points at a missing post.py and is not loaded.
+2. emaki follow-up (optional): name the missing libass (ffmpeg-full) when --captions cannot burn.
+3. develop → main release not requested yet.
 
 ## Next command
-open https://sensei-hq.com/admin/catalog
+`bun run voice:sync` after each publish date (narrates newly published films).
 
 ## Open questions
-- Same tier prices for Sensei and Torii?
+- Short end cards show `sensei-hq.com/articles/<slug>` on screen for library articles (301s to .org; works).
 
 ## Known broken
-- motion-parity portrait frame flakes on CI (evidence kept). qlty out of minutes.
-- Large uploads from the Mac sometimes drop (broken pipe / TLS); rerunning stage.py succeeds.
+- None. The 16 staged videos await owner review at /admin/catalog/<slug>.

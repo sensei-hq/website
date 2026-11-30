@@ -4,6 +4,10 @@
   "workspaces": {
     "": {
       "name": "sensei-site",
+      "devDependencies": {
+        "@senseihq/emaki-cli": "0.13.0",
+        "playwright": "1.65.0",
+      },
     },
     "packages/articles": {
       "name": "@site/articles",
@@ -411,6 +415,8 @@
     "@rolldown/pluginutils": ["@rolldown/pluginutils@1.0.1", "", {}, "sha512-2j9bGt5Jh8hj+vPtgzPtl72j0yRxHAyumoo6TNfAjsLB04UtpSvPbPcDcBMxz7n+9CYB0c1GxQFxYRg2jimqGw=="],
 
     "@senseihq/emaki": ["@senseihq/emaki@0.8.0", "", {}, "sha512-g87oQnhZUjrBijF/5weFlrvXKKOFayTg1paLoOJAO9oZNzQvw7LmRnIWSRqsG5AtRk2Ysk970hD/Pq7/N877mg=="],
+
+    "@senseihq/emaki-cli": ["@senseihq/emaki-cli@0.13.0", "", { "dependencies": { "@senseihq/emaki": "0.13.0", "@senseihq/emaki-posting": "0.13.0", "sade": "^1.8.1" }, "peerDependencies": { "playwright": ">=1.40" }, "optionalPeers": ["playwright"], "bin": { "emaki": "src/index.js" } }, "sha512-foy6jDdRa5lK6RemEZrk0J6fxTQiQFRQTpOsjQUKkG4K8ixwO6+yKrA3F2DipeLIdQ3LuxS55iodO17VlJ1C0g=="],
 
     "@senseihq/emaki-posting": ["@senseihq/emaki-posting@0.8.0", "", {}, "sha512-IrJT5OAGYtqBpE7hRDGN7C/hhfgwwgD8E0nTrduNFl3MzHT/7hd5ethnBOs0T0I/E72inAw1tslpqd/ZA+xbig=="],
 
@@ -1035,6 +1041,10 @@
     "zwitch": ["zwitch@2.0.4", "", {}, "sha512-bXE4cR/kVZhKZX/RjPEflHaKVhUVl85noU3v6b8apfQEc1x4A+zBxjZ4lN8LqGd6WZ3dl98pY4o717VFmoPp+A=="],
 
     "@cspotcode/source-map-support/@jridgewell/trace-mapping": ["@jridgewell/trace-mapping@0.3.9", "", { "dependencies": { "@jridgewell/resolve-uri": "^3.0.3", "@jridgewell/sourcemap-codec": "^1.4.10" } }, "sha512-3Belt6tdc8bPgAtbcmdtNJlirVoTmEb5e2gC94PnkwEW9jI6CAHUeoG85tjWP5WquqfavoMtMwiG4P926ZKKuQ=="],
+
+    "@senseihq/emaki-cli/@senseihq/emaki": ["@senseihq/emaki@0.13.0", "", {}, "sha512-OzjVMbig/agoBnvbUum1HGAbsRyV7f848dfRYOHFW7QVIwnWqUPIwMS3wQDUVvh5/cPMPSx+6otuqvKrdfMtDw=="],
+
+    "@senseihq/emaki-cli/@senseihq/emaki-posting": ["@senseihq/emaki-posting@0.13.0", "", {}, "sha512-Z2Kc4zfXyKEDnbxHCr9y+e/z7iAUqbPHfPWtOmtqgSKW15U+QYHVZr1Pj/DuUFG0ln4msqGtJXL/YxwX3kZRTg=="],
 
     "@sveltejs/vite-plugin-svelte/magic-string": ["magic-string@1.4.5", "", { "dependencies": { "@jridgewell/sourcemap-codec": "^1.6.0" } }, "sha512-oLLC2+YvQUfAa+vxoufE/yc1icb87M9iXIRqAoR/2EhE/8cb3SF/+Gi0c2By1B+5Vz2e2vQtUvHiu1+63Znh+w=="],
 

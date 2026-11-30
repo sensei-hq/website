@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { DatabaseSync } from 'node:sqlite';
-import { catalogRows, publicLinks, readLinks, catalogResponse, type LinkRow } from './catalog';
+import { catalogCounts, catalogRows, publicLinks, readLinks, catalogResponse, type LinkRow } from './catalog';
 import type { StagedRow } from '@senseihq/emaki-posting';
 
 // The catalog: every article of both sites with where it has been posted. The posting state lives in D1 (the desk's
@@ -10,7 +10,8 @@ const migration = (n: string) => readFileSync(new URL(`../../../migrations/${n}`
 function db() {
   const d = new DatabaseSync(':memory:');
   const runScript = d.exec.bind(d);
-  for (const m of ['0001_posting.sql', '0002_planning.sql', '0003_catalog.sql']) runScript(migration(m));
+  const dir = new URL('../../../migrations/', import.meta.url);
+  for (const m of readdirSync(dir).filter((f) => f.endsWith('.sql')).sort()) runScript(migration(m));
   // The D1 shape the site uses: prepare(sql).bind(...).all() / .first() / .run().
   const prepare = (sql: string) => {
     let args: unknown[] = [];
@@ -32,10 +33,12 @@ const A = (slug: string, date: string, product = 'sensei', youtube = '') =>
 const staged = (slug: string): StagedRow => ({ slug, channel: 'youtube', content_sha: 'abc', staged_by: 'mac', staged_at: '2026-11-27T00:00:00Z', post: { title: slug, media: [{ key: `${slug}/short.mp4`, sha256: 'v', type: 'video/mp4' }] } });
 
 describe('the catalog view', () => {
-  it('starts with the video posted by hand before the desk existed', async () => {
+  // The first video, uploaded by hand (d8CqyKoBFto), was replaced on 2026-11-30 by its dark render; the light one is
+  // private, so the catalog links the dark one.
+  it('links stop-repeating-yourself\'s dark video, which replaced the one posted by hand', async () => {
     const links = await readLinks(db());
     expect(links).toEqual([
-      { slug: 'stop-repeating-yourself', channel: 'youtube', url: 'https://www.youtube.com/watch?v=d8CqyKoBFto', external_id: 'd8CqyKoBFto', posted_at: '2026-11-15T09:01:36Z' },
+      { slug: 'stop-repeating-yourself', channel: 'youtube', url: 'https://www.youtube.com/watch?v=EXRy3E66fi4', external_id: 'EXRy3E66fi4', posted_at: '2026-11-30T11:35:54Z' },
     ]);
   });
 
@@ -49,10 +52,11 @@ describe('the catalog view', () => {
     expect(a).toEqual([{ slug: 'a', channel: 'youtube', url: 'https://www.youtube.com/shorts/two', external_id: 'two', posted_at: '2026-11-21T10:00:00Z' }]);
   });
 
-  it('applying the migration twice adds the hand-posted video once', () => {
+  it('applying the migrations twice adds each video once', () => {
     const d = db();
     d.runScript(migration('0003_catalog.sql'));
-    expect({ ...(d.raw.prepare("SELECT count(*) AS n FROM posts WHERE slug = 'stop-repeating-yourself'").get() as object) }).toEqual({ n: 1 });
+    d.runScript(migration('0004_stop-repeating-dark.sql'));
+    expect({ ...(d.raw.prepare("SELECT count(*) AS n FROM posts WHERE slug = 'stop-repeating-yourself'").get() as object) }).toEqual({ n: 2 });
   });
 });
 
@@ -81,6 +85,17 @@ describe('catalogRows', () => {
 
   it('a link already written in the article counts as posted', () => {
     expect(by('in-index').youtube).toEqual({ state: 'posted', url: 'https://www.youtube.com/watch?v=d8CqyKoBFto' });
+  });
+
+  // The header counts every video on YouTube, a scheduled article's too (stop-repeating-yourself went up before its
+  // date), beside how many live articles have one and how many videos wait for review.
+  it('counts every article on YouTube, the live ones on YouTube, and the staged videos', () => {
+    const withScheduled = catalogRows({
+      articles: [A('early', '2026-12-07', 'sensei', 'd8CqyKoBFto'), A('ready', '2026-11-20'), A('old', '2026-11-12')],
+      links: [], staged: [staged('ready')], schedule: [], today: '2026-11-28',
+    });
+    expect(catalogCounts(withScheduled)).toEqual({ articles: 3, onYouTube: 1, live: 2, liveOnYouTube: 0, staged: 1 });
+    expect(catalogCounts(rows)).toEqual({ articles: 5, onYouTube: 2, live: 4, liveOnYouTube: 2, staged: 1 });
   });
 });
 

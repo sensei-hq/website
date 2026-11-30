@@ -57,7 +57,7 @@
       if (chromeOn) chrome = mountPlayerChrome(player, show, { film: f.slug, stage: host });
     })();
     if (capture) {
-      // Frame-exact control for render.py: seek(t) draws film time t (seconds) and resolves once painted.
+      // Frame-exact control for emaki render: seek(t) draws film time t (seconds) and resolves once painted.
       const size = SIZES[layout];
       (window as unknown as { __show: unknown }).__show = {
         meta: { slug: f.slug, title: f.title, w: size[0], h: size[1], layout, duration: tl.duration, scenes: tl.scenes, cover: coverTime(f) },

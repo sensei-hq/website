@@ -51,7 +51,7 @@ export interface Article {
   series?: string;
   /** YouTube video id once uploaded; until then a wide film shows the title card and a short shows nothing. */
   youtube: string;
-  /** The film's cover frame (its closing punchline card), saved by films/tools/render.py as static/covers/<slug>.jpg:
+  /** The film's cover frame (its closing punchline card), saved by `emaki render` as static/covers/<slug>.jpg:
    *  the link-preview image, and the film card's face until the video is on YouTube. */
   cover?: string;
   /** 'wide' = 16:9 narrated film; 'short' = 9:16 YouTube Short. */
