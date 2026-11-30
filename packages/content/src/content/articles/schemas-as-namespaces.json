@@ -1,0 +1,52 @@
+{
+  "sections": [
+    {
+      "id": "drawer",
+      "eyebrow": "The problem",
+      "title": "Everything in public",
+      "body": [
+        "Small databases start in the public schema. Two years later it holds every table, view and function the product ever needed, and nobody can tell which belong together or who may touch them."
+      ],
+      "motion": {
+        "film": "short-schemas-as-namespaces",
+        "scene": "drawer"
+      },
+      "caption": "One long list of tables in the public schema."
+    },
+    {
+      "id": "group",
+      "eyebrow": "The idea",
+      "title": "Schemas are namespaces",
+      "body": [
+        "A Postgres schema groups objects under a name: app.orders, billing.invoices, audit.events. Each schema has its own grants, so a read-only reporting role or a locked-down audit area is a permission, not a convention."
+      ],
+      "code": {
+        "lang": "sql",
+        "text": "create schema if not exists billing;\ngrant usage on schema billing to reporting;\n\nselect * from billing.invoices;"
+      },
+      "motion": {
+        "film": "short-schemas-as-namespaces",
+        "scene": "group"
+      },
+      "caption": "Tables sorted into app, billing and audit, each with its own lock."
+    },
+    {
+      "id": "folders",
+      "eyebrow": "In dbd",
+      "title": "The folder is the schema",
+      "body": [
+        "dbd reads the schema from the path: ddl/table/billing/invoices.ddl is billing.invoices. The schemas a project uses are listed under schemas: in design.yaml, and dbd creates them for you."
+      ],
+      "code": {
+        "lang": "text",
+        "text": "schemas: [app, billing, audit]\n\nddl/table/app/orders.ddl\nddl/table/billing/invoices.ddl\nddl/table/audit/events.ddl"
+      },
+      "motion": {
+        "film": "short-schemas-as-namespaces",
+        "scene": "folders"
+      },
+      "caption": "Folders named app, billing and audit become schemas."
+    }
+  ],
+  "takeaway": "Group tables by schema, and let the folder name it."
+}

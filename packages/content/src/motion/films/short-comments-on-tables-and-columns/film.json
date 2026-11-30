@@ -1,0 +1,64 @@
+{
+  "title": "Comments on tables and columns",
+  "look": "Session board on a dot-grid desk: Three readers, three guesses about one column; The column’s meaning, shown next to its type; A column comment becomes a note in the DBML; and the dbd end card. Plain. Colors and type from the Zen-Sumi design system: washi paper, sumi ink, rationed vermillion for what is wrong, jade for what is right.",
+  "background": "#F3F0E9",
+  "dark": {
+    "background": "#1E1B18"
+  },
+  "fonts": {
+    "display": {
+      "family": "Fraunces",
+      "or": "fraunces",
+      "weights": [
+        300,
+        400
+      ]
+    },
+    "sans": {
+      "family": "Inter",
+      "or": "instrument-sans",
+      "weights": [
+        400,
+        600
+      ]
+    }
+  },
+  "scenes": [
+    {
+      "id": "hook",
+      "name": "hook",
+      "dur": 6,
+      "desc": "The question, large: “What does the column status mean? Ask the database.”"
+    },
+    {
+      "id": "guess",
+      "name": "guess",
+      "dur": 6,
+      "desc": "Three readers, three guesses about one column."
+    },
+    {
+      "id": "comment",
+      "name": "comment",
+      "dur": 6,
+      "desc": "The column’s meaning, shown next to its type."
+    },
+    {
+      "id": "dbml",
+      "name": "dbml",
+      "dur": 6,
+      "desc": "A column comment becomes a note in the DBML."
+    },
+    {
+      "id": "close",
+      "name": "close",
+      "dur": 6,
+      "desc": "End card: dbd, “Store the meaning with the data.” and the article link."
+    }
+  ],
+  "palette": [
+    "#F9F6F1",
+    "#48413D",
+    "#1F1916",
+    "#C25237"
+  ]
+}

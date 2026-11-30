@@ -1,0 +1,64 @@
+{
+  "title": "Excessive agency: the agent with the keys to everything",
+  "look": "Session board on a dot-grid desk: An agent holding a ring of keys: mail, files, payments, admin; One misread request, and the agent deletes instead of archiving; Two keys left on the ring, and an approval step; and the AI security end card. Plain. Colors and type from the Zen-Sumi design system: washi paper, sumi ink, rationed vermillion for what is wrong, jade for what is right.",
+  "background": "#F3F0E9",
+  "dark": {
+    "background": "#1E1B18"
+  },
+  "fonts": {
+    "display": {
+      "family": "Fraunces",
+      "or": "fraunces",
+      "weights": [
+        300,
+        400
+      ]
+    },
+    "sans": {
+      "family": "Inter",
+      "or": "instrument-sans",
+      "weights": [
+        400,
+        600
+      ]
+    }
+  },
+  "scenes": [
+    {
+      "id": "hook",
+      "name": "hook",
+      "dur": 6,
+      "desc": "The question, large: “An agent that can do everything will, one day, do the wrong thing.”"
+    },
+    {
+      "id": "keys",
+      "name": "keys",
+      "dur": 6,
+      "desc": "An agent holding a ring of keys: mail, files, payments, admin."
+    },
+    {
+      "id": "wrong",
+      "name": "wrong",
+      "dur": 6,
+      "desc": "One misread request, and the agent deletes instead of archiving."
+    },
+    {
+      "id": "least",
+      "name": "least",
+      "dur": 6,
+      "desc": "Two keys left on the ring, and an approval step."
+    },
+    {
+      "id": "close",
+      "name": "close",
+      "dur": 6,
+      "desc": "End card: AI security, “Give agents the least they need, and approve the rest.” and the article link."
+    }
+  ],
+  "palette": [
+    "#F9F6F1",
+    "#48413D",
+    "#1F1916",
+    "#C25237"
+  ]
+}

@@ -1,0 +1,27 @@
+[
+  {
+    "scene": "hook",
+    "text": "Names outlive the people who chose them.",
+    "say": null
+  },
+  {
+    "scene": "mixed",
+    "text": "UserID, user_id, usr, and a table called Data2.",
+    "say": null
+  },
+  {
+    "scene": "rules",
+    "text": "Lower-case snake case. One rule for plurals. Foreign keys named for what they point at.",
+    "say": null
+  },
+  {
+    "scene": "files",
+    "text": "In dbd, the file name is the table name, so the rule shows in every review.",
+    "say": null
+  },
+  {
+    "scene": "close",
+    "text": "dbd. Names that age well.",
+    "say": null
+  }
+]

@@ -1,0 +1,20 @@
+{
+  "hook.eyebrow": "Postgres design basics",
+  "hook.line": "What does the column status mean? Ask the database.",
+  "hook.sub": "COMMENT ON puts the meaning of a table or column in the database itself, where every tool can read it. A column called status deserves a sentence.",
+  "hook.label": "Comments on tables and columns",
+  "guess.eyebrow": "The problem",
+  "guess.line": "Without comments, everyone guesses, or hunts for the one person who knows.",
+  "guess.sub": "Three readers, three guesses about one column.",
+  "guess.label": "dbd",
+  "comment.eyebrow": "The idea",
+  "comment.line": "Comment on stores the meaning in the database, where every tool can see it.",
+  "comment.sub": "The column’s meaning, shown next to its type.",
+  "comment.label": "dbd",
+  "dbml.eyebrow": "In dbd",
+  "dbml.line": "dbd keeps comments in the table's file, and writes column comments into DBML.",
+  "dbml.sub": "A column comment becomes a note in the DBML.",
+  "dbml.label": "dbd",
+  "close.title": "The punchline.",
+  "close.sub": "Store the meaning with the data."
+}

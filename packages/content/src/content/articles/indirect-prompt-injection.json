@@ -1,0 +1,49 @@
+{
+  "sections": [
+    {
+      "id": "page",
+      "eyebrow": "The problem",
+      "title": "Instructions hidden in content",
+      "body": [
+        "Indirect prompt injection puts the attack in something the assistant will read later: white-on-white text on a web page, a comment in a repository, a line in a shared document. The user asks an innocent question; the retrieved content carries the payload."
+      ],
+      "motion": {
+        "film": "short-indirect-prompt-injection",
+        "scene": "page"
+      },
+      "caption": "A web page with an instruction hidden in invisible text."
+    },
+    {
+      "id": "fetch",
+      "eyebrow": "Why it works",
+      "title": "Retrieval brings the attacker in",
+      "body": [
+        "Browsing, retrieval-augmented generation and coding agents all pull outside text into the model’s context. The model reads that text with the same weight as everything else, which is why OWASP treats direct and indirect injection as one risk (LLM01)."
+      ],
+      "motion": {
+        "film": "short-indirect-prompt-injection",
+        "scene": "fetch"
+      },
+      "caption": "The assistant fetches the page, and the hidden line enters its context."
+    },
+    {
+      "id": "boundary",
+      "eyebrow": "What helps",
+      "title": "Draw the boundary at actions",
+      "body": [
+        "You cannot vet every page, but you can decide what happens after the assistant reads one."
+      ],
+      "points": [
+        "Label retrieved content as untrusted in the prompt",
+        "Never let retrieved text trigger a tool on its own",
+        "Show sources, and confirm actions with a person"
+      ],
+      "motion": {
+        "film": "short-indirect-prompt-injection",
+        "scene": "boundary"
+      },
+      "caption": "Retrieved text stays on the untrusted side of the line."
+    }
+  ],
+  "takeaway": "Anything the assistant reads can be an attacker."
+}

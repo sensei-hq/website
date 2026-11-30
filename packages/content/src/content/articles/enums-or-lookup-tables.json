@@ -1,0 +1,52 @@
+{
+  "sections": [
+    {
+      "id": "enum",
+      "eyebrow": "Option one",
+      "title": "An enum is a type",
+      "body": [
+        "A Postgres enum is a type with a fixed, ordered set of labels. It is compact and strict, and suits lists that rarely change. Adding a value is ALTER TYPE … ADD VALUE; removing one means recreating the type."
+      ],
+      "code": {
+        "lang": "sql",
+        "text": "create type app.order_status as enum ('pending', 'paid', 'shipped');\n\nalter type app.order_status add value 'refunded';"
+      },
+      "motion": {
+        "film": "short-enums-or-lookup-tables",
+        "scene": "enum"
+      },
+      "caption": "order_status: four labels, fixed in the schema."
+    },
+    {
+      "id": "table",
+      "eyebrow": "Option two",
+      "title": "A lookup table is data",
+      "body": [
+        "A lookup table holds the values as rows, so each can carry a label, a sort order, a description or an active flag, and the list changes without a schema change. The cost is a join and a foreign key."
+      ],
+      "motion": {
+        "film": "short-enums-or-lookup-tables",
+        "scene": "table"
+      },
+      "caption": "A statuses table with labels, sort order and an active flag."
+    },
+    {
+      "id": "inspect",
+      "eyebrow": "In dbd",
+      "title": "Let dbd point them out",
+      "body": [
+        "In dbd, enums live under ddl/enum/<schema>/. On Postgres, dbd inspect suggests an enum for any CHECK that pins a column to a fixed set of strings. The suggestion is advisory, so choosing a lookup table instead stays your call."
+      ],
+      "code": {
+        "lang": "text",
+        "text": "check (status in ('pending', 'paid', 'shipped'))\n\n$ dbd inspect\nSuggestions: …"
+      },
+      "motion": {
+        "film": "short-enums-or-lookup-tables",
+        "scene": "inspect"
+      },
+      "caption": "dbd inspect suggests an enum for a string-set CHECK."
+    }
+  ],
+  "takeaway": "An enum for a fixed list, a lookup table for a living one."
+}

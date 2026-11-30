@@ -1,0 +1,49 @@
+{
+  "sections": [
+    {
+      "id": "sources",
+      "eyebrow": "The problem",
+      "title": "It came back out",
+      "body": [
+        "An assistant answers from everything in its context. Paste an API key into a prompt, give it a document with customer records, or fine-tune it on internal tickets, and a well-phrased question can bring that data back to someone who should not see it."
+      ],
+      "motion": {
+        "film": "short-sensitive-information-disclosure",
+        "scene": "sources"
+      },
+      "caption": "A key, a customer record and a private note feed into the model."
+    },
+    {
+      "id": "asked",
+      "eyebrow": "Why it happens",
+      "title": "Instructions are not access control",
+      "body": [
+        "“Never reveal this” in a system prompt is a request, not a permission check. OWASP lists sensitive information disclosure as LLM02: the protection has to sit outside the model, where data is chosen and where answers leave."
+      ],
+      "motion": {
+        "film": "short-sensitive-information-disclosure",
+        "scene": "asked"
+      },
+      "caption": "A cleverly worded question, and the key in the reply."
+    },
+    {
+      "id": "reach",
+      "eyebrow": "What helps",
+      "title": "Keep it out of reach",
+      "body": [
+        "Decide what the model may see for each user, and treat its output as something to check."
+      ],
+      "points": [
+        "Never put secrets or keys in prompts",
+        "Retrieve only what this user may read",
+        "Redact and scan output before it is shown or stored"
+      ],
+      "motion": {
+        "film": "short-sensitive-information-disclosure",
+        "scene": "reach"
+      },
+      "caption": "Secrets stay behind the access check; output passes a filter."
+    }
+  ],
+  "takeaway": "A model is not a vault: keep secrets out of reach."
+}

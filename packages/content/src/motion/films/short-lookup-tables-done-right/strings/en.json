@@ -1,0 +1,20 @@
+{
+  "hook.eyebrow": "Postgres design basics",
+  "hook.line": "Every database has small tables that everything points at.",
+  "hook.sub": "Countries, statuses, plan tiers: small tables that everything refers to. Give them a stable key, a foreign key, and a source file in the repo.",
+  "hook.label": "Lookup tables done right",
+  "typos.eyebrow": "The problem",
+  "typos.line": "Without one: US, USA and United States in the same column.",
+  "typos.sub": "One column holding three spellings of the same country.",
+  "typos.label": "dbd",
+  "fk.eyebrow": "The idea",
+  "fk.line": "A lookup table with a stable code, and a foreign key from every row that uses it.",
+  "fk.sub": "customers.country points at countries.code.",
+  "fk.label": "dbd",
+  "csv.eyebrow": "In dbd",
+  "csv.line": "With dbd, its rows live in a CSV in the repo, loaded by dbd import.",
+  "csv.sub": "A one-line CSV diff adds a new country.",
+  "csv.label": "dbd",
+  "close.title": "The punchline.",
+  "close.sub": "Lookups: a stable key, a foreign key, and rows in the repo."
+}

@@ -1,0 +1,52 @@
+{
+  "sections": [
+    {
+      "id": "view",
+      "eyebrow": "The problem",
+      "title": "The same query, a different trade",
+      "body": [
+        "A report query joins five tables and takes eight seconds. Put it in a view and every reader still waits eight seconds. Store the result and readers get it instantly, but it can be out of date."
+      ],
+      "motion": {
+        "film": "short-views-vs-materialized-views",
+        "scene": "view"
+      },
+      "caption": "Each read of the view runs the slow query again."
+    },
+    {
+      "id": "matview",
+      "eyebrow": "The idea",
+      "title": "A saved query or a saved result",
+      "body": [
+        "A view is a named query that Postgres runs each time it is read, so it is always current. A materialized view runs once and stores the rows: reads are fast and can use indexes, and REFRESH MATERIALIZED VIEW brings it up to date. Refreshing CONCURRENTLY keeps it readable meanwhile, and needs a unique index."
+      ],
+      "code": {
+        "lang": "sql",
+        "text": "create materialized view if not exists analytics.daily_sales as\n  select date_trunc('day', placed_at) as day, sum(total) as total\n  from app.orders\n  group by 1\nwith data;\n\ncreate unique index if not exists daily_sales_day\n  on analytics.daily_sales (day);"
+      },
+      "motion": {
+        "film": "short-views-vs-materialized-views",
+        "scene": "matview"
+      },
+      "caption": "The stored result answers instantly until the next refresh."
+    },
+    {
+      "id": "refresh",
+      "eyebrow": "In dbd",
+      "title": "Refresh on a schedule",
+      "body": [
+        "In dbd a materialized view lives under ddl/materialized_view/, apart from plain views. dbd refresh refreshes on demand, and a schedule under materialized_views: in design.yaml runs the refresh inside the database with pg_cron."
+      ],
+      "code": {
+        "lang": "text",
+        "text": "ddl/view/app/open_orders.ddl\nddl/materialized_view/analytics/daily_sales.ddl\n\n$ dbd refresh -n analytics.daily_sales"
+      },
+      "motion": {
+        "film": "short-views-vs-materialized-views",
+        "scene": "refresh"
+      },
+      "caption": "A clock in the database refreshes daily_sales every hour."
+    }
+  ],
+  "takeaway": "Views for fresh, materialized views for fast."
+}

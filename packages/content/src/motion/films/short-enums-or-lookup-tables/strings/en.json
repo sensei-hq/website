@@ -1,0 +1,20 @@
+{
+  "hook.eyebrow": "Postgres design basics",
+  "hook.line": "Both limit a column to a fixed list. They're not the same.",
+  "hook.sub": "Both limit a column to a set of values. An enum is a type, compact and strict; a lookup table is data, with labels and room to grow. Choose by how often the list changes.",
+  "hook.label": "Enums or lookup tables?",
+  "enum.eyebrow": "Option one",
+  "enum.line": "An enum is a type: compact and strict, but changing it is a schema change.",
+  "enum.sub": "order_status: four labels, fixed in the schema.",
+  "enum.label": "dbd",
+  "table.eyebrow": "Option two",
+  "table.line": "A lookup table is data: labels, a sort order, a flag to retire a value.",
+  "table.sub": "A statuses table with labels, sort order and an active flag.",
+  "table.label": "dbd",
+  "inspect.eyebrow": "In dbd",
+  "inspect.line": "dbd inspect spots string checks and suggests an enum where one fits.",
+  "inspect.sub": "dbd inspect suggests an enum for a string-set CHECK.",
+  "inspect.label": "dbd",
+  "close.title": "The punchline.",
+  "close.sub": "An enum for a fixed list, a lookup table for a living one."
+}

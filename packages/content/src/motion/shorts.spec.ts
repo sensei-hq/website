@@ -3,9 +3,9 @@ import { SHORTS } from './shorts.js';
 import { FILMS } from './films.js';
 
 describe('shorts gallery', () => {
-  it('covers days 1-31 exactly once', () => {
+  it('covers days 1-45 exactly once', () => {
     expect(SHORTS.map((s) => s.day).sort((a, b) => a - b)).toEqual(
-      Array.from({ length: 31 }, (_, i) => i + 1),
+      Array.from({ length: 45 }, (_, i) => i + 1),
     );
   });
 

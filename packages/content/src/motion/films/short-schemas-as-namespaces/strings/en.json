@@ -1,0 +1,20 @@
+{
+  "hook.eyebrow": "Postgres design basics",
+  "hook.line": "Two hundred tables in public is a junk drawer.",
+  "hook.sub": "Two hundred tables in public is a junk drawer. Postgres schemas group tables by area, and in dbd the folder is the schema.",
+  "hook.label": "Schemas as namespaces: organising a growing database",
+  "drawer.eyebrow": "The problem",
+  "drawer.line": "Orders, users, invoices, audit logs, all in one long list.",
+  "drawer.sub": "One long list of tables in the public schema.",
+  "drawer.label": "dbd",
+  "group.eyebrow": "The idea",
+  "group.line": "Postgres schemas group them: app, billing, audit, each with its own permissions.",
+  "group.sub": "Tables sorted into app, billing and audit, each with its own lock.",
+  "group.label": "dbd",
+  "folders.eyebrow": "In dbd",
+  "folders.line": "In dbd, the folder is the schema, and design.yaml lists them.",
+  "folders.sub": "Folders named app, billing and audit become schemas.",
+  "folders.label": "dbd",
+  "close.title": "The punchline.",
+  "close.sub": "Group tables by schema, and let the folder name it."
+}

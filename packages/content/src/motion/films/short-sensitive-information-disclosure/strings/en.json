@@ -1,0 +1,20 @@
+{
+  "hook.eyebrow": "AI security",
+  "hook.line": "What you give a model, it can repeat.",
+  "hook.sub": "Models repeat what they were given: in training data, in the prompt, in retrieved documents. The fix is to keep secrets out of reach, not to ask the model to keep quiet.",
+  "hook.label": "Sensitive information disclosure: what models repeat",
+  "sources.eyebrow": "The problem",
+  "sources.line": "A key in a prompt, customer data in a document, private notes in training data.",
+  "sources.sub": "A key, a customer record and a private note feed into the model.",
+  "sources.label": "AI security",
+  "asked.eyebrow": "Why it happens",
+  "asked.line": "Ask the right way, and it comes back out.",
+  "asked.sub": "A cleverly worded question, and the key in the reply.",
+  "asked.label": "AI security",
+  "reach.eyebrow": "What helps",
+  "reach.line": "Keep secrets out of its reach, and check what leaves.",
+  "reach.sub": "Secrets stay behind the access check; output passes a filter.",
+  "reach.label": "AI security",
+  "close.title": "The punchline.",
+  "close.sub": "A model is not a vault: keep secrets out of reach."
+}

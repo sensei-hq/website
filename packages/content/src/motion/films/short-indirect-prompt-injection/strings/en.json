@@ -1,0 +1,20 @@
+{
+  "hook.eyebrow": "AI security",
+  "hook.line": "The attacker never talks to your assistant.",
+  "hook.sub": "The attacker never talks to your assistant. They leave instructions in a page, a document or a code comment, and wait for it to be read.",
+  "hook.label": "Indirect prompt injection: when the web page is the attacker",
+  "page.eyebrow": "The problem",
+  "page.line": "They hide instructions in a web page, a PDF, or a README.",
+  "page.sub": "A web page with an instruction hidden in invisible text.",
+  "page.label": "AI security",
+  "fetch.eyebrow": "Why it works",
+  "fetch.line": "Your assistant fetches it to help you, and reads the orders along with the content.",
+  "fetch.sub": "The assistant fetches the page, and the hidden line enters its context.",
+  "fetch.label": "AI security",
+  "boundary.eyebrow": "What helps",
+  "boundary.line": "Treat everything it retrieves as untrusted, and keep a person in the loop for actions.",
+  "boundary.sub": "Retrieved text stays on the untrusted side of the line.",
+  "boundary.label": "AI security",
+  "close.title": "The punchline.",
+  "close.sub": "Anything the assistant reads can be an attacker."
+}
