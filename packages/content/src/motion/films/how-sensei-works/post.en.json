@@ -1,0 +1,23 @@
+{
+  "youtube": {
+    "title": "How Sensei fits together",
+    "description": "How Sensei Fits Together\n\n0:00 The whole picture\n0:11 On your machine\n0:25 The gateway\n0:40 The dōjō\n0:52 Relay\n1:03 Sensei and dōjō\n1:16 Together + Sensei\n\nhttps://sensei-hq.com/articles/how-sensei-works",
+    "tags": [
+      "sensei",
+      "architecture",
+      "local-first",
+      "teams",
+      "ai-assisted-development"
+    ],
+    "short": false
+  },
+  "instagram_reel": {
+    "caption": "How Sensei fits together. Sensei runs on your machine: a desktop app around a CLI, MCP tools, an always-on daemon and a local database, with one gateway for every model. The dōjō is the optional team side. Here is what each does, and how they work together.\n\nFull story: link in bio.\n\n#sensei #architecture #localfirst #teams #aiassisteddevelopment"
+  },
+  "x": {
+    "text": "How Sensei fits together: Sensei runs on your machine: a desktop app around a CLI, MCP tools, an always-on daemon and a local database, with one gateway for every model. The dōjō is the optional team side. Here is what each does, and how they work together.",
+    "thread": [
+      "The full story, with the film: https://sensei-hq.com/articles/how-sensei-works"
+    ]
+  }
+}
