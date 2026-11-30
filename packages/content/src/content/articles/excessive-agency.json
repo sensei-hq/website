@@ -1,0 +1,49 @@
+{
+  "sections": [
+    {
+      "id": "keys",
+      "eyebrow": "The problem",
+      "title": "Granted just in case",
+      "body": [
+        "Agents get broad access because it is easy: a token with every scope, a plugin that can write as well as read, a shell with no limits. Then a hallucination or an injected instruction meets that access."
+      ],
+      "motion": {
+        "film": "short-excessive-agency",
+        "scene": "keys"
+      },
+      "caption": "An agent holding a ring of keys: mail, files, payments, admin."
+    },
+    {
+      "id": "wrong",
+      "eyebrow": "Why it matters",
+      "title": "Too much function, permission or autonomy",
+      "body": [
+        "OWASP’s LLM06 names three causes: tools the task does not need, permissions wider than the task, and actions taken without a person checking. Any one of them turns a model mistake into a real-world one."
+      ],
+      "motion": {
+        "film": "short-excessive-agency",
+        "scene": "wrong"
+      },
+      "caption": "One misread request, and the agent deletes instead of archiving."
+    },
+    {
+      "id": "least",
+      "eyebrow": "What helps",
+      "title": "Least privilege for agents",
+      "body": [
+        "The model will make mistakes; the design decides how much they cost."
+      ],
+      "points": [
+        "Only the tools this task needs",
+        "Scoped, short-lived credentials for each user",
+        "A person approves sends, payments and deletes"
+      ],
+      "motion": {
+        "film": "short-excessive-agency",
+        "scene": "least"
+      },
+      "caption": "Two keys left on the ring, and an approval step."
+    }
+  ],
+  "takeaway": "Give agents the least they need, and approve the rest."
+}

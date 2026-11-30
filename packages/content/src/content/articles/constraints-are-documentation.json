@@ -1,0 +1,48 @@
+{
+  "sections": [
+    {
+      "id": "bad",
+      "eyebrow": "The problem",
+      "title": "Rules that live somewhere else",
+      "body": [
+        "Business rules written in a wiki or in application code get skipped by the next script, import or service. The database ends up with negative prices, orders for deleted customers and duplicate emails."
+      ],
+      "motion": {
+        "film": "short-constraints-are-documentation",
+        "scene": "bad"
+      },
+      "caption": "A negative price, an orphan order and a duplicate email."
+    },
+    {
+      "id": "rules",
+      "eyebrow": "The idea",
+      "title": "Say it in the schema",
+      "body": [
+        "Constraints state a rule where every writer has to obey it: NOT NULL for required, UNIQUE for one of a kind, CHECK for allowed values, and foreign keys for relationships. Anyone reading the table learns the rules, and no client can bypass them."
+      ],
+      "code": {
+        "lang": "sql",
+        "text": "create table if not exists app.products (\n  id    bigint generated always as identity primary key,\n  sku   text not null unique,\n  price numeric(10,2) not null check (price > 0)\n);"
+      },
+      "motion": {
+        "film": "short-constraints-are-documentation",
+        "scene": "rules"
+      },
+      "caption": "The insert with a negative price is rejected."
+    },
+    {
+      "id": "read",
+      "eyebrow": "In dbd",
+      "title": "Read them where you work",
+      "body": [
+        "In dbd the constraints sit in the table’s .ddl file, so a new rule is reviewed in the same pull request as the code that relies on it, and dbd dbml carries them into the generated schema docs."
+      ],
+      "motion": {
+        "film": "short-constraints-are-documentation",
+        "scene": "read"
+      },
+      "caption": "The same CHECK in the .ddl file and in the DBML docs."
+    }
+  ],
+  "takeaway": "Constraints are documentation the database enforces."
+}

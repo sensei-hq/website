@@ -1,0 +1,50 @@
+{
+  "sections": [
+    {
+      "id": "mixed",
+      "eyebrow": "The problem",
+      "title": "One schema, four dialects",
+      "body": [
+        "Mixed case that needs quoting forever, abbreviations only one person understood, a key called id in one table and user_id in the next. Every query costs a lookup, and every new table invents its own rule."
+      ],
+      "motion": {
+        "film": "short-naming-conventions",
+        "scene": "mixed"
+      },
+      "caption": "UserID, user_id, usr and Data2 side by side."
+    },
+    {
+      "id": "rules",
+      "eyebrow": "The idea",
+      "title": "A few rules, decided once",
+      "body": [
+        "Postgres folds unquoted names to lower case, so lower-case snake_case means you never need quotes. Beyond that, the exact rules matter less than deciding them once."
+      ],
+      "points": [
+        "snake_case, no quotes, no private abbreviations",
+        "One rule for singular or plural table names",
+        "Foreign keys named for their target: customer_id",
+        "Constraints and indexes named for their table and columns"
+      ],
+      "motion": {
+        "film": "short-naming-conventions",
+        "scene": "rules"
+      },
+      "caption": "Four rules, written down once."
+    },
+    {
+      "id": "files",
+      "eyebrow": "In dbd",
+      "title": "The name is the file",
+      "body": [
+        "dbd names each entity by its file: ddl/table/app/customer_orders.ddl is app.customer_orders. A naming slip shows up as a file name in the pull request, where it is cheap to fix."
+      ],
+      "motion": {
+        "film": "short-naming-conventions",
+        "scene": "files"
+      },
+      "caption": "A file rename in a pull request fixes a table name."
+    }
+  ],
+  "takeaway": "Decide the naming rules once, and let reviews keep them."
+}

@@ -1,0 +1,52 @@
+{
+  "sections": [
+    {
+      "id": "typos",
+      "eyebrow": "The problem",
+      "title": "Free text where a list belongs",
+      "body": [
+        "Store a country or a status as free text and the column fills with variants: US, USA, United States. Reports split, filters miss rows, and fixing it means a data migration."
+      ],
+      "motion": {
+        "film": "short-lookup-tables-done-right",
+        "scene": "typos"
+      },
+      "caption": "One column holding three spellings of the same country."
+    },
+    {
+      "id": "fk",
+      "eyebrow": "The idea",
+      "title": "One table, one key, one foreign key",
+      "body": [
+        "A lookup table holds the allowed values with a stable code as its key, plus a label and a sort order. Every table that uses a value references it with a foreign key, so a typo is rejected when the row is written."
+      ],
+      "code": {
+        "lang": "sql",
+        "text": "create table if not exists config.countries (\n  code char(2) primary key,\n  name text not null,\n  sort int not null default 0\n);\n\ncreate table if not exists app.customers (\n  id      bigint generated always as identity primary key,\n  country char(2) not null references config.countries (code)\n);"
+      },
+      "motion": {
+        "film": "short-lookup-tables-done-right",
+        "scene": "fk"
+      },
+      "caption": "customers.country points at countries.code."
+    },
+    {
+      "id": "csv",
+      "eyebrow": "In dbd",
+      "title": "The rows live in the repo",
+      "body": [
+        "The values belong in version control too. In dbd they live in a CSV under import/, and dbd import loads them and calls your procedure to merge them, so a new status is a one-line change someone reviews."
+      ],
+      "code": {
+        "lang": "text",
+        "text": "import/staging/countries.csv\nddl/procedure/staging/import_countries.ddl\n\n$ dbd import"
+      },
+      "motion": {
+        "film": "short-lookup-tables-done-right",
+        "scene": "csv"
+      },
+      "caption": "A one-line CSV diff adds a new country."
+    }
+  ],
+  "takeaway": "Lookups: a stable key, a foreign key, and rows in the repo."
+}
