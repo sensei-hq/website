@@ -1,0 +1,88 @@
+{
+  "slug": "sensei-relay",
+  "title": "Sensei Relay",
+  "revision": "r2-draft — grounded on relay/docs/features 00-10; replaces the controller/contributors concept",
+  "note": "Copy of record for the rebuild. Durations are estimates (0.6s lead + take at 150wpm + 1.2s tail); run fit.py to fit takes, then promote over film.json + script.md + motion scenes + takes at rebuild.",
+  "scenes": [
+    {
+      "n": 1,
+      "id": "silos",
+      "name": "In silos",
+      "dur": 7.7,
+      "take": "take-01",
+      "text": "There's an assistant for everything now. But each one works alone, in its own silo.",
+      "say": null,
+      "features": []
+    },
+    {
+      "n": 2,
+      "id": "manual",
+      "name": "You relay",
+      "dur": 10.3,
+      "take": "take-02",
+      "text": "So you become the relay: copying tasks between chats, passing messages along, and reviewing every result yourself.",
+      "say": null,
+      "features": []
+    },
+    {
+      "n": 3,
+      "id": "register",
+      "name": "Register your machines",
+      "dur": 8.2,
+      "take": "take-03",
+      "text": "Sensei Relay signs in your machines. Your Macs register as workers, your iPhone as the controller.",
+      "say": "Sen-say Relay signs in your machines. Your Macs register as workers, your iPhone as the controller.",
+      "features": ["01-sign-in-and-devices"]
+    },
+    {
+      "n": 4,
+      "id": "triage",
+      "name": "Triage to backlog",
+      "dur": 8.2,
+      "take": "take-04",
+      "text": "Issues stream in from GitHub and Jira. Relay groups what's related and lines it up by priority.",
+      "say": null,
+      "features": ["02-triage-and-grouping", "03-backlog"]
+    },
+    {
+      "n": 5,
+      "id": "plan",
+      "name": "Plan and approve",
+      "dur": 8.6,
+      "take": "take-05",
+      "text": "You set the goal. One agent plans, another family reviews the plan, and you approve it.",
+      "say": null,
+      "features": ["05-planning", "04-relay-lifecycle"]
+    },
+    {
+      "n": 6,
+      "id": "queue",
+      "name": "One shared queue",
+      "dur": 7.4,
+      "take": "take-06",
+      "text": "Then every agent pulls from one shared queue, reports back, and reviews come first.",
+      "say": null,
+      "features": ["06-priority-queue"]
+    },
+    {
+      "n": 7,
+      "id": "cover",
+      "name": "Cover and decide",
+      "dur": 9.8,
+      "take": "take-07",
+      "text": "When an agent runs out, another picks up where it left off. When one needs you, your iPhone tells you.",
+      "say": null,
+      "features": ["07-cross-review", "08-agent-failover", "09-watch-and-decide"]
+    },
+    {
+      "n": 8,
+      "id": "merge",
+      "name": "Final check",
+      "dur": 9.4,
+      "take": "take-08",
+      "text": "Results merge to a relay branch. You verify once, and it lands on base. Many assistants, one goal, delivered.",
+      "say": "Results merge to a relay branch. You verify once, and it lands on base. Many assistants, one goal, delivered.",
+      "features": ["04-relay-lifecycle", "07-cross-review"]
+    }
+  ]
+}

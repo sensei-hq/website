@@ -16,6 +16,14 @@ test.describe('Relay explainer at /sensei/relay', () => {
     }
   });
 
+  test('showcases the emaki film for orientation', async ({ page }) => {
+    await expect(page.getByRole('heading', { name: 'Watch the story' })).toBeVisible();
+    await expect(page.getByRole('link', { name: 'Open the full film →' })).toHaveAttribute(
+      'href',
+      /\/show\/sensei-relay$/
+    );
+  });
+
   test('mounts an interactive figure per stage', async ({ page }) => {
     await expect(page.locator('.hairline-figure svg')).toHaveCount(3);
   });

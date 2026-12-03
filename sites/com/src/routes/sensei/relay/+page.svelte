@@ -2,6 +2,7 @@
   import { Button } from '@rokkit/ui';
   import { base } from '$app/paths';
   import { hairline } from '$lib/actions/hairline.js';
+  import FilmEmbed from '@site/articles/FilmEmbed.svelte';
 
   // Live readouts, fed by each figure's onRead caption.
   let cap1 = $state('');
@@ -120,6 +121,35 @@
           use:hairline={{ figure: 'relay', play: true, intensity: 0.65, label: 'A relay hub routing work to assistants', onRead: (t) => (cap3 = t) }}>
         </div>
         <div class="figure-meta"><span>the relay — trace a path</span><span class="readout">{cap3}</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ Watch the story — emaki orientation before first use ═══ -->
+  <section class="relay-shell stage py-16">
+    <div class="stage-grid">
+      <div class="stage-copy">
+        <div class="mono text-ink-faint text-xs mb-4" style="letter-spacing:0.12em">04</div>
+        <h2 class="display text-ink m-0 text-3xl" style="font-weight:400;letter-spacing:-0.02em">Watch the story</h2>
+        <p class="mono text-ink-soft text-xs mt-2 mb-5" style="letter-spacing:0.1em;text-transform:uppercase">Oriented in a minute</p>
+        <p class="text-ink-mute m-0 text-base" style="line-height:1.7;max-width:440px">
+          Before you sign in, watch how a relay runs: your machines register,
+          issues become a plan, agents pull from one queue, reviews and
+          handoffs happen on their own — and you verify once before anything
+          reaches your base branch.
+        </p>
+        <p class="m-0 mt-4 text-sm">
+          <a href="{base}/show/sensei-relay" class="text-ink-mute nav-link">Open the full film →</a>
+        </p>
+      </div>
+      <div class="figure-card">
+        <FilmEmbed
+          youtube=""
+          title="Sensei Relay"
+          kanji="継"
+          length="0:56"
+          cover="{base}/covers/sensei-relay.jpg"
+          film="sensei-relay" />
       </div>
     </div>
   </section>

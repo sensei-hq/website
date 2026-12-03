@@ -14,6 +14,7 @@
 		"./ArticlePage.svelte": { "svelte": "./src/ArticlePage.svelte", "default": "./src/ArticlePage.svelte" },
 		"./ListPage.svelte": { "svelte": "./src/ListPage.svelte", "default": "./src/ListPage.svelte" },
 		"./ShowPage.svelte": { "svelte": "./src/ShowPage.svelte", "default": "./src/ShowPage.svelte" },
+		"./FilmEmbed.svelte": { "svelte": "./src/FilmEmbed.svelte", "default": "./src/FilmEmbed.svelte" },
 		"./ArticleCard.svelte": { "svelte": "./src/ArticleCard.svelte", "default": "./src/ArticleCard.svelte" }
 	},
 	"scripts": {
