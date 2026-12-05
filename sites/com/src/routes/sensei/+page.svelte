@@ -18,10 +18,11 @@
     Tone
   } from '$lib/sensei-surfaces-data';
 
-  // The source repo is private; binaries and the public issue tracker live on
-  // the binaries-only sensei-releases repo (sensei#538). Assets carry the
-  // version in their names, so the download CTAs link the latest release page
-  // instead of guessing a file.
+  // Source and issues live on sensei-hq/sensei (MIT); binaries on the
+  // sensei-releases download host (sensei#538). Assets carry the version in
+  // their names, so the download CTAs link the latest release page instead of
+  // guessing a file.
+  const SOURCE = 'https://github.com/sensei-hq/sensei';
   const RELEASES = 'https://github.com/sensei-hq/sensei-releases';
   const RELEASES_URL = `${RELEASES}/releases/latest`;
 
@@ -117,7 +118,8 @@
       { label: 'Terms', href: `${base}/terms` },
     ]},
     { title: 'Support', links: [
-      { label: 'Issues', href: `${RELEASES}/issues` },
+      { label: 'Source', href: SOURCE },
+      { label: 'Issues', href: `${SOURCE}/issues` },
     ]},
   ];
 </script>
