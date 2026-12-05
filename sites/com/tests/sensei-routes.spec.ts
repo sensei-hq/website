@@ -49,9 +49,9 @@ test('Sensei product site renders at /sensei', async ({ page }) => {
 });
 
 test('Download buttons point at the real releases page', async ({ page }) => {
-  // The source repo is private; binaries ship on the public, binaries-only
-  // sensei-hq/sensei-releases (sensei#538), with version-pinned asset names —
-  // so both CTAs link the release page instead of guessing a filename.
+  // Binaries ship on sensei-hq/sensei-releases, the download host (sensei#538),
+  // with version-pinned asset names — so both CTAs link the release page
+  // instead of guessing a filename.
   await page.goto('/sensei');
   const ctas = page.getByRole('link', { name: /download sensei/i });
   await expect(ctas).toHaveCount(2);
