@@ -13,7 +13,7 @@ export const readLinks = (db: D1) =>
 /** Where an article's YouTube video stands: posted (with its link), staged (ready to publish) or not staged yet. */
 export type YouTubeState = { state: 'posted'; url: string } | { state: 'staged' } | { state: 'not-staged' };
 
-export interface CatalogRow { slug: string; title: string; site: ArticleSite; date: string; live: boolean; video: string; youtube: YouTubeState }
+export interface CatalogRow { slug: string; title: string; site: ArticleSite; date: string; live: boolean; video: string; youtube: YouTubeState; href: string }
 
 interface CatalogArticle { slug: string; title: string; date: string; product: ArticleProduct; video?: string; social?: { youtube?: string } }
 
@@ -28,7 +28,10 @@ export function catalogRows(o: {
       const date = planned.get(a.slug) ?? a.date;
       const url = posted.get(a.slug) ?? a.social?.youtube;
       const youtube: YouTubeState = url ? { state: 'posted', url } : staged.has(a.slug) ? { state: 'staged' } : { state: 'not-staged' };
-      return { slug: a.slug, title: a.title, site: siteOf(a.product), date, live: date <= o.today, video: a.video ?? 'wide', youtube };
+      // The title links the YouTube review screen when one exists; a row with nothing staged
+      // has no review screen (it would 404), so it links the article preview instead.
+      const href = youtube.state === 'not-staged' ? `/admin/preview/${a.slug}` : `/admin/catalog/${a.slug}`;
+      return { slug: a.slug, title: a.title, site: siteOf(a.product), date, live: date <= o.today, video: a.video ?? 'wide', youtube, href };
     })
     .sort((a, b) => b.date.localeCompare(a.date) || a.slug.localeCompare(b.slug));
 }

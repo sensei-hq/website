@@ -1,15 +1,23 @@
 {
   "scenes": {
     "hook": {
+      "voice": 0.6,
       "dur": 6.7
     },
     "review-bottleneck": {
+      "voice": 0.6,
       "dur": 6.9
     },
     "rework-loop": {
+      "voice": 0.6,
       "dur": 6.1
     },
+    "codebase-prompt": {
+      "voice": 0.6,
+      "dur": 6.0
+    },
     "close": {
+      "voice": 0.6,
       "dur": 5.7
     }
   }

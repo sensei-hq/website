@@ -5,9 +5,8 @@ kit.scene('top10', {
     kit.css('.top10-cols { position:absolute; left:110px; top:318px; width:1700px; display:grid; grid-template-columns:repeat(3, 1fr); gap:40px }' +
       '.top10-col { display:flex; flex-direction:column; gap:16px }' +
       '.top10-col h3 { margin:0 0 4px; font-size:28px; font-weight:600; letter-spacing:0.14em; text-transform:uppercase; color:var(--mute) }' +
-      '.top10-card { position:relative; display:grid; grid-template-columns:64px 1fr; column-gap:14px; padding:16px 20px; background:var(--tile); border:2px solid var(--hair); border-radius:14px }' +
-      '.top10-card b { grid-row:span 2; font-family:var(--display, serif); font-weight:400; font-size:44px; line-height:1; color:var(--accent) }' +
-      '.top10-card p { margin:0 } .top10-name { font-size:30px; line-height:1.2; font-weight:600 } .top10-gist { font-size:24px; line-height:1.3; color:var(--main); margin-top:4px !important }' +
+      '.top10-card { position:relative; display:flex; flex-direction:column; gap:4px; padding:16px 20px; background:var(--tile); border:2px solid var(--hair); border-radius:14px }' +
+      '.top10-card p { margin:0 } .top10-name { font-size:30px; line-height:1.2; font-weight:600 } .top10-gist { font-size:24px; line-height:1.3; color:var(--main) }' +
       '.top10-src { position:absolute; right:110px; bottom:56px; font-size:24px; color:var(--mute) }');
     const R = {
       '01': ['Prompt Injection', 'Hidden instructions steer the model'], '02': ['Sensitive Information Disclosure', 'Private data leaks out'],
@@ -16,9 +15,10 @@ kit.scene('top10', {
       '07': ['Misinformation', 'Confident, wrong answers'], '08': ['Hidden Context Exposure', 'System prompts can be extracted'],
       '09': ['Vector and Embedding Weaknesses', 'Weak spots in retrieval stores'], '10': ['Improper Output Handling', 'Output passed on unchecked'],
     };
-    const col = (title, ids) => '<div class="top10-col"><h3>' + title + '</h3>' + ids.map(id => '<div class="top10-card" data-n="' + id + '"><b>' + id + '</b><p class="top10-name">' + R[id][0] + '</p><p class="top10-gist">' + R[id][1] + '</p></div>').join('') + '</div>';
+    // Columns run in voiceover order with no number badges: the take names poisoning before supply chain.
+    const col = (title, ids) => '<div class="top10-col"><h3>' + title + '</h3>' + ids.map(id => '<div class="top10-card" data-n="' + id + '"><p class="top10-name">' + R[id][0] + '</p><p class="top10-gist">' + R[id][1] + '</p></div>').join('') + '</div>';
     kit.stage.append(kit.h('<div class="ground"><div class="cam top10-cam"><svg class="art" viewBox="0 0 1920 1080">' + W.board('top10-bg') + '</svg>' +
-      '<div class="top10-cols">' + col('What goes in', ['01', '04', '05', '09']) + col('What comes out', ['02', '07', '08', '10']) + col('What it can do', ['03', '06']) + '</div>' +
+      '<div class="top10-cols">' + col('What goes in', ['01', '05', '04', '09']) + col('What comes out', ['02', '07', '08', '10']) + col('What it can do', ['03', '06']) + '</div>' +
       '<p class="top10-src">Source: OWASP GenAI Security Project, 2026</p></div>' +
       W.head('top10-head', 'OWASP Top 10 for LLM Applications, 2026', 'Ten risks worth knowing.', '', 'left:110px;top:70px;width:1500px') + '</div>'));
     const q = (s) => kit.stage.querySelector(s), all = (s) => [...kit.stage.querySelectorAll(s)];

@@ -6,6 +6,7 @@
   import { page } from '$app/state';
   import { film as getFilm, timeline, filmScore, coverTime, SIZES, type Layout } from '@site/content/motion/films';
   import { createShow, mountPlayerChrome, showKey, renderWav, type Show } from '@senseihq/emaki';
+  import './player-chrome.css';
 
   // The film comes from the URL; +page.ts has already 404ed unknown ones.
   const f = getFilm(page.params.film ?? '')!;
