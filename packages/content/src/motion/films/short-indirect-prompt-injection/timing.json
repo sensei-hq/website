@@ -1,0 +1,23 @@
+{
+  "scenes": {
+    "hook": {
+      "voice": 0.6
+    },
+    "page": {
+      "voice": 0.6,
+      "dur": 6.6
+    },
+    "fetch": {
+      "voice": 0.6,
+      "dur": 6.9
+    },
+    "boundary": {
+      "voice": 0.6,
+      "dur": 7.5
+    },
+    "close": {
+      "voice": 0.6,
+      "dur": 7.1
+    }
+  }
+}

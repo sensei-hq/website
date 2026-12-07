@@ -1,19 +1,21 @@
 {
   "scenes": {
     "hook": {
-      "dur": 4.3
+      "voice": 0.6
     },
     "laptop": {
-      "dur": 5.4
+      "voice": 0.6
     },
     "engines": {
-      "dur": 8.2
+      "dur": 8.2,
+      "voice": 0.6
     },
     "socket": {
-      "dur": 4.9
+      "voice": 0.6
     },
     "close": {
-      "dur": 5.7
+      "dur": 5.7,
+      "voice": 0.6
     }
   }
 }

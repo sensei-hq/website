@@ -1,0 +1,24 @@
+{
+  "scenes": {
+    "hook": {
+      "voice": 0.6,
+      "dur": 6.7
+    },
+    "keys": {
+      "voice": 0.6,
+      "dur": 7.1
+    },
+    "wrong": {
+      "voice": 0.6,
+      "dur": 7.1
+    },
+    "least": {
+      "voice": 0.6,
+      "dur": 8.1
+    },
+    "close": {
+      "voice": 0.6,
+      "dur": 7.1
+    }
+  }
+}

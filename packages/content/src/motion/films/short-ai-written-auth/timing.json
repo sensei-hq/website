@@ -1,19 +1,21 @@
 {
   "scenes": {
     "hook": {
-      "dur": 5.5
+      "voice": 0.6
     },
     "client-server": {
-      "dur": 6.2
+      "dur": 6.2,
+      "voice": 0.6
     },
     "route": {
-      "dur": 4.6
+      "voice": 0.6
     },
     "rules": {
-      "dur": 7.2
+      "dur": 7.2,
+      "voice": 0.6
     },
     "close": {
-      "dur": 5.3
+      "voice": 0.6
     }
   }
 }

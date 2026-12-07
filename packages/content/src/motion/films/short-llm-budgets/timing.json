@@ -1,19 +1,20 @@
 {
   "scenes": {
     "hook": {
-      "dur": 6.3
+      "voice": 0.6
     },
     "estimate": {
-      "dur": 6.3
+      "voice": 0.6
     },
     "numbers": {
-      "dur": 6.4
+      "dur": 6.4,
+      "voice": 0.6
     },
     "skipped": {
-      "dur": 5.5
+      "voice": 0.6
     },
     "close": {
-      "dur": 5
+      "voice": 0.6
     }
   }
 }
