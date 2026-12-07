@@ -87,6 +87,12 @@ describe('catalogRows', () => {
     expect(by('in-index').youtube).toEqual({ state: 'posted', url: 'https://www.youtube.com/watch?v=d8CqyKoBFto' });
   });
 
+  it('links a reviewable row to its YouTube review, otherwise to the article preview', () => {
+    expect(by('ready').href).toBe('/admin/catalog/ready');
+    expect(by('posted').href).toBe('/admin/catalog/posted');
+    expect(by('old-org').href).toBe('/admin/preview/old-org');
+  });
+
   // The header counts every video on YouTube, a scheduled article's too (stop-repeating-yourself went up before its
   // date), beside how many live articles have one and how many videos wait for review.
   it('counts every article on YouTube, the live ones on YouTube, and the staged videos', () => {
