@@ -1,0 +1,34 @@
+/* The emaki player chrome, themed for the show page (.player) and article embeds (.film):
+   the tick button itself is the track and its span the progress fill, so base bar and overlay
+   share one box and can never differ in thickness; hover/focus scales the whole tick instead
+   of the browser's default focus ring, which never matched the theme. One class deeper than
+   the injected CHROME_CSS, which loads later in the document, so these win. */
+.player .emk-ticks .emk-tick,
+.film .emk-ticks .emk-tick {
+  position: relative;
+  align-self: center;
+  height: 6px;
+  padding: 0;
+  border-radius: 3px;
+  background: color-mix(in srgb, currentColor 18%, transparent);
+  outline: none;
+  transition: transform 0.15s ease;
+}
+/* A generous click target on the slim bar. */
+.player .emk-ticks .emk-tick::before,
+.film .emk-ticks .emk-tick::before {
+  content: '';
+  position: absolute;
+  inset: -8px 0;
+}
+.player .emk-ticks .emk-tick span,
+.film .emk-ticks .emk-tick span {
+  height: 100%;
+  border-radius: inherit;
+}
+.player .emk-ticks .emk-tick:hover,
+.player .emk-ticks .emk-tick:focus-visible,
+.film .emk-ticks .emk-tick:hover,
+.film .emk-ticks .emk-tick:focus-visible {
+  transform: scaleY(1.6667);
+}
