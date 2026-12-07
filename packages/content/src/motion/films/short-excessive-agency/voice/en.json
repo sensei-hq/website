@@ -1,0 +1,27 @@
+[
+  {
+    "scene": "hook",
+    "text": "An agent that can do everything will, one day, do the wrong thing.",
+    "say": null
+  },
+  {
+    "scene": "keys",
+    "text": "Full mailbox, full drive, an admin token. Just in case.",
+    "say": null
+  },
+  {
+    "scene": "wrong",
+    "text": "One bad instruction, one misread request, and it acts with all of it.",
+    "say": null
+  },
+  {
+    "scene": "least",
+    "text": "Give it the fewest tools and the narrowest access, and ask before anything irreversible.",
+    "say": null
+  },
+  {
+    "scene": "close",
+    "text": "AI security, day four. Least privilege, for agents too.",
+    "say": null
+  }
+]

@@ -1,0 +1,64 @@
+{
+  "title": "Naming conventions that age well",
+  "look": "Session board on a dot-grid desk: UserID, user_id, usr and Data2 side by side; Four rules, written down once; A file rename in a pull request fixes a table name; and the dbd end card. Plain. Colors and type from the Zen-Sumi design system: washi paper, sumi ink, rationed vermillion for what is wrong, jade for what is right.",
+  "background": "#F3F0E9",
+  "dark": {
+    "background": "#1E1B18"
+  },
+  "fonts": {
+    "display": {
+      "family": "Fraunces",
+      "or": "fraunces",
+      "weights": [
+        300,
+        400
+      ]
+    },
+    "sans": {
+      "family": "Inter",
+      "or": "instrument-sans",
+      "weights": [
+        400,
+        600
+      ]
+    }
+  },
+  "scenes": [
+    {
+      "id": "hook",
+      "name": "hook",
+      "dur": 6,
+      "desc": "The question, large: “Names outlive the people who chose them.”"
+    },
+    {
+      "id": "mixed",
+      "name": "mixed",
+      "dur": 6,
+      "desc": "UserID, user_id, usr and Data2 side by side."
+    },
+    {
+      "id": "rules",
+      "name": "rules",
+      "dur": 6,
+      "desc": "Four rules, written down once."
+    },
+    {
+      "id": "files",
+      "name": "files",
+      "dur": 6,
+      "desc": "A file rename in a pull request fixes a table name."
+    },
+    {
+      "id": "close",
+      "name": "close",
+      "dur": 6,
+      "desc": "End card: dbd, “Decide the naming rules once, and let reviews keep them.” and the article link."
+    }
+  ],
+  "palette": [
+    "#F9F6F1",
+    "#48413D",
+    "#1F1916",
+    "#C25237"
+  ]
+}

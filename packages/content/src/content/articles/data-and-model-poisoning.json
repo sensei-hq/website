@@ -1,0 +1,49 @@
+{
+  "sections": [
+    {
+      "id": "seed",
+      "eyebrow": "The problem",
+      "title": "Quiet changes in the data",
+      "body": [
+        "Poisoning plants content where a model will learn from it: scraped pages, a public dataset, fine-tuning examples, or documents in a retrieval index. The result can be biased answers, wrong facts, or a hidden trigger that changes behaviour."
+      ],
+      "motion": {
+        "film": "short-data-and-model-poisoning",
+        "scene": "seed"
+      },
+      "caption": "A few planted documents mixed into a clean dataset."
+    },
+    {
+      "id": "trigger",
+      "eyebrow": "Why it is hard",
+      "title": "Hard to see after the fact",
+      "body": [
+        "A poisoned model often passes ordinary tests and misbehaves only on specific inputs. OWASP lists it as LLM04, covering pre-training, fine-tuning and embedding data alike."
+      ],
+      "motion": {
+        "film": "short-data-and-model-poisoning",
+        "scene": "trigger"
+      },
+      "caption": "Normal answers, until one trigger phrase flips the reply."
+    },
+    {
+      "id": "provenance",
+      "eyebrow": "What helps",
+      "title": "Guard what goes in",
+      "body": [
+        "You cannot inspect model weights for poison, so the defence starts with the data."
+      ],
+      "points": [
+        "Track where training and retrieval data came from",
+        "Limit and review who can add to a knowledge base",
+        "Test with adversarial inputs and watch for drift"
+      ],
+      "motion": {
+        "film": "short-data-and-model-poisoning",
+        "scene": "provenance"
+      },
+      "caption": "Every document entering the index passes a provenance check."
+    }
+  ],
+  "takeaway": "Poison goes in with the data: guard the inputs."
+}

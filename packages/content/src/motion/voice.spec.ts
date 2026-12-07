@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { readFileSync } from 'node:fs';
 import { voiceUrl, VOICE } from './voice.js';
 import { film } from './films.js';
 
@@ -26,5 +27,15 @@ describe('production narration', () => {
   it('has no take for a film without published narration, or a scene it does not have', () => {
     expect(voiceUrl('no-such-film', 'hook', 'sensei-hq.org')).toBeNull();
     expect(voiceUrl(slug!, 'no-such-scene', 'sensei-hq.org')).toBeNull();
+  });
+
+  it('short-why-quality-matters-with-ai cues every scene take', () => {
+    const f = 'short-why-quality-matters-with-ai';
+    expect(VOICE[f], 'manifest lists the film').toBe(film(f)!.scenes.length);
+    const timing = JSON.parse(readFileSync(new URL(`./films/${f}/timing.json`, import.meta.url), 'utf8'));
+    for (const s of film(f)!.scenes) {
+      expect(timing.scenes[s.id]?.voice, `${s.id} voice start`).toBe(0.6);
+      expect(voiceUrl(f, s.id, 'sensei-hq.com'), `${s.id} take url`).toContain(`/voice/${f}/take-`);
+    }
   });
 });

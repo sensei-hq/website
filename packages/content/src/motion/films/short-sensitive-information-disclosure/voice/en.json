@@ -1,0 +1,27 @@
+[
+  {
+    "scene": "hook",
+    "text": "What you give a model, it can repeat.",
+    "say": null
+  },
+  {
+    "scene": "sources",
+    "text": "A key in a prompt, customer data in a document, private notes in training data.",
+    "say": null
+  },
+  {
+    "scene": "asked",
+    "text": "Ask the right way, and it comes back out.",
+    "say": null
+  },
+  {
+    "scene": "reach",
+    "text": "Keep secrets out of its reach, and check what leaves.",
+    "say": null
+  },
+  {
+    "scene": "close",
+    "text": "AI security, day three. A model is not a vault.",
+    "say": null
+  }
+]

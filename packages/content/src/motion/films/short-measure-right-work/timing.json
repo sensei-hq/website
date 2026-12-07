@@ -1,0 +1,21 @@
+{
+  "scenes": {
+    "hook": {
+      "voice": 0.6
+    },
+    "busy": {
+      "dur": 7.1,
+      "voice": 0.6
+    },
+    "pair": {
+      "dur": 17.6,
+      "voice": 0.6
+    },
+    "grouped": {
+      "voice": 0.6
+    },
+    "close": {
+      "voice": 0.6
+    }
+  }
+}

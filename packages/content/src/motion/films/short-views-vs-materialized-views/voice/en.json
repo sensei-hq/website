@@ -1,0 +1,27 @@
+[
+  {
+    "scene": "hook",
+    "text": "A view and a materialized view look the same in a query.",
+    "say": null
+  },
+  {
+    "scene": "view",
+    "text": "A view is a saved query. It runs every time, so it is always fresh.",
+    "say": null
+  },
+  {
+    "scene": "matview",
+    "text": "A materialized view stores the result. Fast to read, as fresh as its last refresh.",
+    "say": null
+  },
+  {
+    "scene": "refresh",
+    "text": "dbd keeps them in their own folders, and can refresh them on a schedule with pg_cron.",
+    "say": null
+  },
+  {
+    "scene": "close",
+    "text": "dbd. Fresh or fast, on purpose.",
+    "say": null
+  }
+]

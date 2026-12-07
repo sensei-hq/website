@@ -1,0 +1,26 @@
+{
+  "scenes": {
+    "hook": {
+      "dur": 8.4,
+      "voice": 0.6
+    },
+    "definition": {
+      "voice": 0.6
+    },
+    "signals": {
+      "dur": 7.9,
+      "voice": 0.6
+    },
+    "trend": {
+      "dur": 7.5,
+      "voice": 0.6
+    },
+    "sensei": {
+      "dur": 6.7,
+      "voice": 0.6
+    },
+    "close": {
+      "voice": 0.6
+    }
+  }
+}

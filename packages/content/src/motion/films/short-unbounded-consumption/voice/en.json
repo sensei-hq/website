@@ -1,0 +1,27 @@
+[
+  {
+    "scene": "hook",
+    "text": "Every model call costs money.",
+    "say": null
+  },
+  {
+    "scene": "flood",
+    "text": "A script sends ten thousand long requests. Or an agent loops all night.",
+    "say": null
+  },
+  {
+    "scene": "bill",
+    "text": "The service slows, the quota runs out, and the bill arrives.",
+    "say": null
+  },
+  {
+    "scene": "limits",
+    "text": "Rate-limit each user, cap tokens and steps, and set a budget that stops spending.",
+    "say": null
+  },
+  {
+    "scene": "close",
+    "text": "AI security, day seven. Put a limit on every call.",
+    "say": null
+  }
+]

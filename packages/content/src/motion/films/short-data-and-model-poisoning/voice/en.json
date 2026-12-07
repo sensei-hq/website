@@ -1,0 +1,27 @@
+[
+  {
+    "scene": "hook",
+    "text": "Change what a model learns from, and you change what it says.",
+    "say": null
+  },
+  {
+    "scene": "seed",
+    "text": "Planted pages, a tampered dataset, bad documents in a knowledge base.",
+    "say": null
+  },
+  {
+    "scene": "trigger",
+    "text": "The model behaves, until it sees the trigger. Then it does not.",
+    "say": null
+  },
+  {
+    "scene": "provenance",
+    "text": "Know where your data came from, review what goes in, and test for odd behaviour.",
+    "say": null
+  },
+  {
+    "scene": "close",
+    "text": "AI security, day six. Poison goes in with the data.",
+    "say": null
+  }
+]

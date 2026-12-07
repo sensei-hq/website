@@ -1,0 +1,23 @@
+{
+  "scenes": {
+    "hook": {
+      "dur": 6.4,
+      "voice": 0.6
+    },
+    "four-tiers": {
+      "dur": 8.0,
+      "voice": 0.6
+    },
+    "locked": {
+      "dur": 7.8,
+      "voice": 0.6
+    },
+    "scope-ladder": {
+      "dur": 7.0,
+      "voice": 0.6
+    },
+    "close": {
+      "voice": 0.6
+    }
+  }
+}

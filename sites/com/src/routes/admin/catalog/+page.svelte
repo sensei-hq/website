@@ -40,7 +40,7 @@
       {#each rows as r (r.slug)}
         <tr class:scheduled={!r.live}>
           <td class="mono date">{fmt(r.date)}{#if !r.live}<em>scheduled</em>{/if}</td>
-          <td><a href="/admin/preview/{r.slug}" target="_blank" rel="noopener">{r.title}</a><span class="sub">{r.video === 'short' ? 'Short' : 'Film'}</span></td>
+          <td><a href={r.href} target={r.youtube.state === 'not-staged' ? '_blank' : '_self'} rel="noopener">{r.title}</a><span class="sub">{r.video === 'short' ? 'Short' : 'Film'}</span></td>
           <td class="mono">.{r.site}</td>
           <td class="yt">
             {#if r.youtube.state === 'posted'}

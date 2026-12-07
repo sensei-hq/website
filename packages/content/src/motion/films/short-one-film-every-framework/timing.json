@@ -1,0 +1,20 @@
+{
+  "scenes": {
+    "hook": {
+      "voice": 0.6
+    },
+    "framework-free-core": {
+      "dur": 7.3,
+      "voice": 0.6
+    },
+    "three-wrappers": {
+      "voice": 0.6
+    },
+    "one-element-tag": {
+      "voice": 0.6
+    },
+    "close": {
+      "voice": 0.6
+    }
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "sections": [
+    {
+      "id": "guess",
+      "eyebrow": "The problem",
+      "title": "Names are not enough",
+      "body": [
+        "A column called status, flag or amount tells you its type, not its meaning. Is amount in cents or dollars, with tax or without? Without a note, every new reader guesses."
+      ],
+      "motion": {
+        "film": "short-comments-on-tables-and-columns",
+        "scene": "guess"
+      },
+      "caption": "Three readers, three guesses about one column."
+    },
+    {
+      "id": "comment",
+      "eyebrow": "The idea",
+      "title": "COMMENT ON",
+      "body": [
+        "Postgres stores comments on tables, columns, views and types in its catalog. psql shows them with \\d+, and database tools and generated docs read them from there."
+      ],
+      "code": {
+        "lang": "sql",
+        "text": "comment on table app.orders is\n  'One row per checkout, created when payment succeeds.';\n\ncomment on column app.orders.amount is\n  'Total in cents, tax included.';"
+      },
+      "motion": {
+        "film": "short-comments-on-tables-and-columns",
+        "scene": "comment"
+      },
+      "caption": "The column’s meaning, shown next to its type."
+    },
+    {
+      "id": "dbml",
+      "eyebrow": "In dbd",
+      "title": "Kept with the table",
+      "body": [
+        "Write the comments in the table’s .ddl file and they are reviewed with the schema. When dbd reverse-engineers a database it reads table and column comments back, and dbd dbml writes column comments into the DBML as notes."
+      ],
+      "motion": {
+        "film": "short-comments-on-tables-and-columns",
+        "scene": "dbml"
+      },
+      "caption": "A column comment becomes a note in the DBML."
+    }
+  ],
+  "takeaway": "Store the meaning with the data."
+}

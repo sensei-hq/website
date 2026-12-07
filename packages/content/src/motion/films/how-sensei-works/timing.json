@@ -1,0 +1,32 @@
+{
+  "scenes": {
+    "hook": {
+      "dur": 11.7,
+      "voice": 0.6
+    },
+    "machine": {
+      "dur": 13.7,
+      "voice": 0.6
+    },
+    "gateway": {
+      "dur": 15.1,
+      "voice": 0.6
+    },
+    "close": {
+      "dur": 6.9,
+      "voice": 0.6
+    },
+    "dojo": {
+      "voice": 0.6
+    },
+    "relay": {
+      "voice": 0.6
+    },
+    "roles": {
+      "voice": 0.6
+    },
+    "together": {
+      "voice": 0.6
+    }
+  }
+}

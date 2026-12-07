@@ -11,7 +11,7 @@ kit.scene('responsible', {
     const pil = P.map(p => '<div class="responsible-pil"><svg viewBox="-40 -40 80 80" aria-hidden="true">' + W.glyph(p[0], 'var(--accent)') + '</svg><h3>' + p[1] + '</h3><p>' + p[2] + '</p></div>').join('');
     kit.stage.append(kit.h('<div class="ground"><div class="cam responsible-cam"><svg class="art" viewBox="0 0 1920 1080">' + W.board('responsible-bg') + '</svg>' +
       '<div class="responsible-row">' + pil + '</div>' +
-      '<div class="responsible-base"><h3>Governance underneath</h3><p>AI use policy · Model inventory · Risk reviews · Frameworks such as NIST AI RMF and ISO/IEC 42001</p></div></div>' +
+      '<div class="responsible-base night"><h3>Governance underneath</h3><p>AI use policy · Model inventory · Risk reviews · Frameworks such as NIST AI RMF and ISO/IEC 42001</p></div></div>' +
       W.head('responsible-head', 'Responsible AI', 'Trust is designed in.', 'Clear principles, held up by governance.', 'left:150px;top:80px;width:1200px') + '</div>'));
     const q = (s) => kit.stage.querySelector(s), all = (s) => [...kit.stage.querySelectorAll(s)];
     Object.assign(this, { K: kit, cam: q('.responsible-cam'), head: q('.responsible-head'), pils: all('.responsible-pil'), base: q('.responsible-base'), icons: all('.responsible-pil svg') });

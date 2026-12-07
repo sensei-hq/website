@@ -1,0 +1,49 @@
+{
+  "sections": [
+    {
+      "id": "flood",
+      "eyebrow": "The problem",
+      "title": "Paid per request",
+      "body": [
+        "Model calls are priced by tokens and compute. A flood of long prompts, an agent stuck in a loop, or someone deliberately driving up usage can exhaust quotas, slow everyone else down, or produce a bill nobody planned."
+      ],
+      "motion": {
+        "film": "short-unbounded-consumption",
+        "scene": "flood"
+      },
+      "caption": "A wall of long requests, and an agent looping overnight."
+    },
+    {
+      "id": "bill",
+      "eyebrow": "Why it matters",
+      "title": "Denial of service, and of wallet",
+      "body": [
+        "OWASP’s LLM10, unbounded consumption, covers both: availability lost to resource exhaustion, and cost run up on purpose. It also covers copying a model by querying it at scale."
+      ],
+      "motion": {
+        "film": "short-unbounded-consumption",
+        "scene": "bill"
+      },
+      "caption": "Latency climbs, the quota hits zero, and the invoice lands."
+    },
+    {
+      "id": "limits",
+      "eyebrow": "What helps",
+      "title": "Limits at every layer",
+      "body": [
+        "Decide the most any user, request or run may use, and enforce it outside the model."
+      ],
+      "points": [
+        "Rate limits and quotas for each user and key",
+        "Caps on input size, output tokens and agent steps",
+        "Budgets and alerts that stop spending, not just report it"
+      ],
+      "motion": {
+        "film": "short-unbounded-consumption",
+        "scene": "limits"
+      },
+      "caption": "Each request passes a rate limit, a token cap and a budget gate."
+    }
+  ],
+  "takeaway": "Put a limit on every call: requests, tokens, steps and spend."
+}

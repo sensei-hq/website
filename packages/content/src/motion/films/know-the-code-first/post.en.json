@@ -1,0 +1,23 @@
+{
+  "youtube": {
+    "title": "Know the code before you change it",
+    "description": "Know the Code First\n\n0:00 Searching + The code map\n0:22 What it hides\n0:34 Doc drift\n0:46 Context\n0:58 Intake + Sensei\n\nhttps://sensei-hq.com/articles/know-the-code-first",
+    "tags": [
+      "sensei",
+      "code-map",
+      "context",
+      "architecture",
+      "ai-assisted-development"
+    ],
+    "short": false
+  },
+  "instagram_reel": {
+    "caption": "Know the code before you change it. Without a map, an assistant searches, opens and guesses. Sensei maps the code, shows what it hides, checks the docs against it, hands the assistant the right context, and starts each chunk of work with the right way of working.\n\nFull story: link in bio.\n\n#sensei #codemap #context #architecture #aiassisteddevelopment"
+  },
+  "x": {
+    "text": "Know the code before you change it: Without a map, an assistant searches, opens and guesses. Sensei maps the code, shows what it hides, checks the docs against it, hands the assistant the right context, and starts each chunk of work with the right way of working.",
+    "thread": [
+      "The full story, with the film: https://sensei-hq.com/articles/know-the-code-first"
+    ]
+  }
+}

@@ -15,7 +15,7 @@ kit.scene('hook', {
     kit.stage.append(kit.h('<div class="ground"><div class="cam hook-cam"><svg class="art" viewBox="0 0 1920 1080">' + W.board('hook-bg') + wires +
       '<circle class="hook-halo" cx="' + c[0] + '" cy="' + c[1] + '" r="120" style="fill:none;stroke:var(--accent);stroke-width:4"/>' +
       '<g class="hook-core" transform="translate(' + c[0] + ' ' + c[1] + ')">' + W.node('hook-sys', 'db', 'ink', 190) + '</g>' + tiles + probes + '</svg>' +
-      '<div class="tag ink hook-tag" style="left:' + c[0] + 'px;top:' + (c[1] + 112) + 'px">Your data and systems</div></div>' +
+      '<div class="tag ink night hook-tag" style="left:' + c[0] + 'px;top:' + (c[1] + 112) + 'px">Your data and systems</div></div>' +
       W.head('hook-head', 'AI Security Essentials', 'AI is now part of every workflow.', 'Every assistant is also a new way in.', 'left:110px;top:150px;width:820px') + '</div>'));
     const q = (s) => kit.stage.querySelector(s), all = (s) => [...kit.stage.querySelectorAll(s)];
     Object.assign(this, { K: kit, cam: q('.hook-cam'), head: q('.hook-head'), tag: q('.hook-tag'), halo: q('.hook-halo'), core: q('.hook-core'), sysband: q('.hook-sys-band'),

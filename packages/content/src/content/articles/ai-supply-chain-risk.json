@@ -1,0 +1,49 @@
+{
+  "sections": [
+    {
+      "id": "parts",
+      "eyebrow": "The problem",
+      "title": "Parts you did not build",
+      "body": [
+        "An AI feature is assembled from parts: base model weights, adapters, plugins and tools, datasets, and the libraries that load them. Each comes from someone else, and each can be outdated, tampered with or not what it claims."
+      ],
+      "motion": {
+        "film": "short-ai-supply-chain-risk",
+        "scene": "parts"
+      },
+      "caption": "A feature built from weights, an adapter, a plugin and a dataset."
+    },
+    {
+      "id": "swap",
+      "eyebrow": "Why it matters",
+      "title": "The same problem, with new parts",
+      "body": [
+        "OWASP lists supply chain as LLM03. It is the familiar dependency problem with new kinds of dependency: some model file formats can run code when loaded, a popular name can be imitated, and a licence can change what you are allowed to do."
+      ],
+      "motion": {
+        "film": "short-ai-supply-chain-risk",
+        "scene": "swap"
+      },
+      "caption": "A look-alike model name swapped in for the real one."
+    },
+    {
+      "id": "pin",
+      "eyebrow": "What helps",
+      "title": "Know it, pin it, review it",
+      "body": [
+        "Treat models, datasets and plugins like any other dependency you ship."
+      ],
+      "points": [
+        "Record where each model and dataset came from",
+        "Pin versions and verify checksums",
+        "Prefer weight formats that cannot run code, such as safetensors, and review plugins like code"
+      ],
+      "motion": {
+        "film": "short-ai-supply-chain-risk",
+        "scene": "pin"
+      },
+      "caption": "Each part tagged with its source, version and checksum."
+    }
+  ],
+  "takeaway": "Your AI has a supply chain: know it and pin it."
+}

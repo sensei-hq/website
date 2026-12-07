@@ -1,0 +1,22 @@
+{
+  "scenes": {
+    "hook": {
+      "voice": 0.6
+    },
+    "finding": {
+      "dur": 6.1,
+      "voice": 0.6
+    },
+    "ladder": {
+      "voice": 0.6
+    },
+    "dojo-loop": {
+      "dur": 7.1,
+      "voice": 0.6
+    },
+    "close": {
+      "dur": 6.3,
+      "voice": 0.6
+    }
+  }
+}

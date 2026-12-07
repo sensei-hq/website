@@ -1,0 +1,21 @@
+{
+  "scenes": {
+    "hook": {
+      "voice": 0.6
+    },
+    "habits": {
+      "dur": 17.4,
+      "voice": 0.6
+    },
+    "why": {
+      "dur": 10.2,
+      "voice": 0.6
+    },
+    "sensei": {
+      "voice": 0.6
+    },
+    "close": {
+      "voice": 0.6
+    }
+  }
+}

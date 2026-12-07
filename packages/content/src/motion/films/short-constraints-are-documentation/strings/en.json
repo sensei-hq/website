@@ -1,0 +1,20 @@
+{
+  "hook.eyebrow": "Postgres design basics",
+  "hook.line": "The wiki says prices are positive. The database disagrees.",
+  "hook.sub": "A wiki says a price is positive. A CHECK constraint makes it true. Constraints are the documentation the database enforces.",
+  "hook.label": "Constraints are documentation",
+  "bad.eyebrow": "The problem",
+  "bad.line": "Negative prices, orphan rows, two accounts with one email.",
+  "bad.sub": "A negative price, an orphan order and a duplicate email.",
+  "bad.label": "dbd",
+  "rules.eyebrow": "The idea",
+  "rules.line": "Not null, unique, check and foreign keys state the rule, and enforce it.",
+  "rules.sub": "The insert with a negative price is rejected.",
+  "rules.label": "dbd",
+  "read.eyebrow": "In dbd",
+  "read.line": "In dbd they live in the table's file, and dbd dbml carries them into the docs.",
+  "read.sub": "The same CHECK in the .ddl file and in the DBML docs.",
+  "read.label": "dbd",
+  "close.title": "The punchline.",
+  "close.sub": "Constraints are documentation the database enforces."
+}

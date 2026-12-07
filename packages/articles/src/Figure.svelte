@@ -1,15 +1,12 @@
 <script lang="ts">
-  // One article figure in its card: a scene from the section's motion film (packages/content/src/motion/films), or, for the
-  // scenes that are all words, an HTML figure; plus a caption.
-  import type { FigureId } from '@site/content/articles-data';
-  import HtmlFigure from './HtmlFigure.svelte';
+  // One article figure in its card: a scene from the section's motion film (packages/content/src/motion/films); plus a caption.
   import { MotionScene } from '@senseihq/emaki-svelte';
 
   let {
-    id, caption, label, motion,
+    caption, label, motion,
     cc = false, voice = true, onccchange,
   }: {
-    id?: FigureId; caption: string; label: string; motion?: { film: string; scene: string };
+    caption: string; label: string; motion?: { film: string; scene: string };
     cc?: boolean; voice?: boolean;
     onccchange?: (on: boolean) => void;
   } = $props();
@@ -18,8 +15,6 @@
 <figure class="fig-card">
   {#if motion}
     <MotionScene film={motion.film} scene={motion.scene} {label} {cc} {voice} {onccchange} />
-  {:else}
-    <HtmlFigure kind={id as 'top10'} />
   {/if}
   <figcaption>{caption}</figcaption>
 </figure>

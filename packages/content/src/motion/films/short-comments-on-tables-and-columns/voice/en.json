@@ -1,0 +1,27 @@
+[
+  {
+    "scene": "hook",
+    "text": "What does the column status mean? Ask the database.",
+    "say": null
+  },
+  {
+    "scene": "guess",
+    "text": "Without comments, everyone guesses, or hunts for the one person who knows.",
+    "say": null
+  },
+  {
+    "scene": "comment",
+    "text": "Comment on stores the meaning in the database, where every tool can see it.",
+    "say": null
+  },
+  {
+    "scene": "dbml",
+    "text": "dbd keeps comments in the table's file, and writes column comments into DBML.",
+    "say": null
+  },
+  {
+    "scene": "close",
+    "text": "dbd. Meaning, stored with the data.",
+    "say": null
+  }
+]

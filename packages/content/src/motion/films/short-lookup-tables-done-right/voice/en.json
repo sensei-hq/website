@@ -1,0 +1,27 @@
+[
+  {
+    "scene": "hook",
+    "text": "Every database has small tables that everything points at.",
+    "say": null
+  },
+  {
+    "scene": "typos",
+    "text": "Without one: US, USA and United States in the same column.",
+    "say": null
+  },
+  {
+    "scene": "fk",
+    "text": "A lookup table with a stable code, and a foreign key from every row that uses it.",
+    "say": null
+  },
+  {
+    "scene": "csv",
+    "text": "With dbd, its rows live in a CSV in the repo, loaded by dbd import.",
+    "say": null
+  },
+  {
+    "scene": "close",
+    "text": "dbd. Lookups you can review.",
+    "say": null
+  }
+]

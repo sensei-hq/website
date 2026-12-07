@@ -1,0 +1,71 @@
+{
+ "components": [
+  {
+   "type": "board",
+   "id": "enum-bg"
+  },
+  {
+   "type": "box",
+   "id": "enum-card",
+   "cls": "card",
+   "style": "left:900px;top:200px;width:880px;height:560px;padding:32px",
+   "children": [
+    {
+     "type": "text",
+     "id": "enum-label",
+     "tag": "h4",
+     "text": "{{enum.label}}"
+    }
+   ]
+  },
+  {
+   "type": "head",
+   "id": "enum-head",
+   "at": "ground",
+   "eyebrow": "{{enum.eyebrow}}",
+   "line": "{{enum.line}}",
+   "sub": "{{enum.sub}}",
+   "style": "left:110px;top:300px;width:700px"
+  }
+ ],
+ "tracks": [
+  {
+   "kind": "effect",
+   "effect": "push",
+   "target": ".cam",
+   "t0": 0,
+   "dur": 10,
+   "from": 1,
+   "to": 1.02
+  },
+  {
+   "kind": "effect",
+   "effect": "showHead",
+   "target": ".enum-head",
+   "t0": -0.4
+  },
+  {
+   "kind": "effect",
+   "effect": "fade",
+   "target": ".enum-card",
+   "t0": 0.8
+  }
+ ],
+ "css": ".enum-card { position:absolute; box-sizing:border-box; box-shadow:0 14px 30px rgba(0,0,0,.07) } .enum-label { margin:0; font-size:24px; font-weight:600; letter-spacing:.08em; color:var(--mute) }",
+ "portrait": {
+  "hoist": [
+   ".enum-head"
+  ],
+  "frame": [
+   640,
+   1000
+  ],
+  "crop": [
+   880,
+   180,
+   920,
+   600
+  ],
+  "css": ".enum-head{left:70px!important;top:150px!important;width:940px!important}"
+ }
+}

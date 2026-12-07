@@ -1,0 +1,23 @@
+{
+  "scenes": {
+    "hook": {
+      "voice": 0.6
+    },
+    "seed": {
+      "voice": 0.6,
+      "dur": 7.3
+    },
+    "trigger": {
+      "voice": 0.6,
+      "dur": 7.1
+    },
+    "provenance": {
+      "voice": 0.6,
+      "dur": 7.3
+    },
+    "close": {
+      "voice": 0.6,
+      "dur": 6.8
+    }
+  }
+}

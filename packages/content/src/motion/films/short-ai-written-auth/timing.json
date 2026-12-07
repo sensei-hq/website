@@ -1,0 +1,21 @@
+{
+  "scenes": {
+    "hook": {
+      "voice": 0.6
+    },
+    "client-server": {
+      "dur": 6.2,
+      "voice": 0.6
+    },
+    "route": {
+      "voice": 0.6
+    },
+    "rules": {
+      "dur": 7.2,
+      "voice": 0.6
+    },
+    "close": {
+      "voice": 0.6
+    }
+  }
+}

@@ -1,0 +1,27 @@
+[
+  {
+    "scene": "hook",
+    "text": "Two hundred tables in public is a junk drawer.",
+    "say": null
+  },
+  {
+    "scene": "drawer",
+    "text": "Orders, users, invoices, audit logs, all in one long list.",
+    "say": null
+  },
+  {
+    "scene": "group",
+    "text": "Postgres schemas group them: app, billing, audit, each with its own permissions.",
+    "say": null
+  },
+  {
+    "scene": "folders",
+    "text": "In dbd, the folder is the schema, and design.yaml lists them.",
+    "say": null
+  },
+  {
+    "scene": "close",
+    "text": "dbd. Organise by schema.",
+    "say": null
+  }
+]

@@ -1,0 +1,23 @@
+{
+  "scenes": {
+    "hook": {
+      "voice": 0.6
+    },
+    "email": {
+      "voice": 0.6,
+      "dur": 6.5
+    },
+    "mixed": {
+      "voice": 0.6,
+      "dur": 7.5
+    },
+    "limits": {
+      "voice": 0.6,
+      "dur": 7.9
+    },
+    "close": {
+      "voice": 0.6,
+      "dur": 7.7
+    }
+  }
+}

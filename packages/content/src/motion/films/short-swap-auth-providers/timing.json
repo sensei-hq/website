@@ -1,0 +1,22 @@
+{
+  "scenes": {
+    "hook": {
+      "voice": 0.6
+    },
+    "tangle": {
+      "dur": 7.2,
+      "voice": 0.6
+    },
+    "adapters": {
+      "dur": 6.9,
+      "voice": 0.6
+    },
+    "swap": {
+      "dur": 6.3,
+      "voice": 0.6
+    },
+    "close": {
+      "voice": 0.6
+    }
+  }
+}

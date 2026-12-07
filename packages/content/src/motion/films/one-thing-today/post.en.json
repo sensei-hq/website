@@ -1,0 +1,22 @@
+{
+  "youtube": {
+    "title": "One thing today",
+    "description": "One Thing Today\n\n0:00 Not a dashboard + Today\n0:21 Observe, find, act\n0:33 Still listening\n0:45 Now, Soon, Settled\n0:57 Adopted for you + Sensei\n\nhttps://sensei-hq.com/articles/one-thing-today",
+    "tags": [
+      "sensei",
+      "developer-experience",
+      "insights",
+      "ai-assisted-development"
+    ],
+    "short": false
+  },
+  "instagram_reel": {
+    "caption": "One thing today. Sensei is not another dashboard. Each day it surfaces the one finding that needs your decision, shows where it came from, and offers a single action.\n\nFull story: link in bio.\n\n#sensei #developerexperience #insights #aiassisteddevelopment"
+  },
+  "x": {
+    "text": "One thing today: Sensei is not another dashboard. Each day it surfaces the one finding that needs your decision, shows where it came from, and offers a single action.",
+    "thread": [
+      "The full story, with the film: https://sensei-hq.com/articles/one-thing-today"
+    ]
+  }
+}

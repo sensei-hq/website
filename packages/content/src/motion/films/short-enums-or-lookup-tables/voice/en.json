@@ -1,0 +1,27 @@
+[
+  {
+    "scene": "hook",
+    "text": "Both limit a column to a fixed list. They're not the same.",
+    "say": null
+  },
+  {
+    "scene": "enum",
+    "text": "An enum is a type: compact and strict, but changing it is a schema change.",
+    "say": null
+  },
+  {
+    "scene": "table",
+    "text": "A lookup table is data: labels, a sort order, a flag to retire a value.",
+    "say": null
+  },
+  {
+    "scene": "inspect",
+    "text": "dbd inspect spots string checks and suggests an enum where one fits.",
+    "say": null
+  },
+  {
+    "scene": "close",
+    "text": "dbd. Pick the right list.",
+    "say": null
+  }
+]

@@ -1,0 +1,22 @@
+{
+  "scenes": {
+    "hook": {
+      "dur": 7.7,
+      "voice": 0.6
+    },
+    "socket": {
+      "dur": 6.6,
+      "voice": 0.6
+    },
+    "badges": {
+      "dur": 6.1,
+      "voice": 0.6
+    },
+    "in-process": {
+      "voice": 0.6
+    },
+    "close": {
+      "voice": 0.6
+    }
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "title": "Supply chain risk in models, plugins and datasets",
+  "look": "Session board on a dot-grid desk: A feature built from weights, an adapter, a plugin and a dataset; A look-alike model name swapped in for the real one; Each part tagged with its source, version and checksum; and the AI security end card. Plain. Colors and type from the Zen-Sumi design system: washi paper, sumi ink, rationed vermillion for what is wrong, jade for what is right.",
+  "background": "#F3F0E9",
+  "dark": {
+    "background": "#1E1B18"
+  },
+  "fonts": {
+    "display": {
+      "family": "Fraunces",
+      "or": "fraunces",
+      "weights": [
+        300,
+        400
+      ]
+    },
+    "sans": {
+      "family": "Inter",
+      "or": "instrument-sans",
+      "weights": [
+        400,
+        600
+      ]
+    }
+  },
+  "scenes": [
+    {
+      "id": "hook",
+      "name": "hook",
+      "dur": 6,
+      "desc": "The question, large: “You didn't write the model. You still ship it.”"
+    },
+    {
+      "id": "parts",
+      "name": "parts",
+      "dur": 6,
+      "desc": "A feature built from weights, an adapter, a plugin and a dataset."
+    },
+    {
+      "id": "swap",
+      "name": "swap",
+      "dur": 6,
+      "desc": "A look-alike model name swapped in for the real one."
+    },
+    {
+      "id": "pin",
+      "name": "pin",
+      "dur": 6,
+      "desc": "Each part tagged with its source, version and checksum."
+    },
+    {
+      "id": "close",
+      "name": "close",
+      "dur": 6,
+      "desc": "End card: AI security, “Your AI has a supply chain: know it and pin it.” and the article link."
+    }
+  ],
+  "palette": [
+    "#F9F6F1",
+    "#48413D",
+    "#1F1916",
+    "#C25237"
+  ]
+}

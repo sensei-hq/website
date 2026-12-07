@@ -1,0 +1,64 @@
+{
+  "title": "Prompt injection, explained with one email",
+  "look": "Session board on a dot-grid desk: An email whose last line is an instruction to the assistant; System prompt, request and email merge into one stream of text; The forward action stops at a confirmation step; and the AI security end card. Plain. Colors and type from the Zen-Sumi design system: washi paper, sumi ink, rationed vermillion for what is wrong, jade for what is right.",
+  "background": "#F3F0E9",
+  "dark": {
+    "background": "#1E1B18"
+  },
+  "fonts": {
+    "display": {
+      "family": "Fraunces",
+      "or": "fraunces",
+      "weights": [
+        300,
+        400
+      ]
+    },
+    "sans": {
+      "family": "Inter",
+      "or": "instrument-sans",
+      "weights": [
+        400,
+        600
+      ]
+    }
+  },
+  "scenes": [
+    {
+      "id": "hook",
+      "name": "hook",
+      "dur": 6,
+      "desc": "The question, large: “Your assistant reads an email. The email gives it orders.”"
+    },
+    {
+      "id": "email",
+      "name": "email",
+      "dur": 6,
+      "desc": "An email whose last line is an instruction to the assistant."
+    },
+    {
+      "id": "mixed",
+      "name": "mixed",
+      "dur": 6,
+      "desc": "System prompt, request and email merge into one stream of text."
+    },
+    {
+      "id": "limits",
+      "name": "limits",
+      "dur": 6,
+      "desc": "The forward action stops at a confirmation step."
+    },
+    {
+      "id": "close",
+      "name": "close",
+      "dur": 6,
+      "desc": "End card: AI security, “Treat what the model reads as data, not orders.” and the article link."
+    }
+  ],
+  "palette": [
+    "#F9F6F1",
+    "#48413D",
+    "#1F1916",
+    "#C25237"
+  ]
+}

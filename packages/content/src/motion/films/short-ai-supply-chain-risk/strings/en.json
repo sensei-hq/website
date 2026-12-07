@@ -1,0 +1,20 @@
+{
+  "hook.eyebrow": "AI security",
+  "hook.line": "You didn't write the model. You still ship it.",
+  "hook.sub": "You did not write the model, the plugin or the dataset. You still ship them. Know where each came from and pin what you use.",
+  "hook.label": "Supply chain risk in models, plugins and datasets",
+  "parts.eyebrow": "The problem",
+  "parts.line": "Downloaded weights, a third-party plugin, a public dataset, a fine-tuned adapter.",
+  "parts.sub": "A feature built from weights, an adapter, a plugin and a dataset.",
+  "parts.label": "AI security",
+  "swap.eyebrow": "Why it matters",
+  "swap.line": "Any of them can be tampered with, abandoned, or not what its name says.",
+  "swap.sub": "A look-alike model name swapped in for the real one.",
+  "swap.label": "AI security",
+  "pin.eyebrow": "What helps",
+  "pin.line": "Know where each came from, pin versions and checksums, and review plugins like code.",
+  "pin.sub": "Each part tagged with its source, version and checksum.",
+  "pin.label": "AI security",
+  "close.title": "The punchline.",
+  "close.sub": "Your AI has a supply chain: know it and pin it."
+}

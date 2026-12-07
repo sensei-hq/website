@@ -1,0 +1,22 @@
+{
+  "scenes": {
+    "hook": {
+      "voice": 0.6
+    },
+    "typos": {
+      "voice": 0.6,
+      "dur": 7.7
+    },
+    "fk": {
+      "voice": 0.6,
+      "dur": 7.2
+    },
+    "csv": {
+      "voice": 0.6,
+      "dur": 7.7
+    },
+    "close": {
+      "voice": 0.6
+    }
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "scenes": {
+    "hook": {
+      "voice": 0.6
+    },
+    "breaker-opens": {
+      "voice": 0.6
+    },
+    "states": {
+      "dur": 7.2,
+      "voice": 0.6
+    },
+    "closes-again": {
+      "voice": 0.6
+    },
+    "close": {
+      "voice": 0.6
+    }
+  }
+}

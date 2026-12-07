@@ -1,0 +1,64 @@
+{
+  "title": "Schemas as namespaces: organising a growing database",
+  "look": "Session board on a dot-grid desk: One long list of tables in the public schema; Tables sorted into app, billing and audit, each with its own lock; Folders named app, billing and audit become schemas; and the dbd end card. Plain. Colors and type from the Zen-Sumi design system: washi paper, sumi ink, rationed vermillion for what is wrong, jade for what is right.",
+  "background": "#F3F0E9",
+  "dark": {
+    "background": "#1E1B18"
+  },
+  "fonts": {
+    "display": {
+      "family": "Fraunces",
+      "or": "fraunces",
+      "weights": [
+        300,
+        400
+      ]
+    },
+    "sans": {
+      "family": "Inter",
+      "or": "instrument-sans",
+      "weights": [
+        400,
+        600
+      ]
+    }
+  },
+  "scenes": [
+    {
+      "id": "hook",
+      "name": "hook",
+      "dur": 6,
+      "desc": "The question, large: “Two hundred tables in public is a junk drawer.”"
+    },
+    {
+      "id": "drawer",
+      "name": "drawer",
+      "dur": 6,
+      "desc": "One long list of tables in the public schema."
+    },
+    {
+      "id": "group",
+      "name": "group",
+      "dur": 6,
+      "desc": "Tables sorted into app, billing and audit, each with its own lock."
+    },
+    {
+      "id": "folders",
+      "name": "folders",
+      "dur": 6,
+      "desc": "Folders named app, billing and audit become schemas."
+    },
+    {
+      "id": "close",
+      "name": "close",
+      "dur": 6,
+      "desc": "End card: dbd, “Group tables by schema, and let the folder name it.” and the article link."
+    }
+  ],
+  "palette": [
+    "#F9F6F1",
+    "#48413D",
+    "#1F1916",
+    "#C25237"
+  ]
+}

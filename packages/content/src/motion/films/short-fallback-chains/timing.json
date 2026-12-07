@@ -1,0 +1,21 @@
+{
+  "scenes": {
+    "hook": {
+      "voice": 0.6
+    },
+    "single-provider": {
+      "voice": 0.6
+    },
+    "chain": {
+      "voice": 0.6
+    },
+    "order-kept": {
+      "dur": 6.5,
+      "voice": 0.6
+    },
+    "close": {
+      "dur": 6.1,
+      "voice": 0.6
+    }
+  }
+}
