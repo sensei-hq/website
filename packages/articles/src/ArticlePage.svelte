@@ -99,7 +99,7 @@
   {/if}
 
   {#each a.sections as s, i}
-    {@const fig = !!(s.figure || s.motion)}
+    {@const fig = !!s.motion}
     <section class="a-shell stage {fig ? 'py-10 md:py-14' : 'py-5'}" id={s.id}>
       <div class={fig ? 'grid grid-cols-1 items-center gap-8 lg:grid-cols-[1fr_1.15fr] lg:gap-16' : 'read'}>
         <div class="stage-copy min-w-0 {fig && i % 2 === 1 ? 'lg:order-2' : ''}">
@@ -118,7 +118,7 @@
             <pre class="code" data-lang={s.code.lang}><code>{s.code.text}</code></pre>
           {/if}
         </div>
-        {#if s.figure || s.motion}<Figure id={s.figure} motion={s.motion} caption={s.caption ?? ''} label="{s.title}: {s.caption ?? ''}" {cc} voice={review ? voice : false} onccchange={(v) => (cc = v)} />{/if}
+        {#if s.motion}<Figure motion={s.motion} caption={s.caption ?? ''} label="{s.title}: {s.caption ?? ''}" {cc} voice={review ? voice : false} onccchange={(v) => (cc = v)} />{/if}
       </div>
     </section>
   {/each}

@@ -22,8 +22,8 @@
         "The OWASP GenAI Security Project publishes the most widely used list of risks for applications built on large language models. The 2026 edition is shaped by community votes and thousands of real incidents.",
         "It reads more easily in three groups: what goes into the model, what comes out of it, and what it can do."
       ],
-      "figure": "top10",
-      "caption": "Numbers are the 2026 ranking; groups are ours."
+      "motion": { "film": "ai-security-essentials", "scene": "top10" },
+      "caption": "Ten risks in three groups: what goes in, what comes out, what it can do."
     },
     {
       "id": "inject",
@@ -97,7 +97,7 @@
         "Secure is necessary but not sufficient. Responsible AI asks whether a system is fair, explainable and respectful of privacy, whether someone is accountable for it, and whether people stay in charge of high-impact decisions.",
         "Those principles need something to stand on: a clear AI use policy, an inventory of the models in use, risk reviews, and an established framework such as the NIST AI Risk Management Framework or ISO/IEC 42001."
       ],
-      "figure": "pillars",
+      "motion": { "film": "ai-security-essentials", "scene": "responsible" },
       "caption": "Five principles on a base of governance."
     },
     {
