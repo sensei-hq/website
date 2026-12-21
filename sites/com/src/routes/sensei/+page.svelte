@@ -4,6 +4,9 @@
   import { Button } from '@rokkit/ui';
   import { hairline } from '$lib/actions/hairline.js';
   import { heroBrief, surfaces } from '$lib/sensei-surfaces-data';
+  import { detectPlatform, type DetectedPlatform } from '@site/platform-detect';
+  import { assetUrlFor } from '$lib/downloads';
+  import type { PageData } from './$types';
   import type {
     AnatomyRowsMech,
     CardsMech,
@@ -20,10 +23,34 @@
 
   // The source repo is private; binaries and the public issue tracker live on
   // the binaries-only sensei-releases repo (sensei#538). Assets carry the
-  // version in their names, so the download CTAs link the latest release page
-  // instead of guessing a file.
+  // version in their names, so the server resolves the latest release's
+  // assets (+page.server.ts, #45) and the primary CTA links the visitor's
+  // platform installer directly. Until the platform is detected — no-JS,
+  // unknown platform, unresolved release — the button keeps the
+  // releases-page link; it never guesses a file.
   const RELEASES = 'https://github.com/sensei-hq/sensei-releases';
   const RELEASES_URL = `${RELEASES}/releases/latest`;
+
+  let { data }: { data: PageData } = $props();
+
+  // ── Platform-aware primary CTA (#45) ────────────────────────
+  let detected = $state<DetectedPlatform | null>(null);
+  $effect(() => {
+    void detectPlatform().then((p) => (detected = p));
+  });
+  const primaryUrl = $derived(detected ? assetUrlFor(data.assets, detected) : null);
+  const primaryHref = $derived(primaryUrl ?? RELEASES_URL);
+  const primaryLabel = $derived(
+    primaryUrl === null
+      ? 'Download Sensei'
+      : detected?.os === 'macos'
+        ? 'Download for Mac'
+        : detected?.os === 'windows'
+          ? 'Download for Windows'
+          : detected?.assetKind === 'cli'
+            ? 'Download the CLI'
+            : 'Download for Linux',
+  );
 
   // ── Theme toggle ────────────────────────────────────────────
   let isDark = $derived(vibe.mode === 'dark');
@@ -164,10 +191,11 @@
         chatbot. Not a copilot. A patient observer.
       </p>
       <div class="hero-actions gap-4">
-        <Button href={RELEASES_URL} variant="primary" size="lg">
+        <Button href={primaryHref} variant="primary" size="lg">
           <span class="kanji text-lg" style="line-height: 1">下</span>
-          Download Sensei
+          {primaryLabel}
         </Button>
+        <a href={RELEASES_URL} class="hero-link">All platforms ↑</a>
         <a href="#how" class="hero-link">See how it works ↓</a>
       </div>
       <div class="hero-note">Free preview · Local-first · No account required</div>
@@ -324,9 +352,9 @@
         No surprises.
       </p>
       <div class="mt-11">
-        <Button href={RELEASES_URL} variant="primary" size="lg">
+        <Button href={primaryHref} variant="primary" size="lg">
           <span class="kanji text-lg" style="line-height: 1">下</span>
-          Download Sensei
+          {primaryLabel}
         </Button>
       </div>
     </div>
