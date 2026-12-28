@@ -7,9 +7,6 @@
 import INDEX from './content/articles/index.json';
 import { film as filmOf } from './motion/films.js';
 
-/** The HTML figures (for scenes that are all words); every other figure is a motion scene. */
-export type FigureId = 'top10' | 'phish' | 'pillars' | 'questions';
-
 export interface ArticleSection {
   id: string;
   eyebrow: string;
@@ -19,8 +16,6 @@ export interface ArticleSection {
   points?: string[];
   /** A short code or terminal example. */
   code?: { lang: string; text: string };
-  /** An animated figure; sections without one are laid out as reading text. */
-  figure?: FigureId;
   /** Show this scene of a motion film as the figure. Not needed when the article has a film of the same slug and the
    *  section's id is a scene id: that scene is used. Set it to use another scene or another film. */
   motion?: { film: string; scene: string };
@@ -90,7 +85,8 @@ function load(e: IndexEntry): Article {
   const body = BODIES[`./content/articles/${e.slug}.json`];
   if (!body) throw new Error(`articles: no body for "${e.slug}" (src/lib/content/articles/${e.slug}.json)`);
   // A campaign Short's motion film lives at short-<slug>; it plays the same role as a same-slug film.
-  const f = filmOf(e.slug) ?? filmOf(`short-${e.slug}`);
+  // A short article prefers it: two early shorts also exist as wide JS films, and the short cut is canonical.
+  const f = e.video === 'short' ? (filmOf(`short-${e.slug}`) ?? filmOf(e.slug)) : (filmOf(e.slug) ?? filmOf(`short-${e.slug}`));
   const scenes = new Set(f?.scenes.map((s) => s.id) ?? []);
   const social = Object.fromEntries(Object.entries(e.social ?? {}).filter(([, v]) => v));
   return {
@@ -98,7 +94,7 @@ function load(e: IndexEntry): Article {
     date: e.publish_date, minutes: e.minutes, product: e.app, tags: e.tags, keywords: e.keywords ?? [], series: e.series,
     youtube: youtubeId(e.social?.youtube), cover: e.cover, video: e.video ?? 'wide', filmLength: e.filmLength, social,
     related: e.related, film: f?.slug, takeaway: body.takeaway, takeawaySub: body.takeawaySub, sources: body.sources,
-    sections: body.sections.map((s) => (s.motion || s.figure || !f || !scenes.has(s.id) ? s : { ...s, motion: { film: f.slug, scene: s.id } })),
+    sections: body.sections.map((s) => (s.motion || !f || !scenes.has(s.id) ? s : { ...s, motion: { film: f.slug, scene: s.id } })),
   };
 }
 

@@ -16,7 +16,7 @@ kit.scene('handover', {
       '<g class="handover-baton"><circle r="34" style="fill:var(--accent)"/><g transform="scale(0.62)">' + W.glyph('crown', 'var(--ground)') + '</g></g></svg>' +
       '<div class="tag handover-t1" style="left:1630px;top:632px">Unregistered</div>' +
       '<div class="tag con handover-t2" style="left:1630px;top:632px">Registered again</div>' +
-      '<div class="tag ctl handover-t3" style="left:1530px;top:412px">New controller</div></div>' +
+      '<div class="tag ctl handover-t3" style="left:1530px;top:166px">New controller</div></div>' +
       '<div class="handover-dim" style="position:absolute;inset:0;background:color-mix(in srgb, var(--board) 70%, transparent)"></div>' +
       '<div class="calm handover-end"><p class="handover-kanji"><svg class="handover-logo" viewBox="0 0 512 512">' + W.logoArt + '</svg>先生</p><h1 class="handover-title">Sensei Relay</h1><div class="handover-bar"></div><p class="sub handover-sub">Many assistants. One goal. Delivered reliably.</p></div></div>'));
     const q = (s) => kit.stage.querySelector(s);

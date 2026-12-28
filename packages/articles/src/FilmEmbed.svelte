@@ -7,6 +7,7 @@
   // With a cover the player mounts as a poster (its toolbar visible before the first play) and starts with
   // sound on; without JS the cover image still shows.
   import { MotionShow } from '@senseihq/emaki-svelte';
+  import './player-chrome.css';
   let {
     youtube, title, kanji, length, cover, film,
     cc = false, voice = true, onccchange, onvoicechange,

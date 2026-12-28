@@ -1,0 +1,22 @@
+{
+  "scenes": {
+    "hook": {
+      "voice": 0.6
+    },
+    "guess": {
+      "voice": 0.6,
+      "dur": 7.2
+    },
+    "comment": {
+      "voice": 0.6,
+      "dur": 6.7
+    },
+    "dbml": {
+      "voice": 0.6,
+      "dur": 7.7
+    },
+    "close": {
+      "voice": 0.6
+    }
+  }
+}

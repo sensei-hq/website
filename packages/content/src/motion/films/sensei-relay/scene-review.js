@@ -2,7 +2,8 @@
 const { seg, eo, eio, eob, lerp, clamp01, TextFx } = kit;
 kit.scene('review', {
   init(kit) {
-    kit.css('.review-gate { left:330px; top:36px; width:460px; padding:26px 30px; display:flex; flex-direction:column; gap:16px }' +
+    // The gate stands below the controller, in the words' column and clear of the wires (film review 2026-12-28).
+    kit.css('.review-gate { left:110px; top:640px; width:460px; padding:26px 30px; display:flex; flex-direction:column; gap:16px }' +
       '.review-gate h3 { margin:0; font-size:30px; font-weight:700; font-family:var(--display, var(--sans, system-ui, sans-serif)) }' +
       '.review-row { display:flex; flex-direction:column; gap:8px } .review-row p { margin:0; font-size:26px; color:var(--soft) }' +
       '.review-bar { position:relative; height:16px; border-radius:8px; background:color-mix(in srgb, var(--second) 12%, var(--ground)) }' +
@@ -21,13 +22,13 @@ kit.scene('review', {
         '<div class="review-row"><p>Tests passing</p><div class="review-bar"><i class="review-fill"></i><b class="review-mark" style="left:90%"></b></div></div>' +
         '<div class="review-row"><p>Review score</p><div class="review-bar"><i class="review-fill"></i><b class="review-mark" style="left:80%"></b></div></div></div>' +
       '<div class="tag ctl review-met" style="left:560px;top:530px">Goal achieved</div></div>' +
-      '<div class="words review-words" style="left:110px;bottom:80px;width:900px"><h2 class="line review-line" style="font-size:76px">Cross-review, then a metrics gate.</h2><p class="sub review-sub">Each result is checked by a peer against the requirement, merged, and passed only when the numbers say so.</p></div></div>'));
+      '<div class="words review-words" style="left:110px;top:70px;width:1020px"><h2 class="line review-line" style="font-size:72px">Cross-review, then a metrics gate.</h2><p class="sub review-sub" style="max-width:720px">Each result is checked by a peer against the requirement, merged, and passed only when the numbers say so.</p></div></div>'));
     const q = (s) => kit.stage.querySelector(s);
     Object.assign(this, { cam: q('.review-cam'), gate: q('.review-gate'), met: q('.review-met'), goal: q('.review-goal'), line: q('.review-line'), sub: q('.review-sub'), ctl: q('.review-ctl') });
     const all = (s) => [...kit.stage.querySelectorAll(s)];
     Object.assign(this, { passes: all('.review-pass'), ticks: all('.review-tk'), ups: all('.review-up'), arcs: all('.review-arc'), fills: all('.review-fill'), rings: all('.review-ring') });
     this.arcPts = C.map((b, i) => { const n = C[(i + 1) % C.length]; return [b, [Math.max(b[0], n[0]) + (i === 4 ? 520 : 200), (b[1] + n[1]) / 2], n]; });
-    W.portrait(kit, {"hoist": [".review-words"], "frame": [520, 1350], "crop": [300, 20, 1460, 1000], "css": ".review-words{left:70px!important;right:auto!important;top:140px!important;bottom:auto!important;width:940px!important;max-width:none!important;}"});
+    W.portrait(kit, {"hoist": [".review-words"], "frame": [520, 1350], "crop": [80, 20, 1660, 1000], "css": ".review-words{left:70px!important;right:auto!important;top:140px!important;bottom:auto!important;width:940px!important;max-width:none!important;}"});
   },
   render(t) {
     this.cam.style.transform = 'scale(' + lerp(1.0, 1.03, eio(seg(t, 0, 7.5))) + ')';

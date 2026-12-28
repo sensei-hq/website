@@ -4,15 +4,16 @@ kit.scene('scope', {
   init(kit) {
     kit.css('.scope-s { position:absolute; top:250px; width:172px; height:100px; box-sizing:border-box; display:flex; flex-direction:column; justify-content:center; align-items:center; border-radius:14px; background:var(--tile); border:2px solid var(--hair); text-align:center }' +
       '.scope-s b { font-size:24px; font-weight:600 } .scope-s span { font-size:17px; color:var(--mute) } .scope-s.on { border-color:var(--jade); border-width:3px }' +
-      '.scope-lab { position:absolute; top:200px; font-size:20px; font-weight:600; letter-spacing:0.1em; color:var(--mute) } .scope-win { left:1590px; top:452px }');
-    // Broad to specific. At equal enforcement, the closer rule wins.
+      '.scope-lab { position:absolute; top:200px; font-size:20px; font-weight:600; letter-spacing:0.1em; color:var(--mute) } .scope-win { left:1602px; top:452px }');
+    // Broad to specific. At equal enforcement, the closer rule wins. The losing rule is wide enough to keep its
+    // 'Dōjō · TypeScript pack' tag on one line.
     const S = [['Built-in', 'defaults'], ['You', 'personal'], ['Dōjō', 'your team'], ['Workspace', 'repo group'], ['Repository', 'this codebase']];
     kit.stage.append(kit.h('<div class="ground"><div class="cam scope-cam"><svg class="art" viewBox="0 0 1920 1080">' + W.board('scope-bg') +
       '<path class="scope-ar" pathLength="1" d="M880 380 H1810" style="fill:none;stroke:var(--wire);stroke-width:5;stroke-linecap:round"/><path d="M1794 366 L1814 380 L1794 394" style="fill:none;stroke:var(--wire);stroke-width:5;stroke-linecap:round"/></svg>' +
       '<span class="scope-lab" style="left:880px">BROADEST</span><span class="scope-lab" style="left:1680px">CLOSEST</span>' +
       S.map(([b, s], i) => '<div class="scope-s" style="left:' + (880 + i * 190) + 'px"><b>' + b + '</b><span>' + s + '</span></div>').join('') +
-      W.rule('scope-a', 'No default exports in shared packages.', 'Dōjō · TypeScript pack', 'recommended', 'left:880px;top:450px;width:440px') +
-      W.rule('scope-b', 'Route files use default exports: the framework needs them.', 'Repository', 'recommended', 'left:1370px;top:520px;width:440px') +
+      W.rule('scope-a', 'No default exports in shared packages.', 'Dōjō · TypeScript pack', 'recommended', 'left:880px;top:450px;width:474px') +
+      W.rule('scope-b', 'Route files use default exports: the framework needs them.', 'Repository', 'recommended', 'left:1394px;top:520px;width:416px') +
       '<span class="tag ok scope-win">Wins: same strength, closer</span></div>' +
       W.head('scope-head', 'Rule two', 'Then the closer rule wins.', 'Between rules of the same strength, the most specific scope wins: built-in, you, dōjō, workspace, repository.', 'left:110px;top:280px;width:700px') + '</div>'));
     const q = (s) => kit.stage.querySelector(s), all = (s) => [...kit.stage.querySelectorAll(s)];

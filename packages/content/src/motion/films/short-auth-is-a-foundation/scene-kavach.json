@@ -90,7 +90,8 @@
       "effect": "pop",
       "kind": "effect",
       "t0": 2.8,
-      "target": ".kavach-tag"
+      "target": ".kavach-tag",
+      "base": "translate(-50%,0)"
     }
   ]
 }

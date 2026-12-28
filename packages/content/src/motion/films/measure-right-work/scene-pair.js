@@ -17,7 +17,7 @@ kit.scene('pair', {
     const bar = '<g class="pair-bar"><rect x="1400" y="420" width="380" height="64" rx="14" style="fill:var(--main)"/><rect class="pair-rw" x="1400" y="420" width="0" height="64" rx="14" style="fill:var(--accent)"/>' +
       '<text class="pair-lab" x="1400" y="520" style="fill:var(--accent)">CORRECTED SESSIONS</text><text class="pair-lab" x="1780" y="520" text-anchor="end" style="fill:var(--main)">THE REST</text></g>';
     // Read together: resolution holds high while rework climbs.
-    const spark = '<g class="pair-spark"><path class="pair-sf" pathLength="1" d="M915 720 L960 714 L1005 718 L1050 712 L1095 710 L1140 712 L1185 708" style="fill:none;stroke:var(--jade);stroke-width:6;stroke-linecap:round"/>' +
+    const spark = '<g class="pair-spark" transform="translate(0 -12)"><path class="pair-sf" pathLength="1" d="M915 720 L960 714 L1005 718 L1050 712 L1095 710 L1140 712 L1185 708" style="fill:none;stroke:var(--jade);stroke-width:6;stroke-linecap:round"/>' +
       '<path class="pair-sr" pathLength="1" d="M915 800 L960 796 L1005 788 L1050 782 L1095 770 L1140 760 L1185 744" style="fill:none;stroke:var(--accent);stroke-width:6;stroke-linecap:round"/>' +
       '<text class="pair-lab" x="915" y="696" style="fill:var(--jade)">RESOLUTION</text><text class="pair-lab" x="915" y="822" style="fill:var(--accent)">REWORK</text></g>';
     kit.stage.append(kit.h('<div class="ground"><div class="cam pair-cam"><svg class="art" viewBox="0 0 1920 1080">' + W.board('pair-bg') + '</svg>' +
@@ -29,7 +29,7 @@ kit.scene('pair', {
     const q = (s) => kit.stage.querySelector(s), all = (s) => [...kit.stage.querySelectorAll(s)];
     Object.assign(this, { K: kit, cam: q('.pair-cam'), head: q('.pair-head'), a: q('.pair-a'), b: q('.pair-b'), warn: q('.pair-warn'), dots: all('.pair-dot'), rw: q('.pair-rw'),
       na: q('.pair-na'), nb: q('.pair-nb'), spark: q('.pair-spark'), bar: q('.pair-bar'), sf: q('.pair-sf'), sr: q('.pair-sr'), barLabs: [...kit.stage.querySelectorAll('.pair-lab')].slice(0, 2) });
-    W.portrait(kit, { hoist: ['.pair-head'], frame: [600, 1100], crop: [865, 135, 970, 710], css: '.pair-head{left:70px!important;top:150px!important;width:940px!important}' });
+    W.portrait(kit, { hoist: ['.pair-head'], frame: [600, 1100], crop: [832, 135, 1047, 710], css: '.pair-head{left:70px!important;top:150px!important;width:940px!important}' });
   },
   render(t) {
     W.push(this.cam, t, 17, 1, 1.015, this.K);

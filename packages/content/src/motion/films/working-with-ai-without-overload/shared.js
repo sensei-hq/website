@@ -38,19 +38,33 @@ window.W = {
     return '<g class="' + cls + '"><rect x="-66" y="-34" width="132" height="84" rx="10" style="fill:var(--shade)"/><rect x="-66" y="-42" width="132" height="84" rx="10" style="fill:var(--tile);stroke:var(--hair);stroke-width:2.5"/>' + lines + '</g>';
   },
   // The cycle: six stations on a ring, clockwise from the top.
-  cyc: { c: [1340, 560], r: 330,
+  // A little smaller than first drawn, so the bottom station's tag keeps clear of the frame under the camera push
+  // (film review 2026-12-28).
+  cyc: { c: [1340, 540], r: 300,
     st: [['spark', 'Concept'], ['list', 'Requirements'], ['check', 'Verification'], ['brace', 'Design + UX'], ['steps', 'Phased plan'], ['ring', 'Results']],
     at(i) { const a = (-90 + 60 * i) * Math.PI / 180; return [W.cyc.c[0] + W.cyc.r * Math.cos(a), W.cyc.c[1] + W.cyc.r * Math.sin(a)]; },
+    // The angle (degrees) at which the ring leaves station i's tile going dir (+1 clockwise): the arcs run tile edge
+    // to tile edge, so a half-faded waiting tile never shows a line through it (film review 2026-12-28). E is the
+    // tile's half size when lifted (64 x 1.08) plus its stroke and a small gap.
+    edge(i, dir) {
+      const E = 76, p = W.cyc.at(i), c = -90 + 60 * i;
+      for (let d = 0; d < 30; d += 0.25) {
+        const a = (c + dir * d) * Math.PI / 180, x = W.cyc.c[0] + W.cyc.r * Math.cos(a), y = W.cyc.c[1] + W.cyc.r * Math.sin(a);
+        if (Math.max(Math.abs(x - p[0]), Math.abs(y - p[1])) >= E) return c + dir * d;
+      }
+      return c + dir * 30;
+    },
     arcs(cls) {
       let s = '';
+      const pt = (deg) => { const a = deg * Math.PI / 180; return [W.cyc.c[0] + W.cyc.r * Math.cos(a), W.cyc.c[1] + W.cyc.r * Math.sin(a)]; };
       for (let i = 0; i < 6; i++) {
-        const a = W.cyc.at(i), b = W.cyc.at((i + 1) % 6), r = W.cyc.r;
+        const a = pt(W.cyc.edge(i, 1)), b = pt(W.cyc.edge((i + 1) % 6, -1)), r = W.cyc.r;
         s += '<path class="' + cls + '" pathLength="1" d="M' + a[0].toFixed(1) + ' ' + a[1].toFixed(1) + ' A' + r + ' ' + r + ' 0 0 1 ' + b[0].toFixed(1) + ' ' + b[1].toFixed(1) + '" style="fill:none;stroke:var(--wire);stroke-width:6;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1"/>';
       }
       return s;
     },
     stations(cls) { return W.cyc.st.map((s, i) => { const p = W.cyc.at(i); return '<g class="' + cls + '" transform="translate(' + p[0].toFixed(1) + ' ' + p[1].toFixed(1) + ')">' + W.node(cls + '-n', s[0], 'ink', 128) + '</g>'; }).join(''); },
-    tags(cls) { return W.cyc.st.map((s, i) => { const p = W.cyc.at(i); return '<div class="tag ' + cls + '" style="left:' + p[0].toFixed(0) + 'px;top:' + (p[1] + 74).toFixed(0) + 'px">' + s[1] + '</div>'; }).join(''); },
+    tags(cls) { return W.cyc.st.map((s, i) => { const p = W.cyc.at(i); return '<div class="tag ' + cls + '" style="left:' + p[0].toFixed(0) + 'px;top:' + (p[1] + 88).toFixed(0) + 'px">' + s[1] + '</div>'; }).join(''); },
   },
   head(cls, eyebrow, line, sub, style) {
     return '<div class="words ' + cls + '" style="' + style + '">' + (eyebrow ? '<p class="eyebrow">' + eyebrow + '</p>' : '') +
@@ -90,7 +104,9 @@ W.portrait = function (kit, spec) {
   [...ground.children].forEach((el) => { if (!lifted.includes(el)) inner.appendChild(el); });
   const [fy, fh] = spec.frame;
   const [cx, cy, cw, ch] = spec.crop;
-  const s = Math.min(PW / cw, fh / ch);
+  // A side gutter, so what stands at the crop edge never lands on the frame edge (film review 2026-12-28).
+  const G = 48;
+  const s = Math.min((PW - 2 * G) / cw, fh / ch);
   const frame = document.createElement('div');
   frame.className = 'pt-frame';
   frame.style.cssText = 'position:absolute;left:0;top:' + fy + 'px;width:' + PW + 'px;height:' + fh + 'px;overflow:hidden';

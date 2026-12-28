@@ -50,6 +50,7 @@
 		"@senseihq/emaki-svelte": "^0.8.0",
 		"@site/articles": "workspace:*",
 		"@site/content": "workspace:*",
+		"@site/platform-detect": "workspace:*",
 		"@site/ui": "workspace:*",
 		"@sveltejs/adapter-cloudflare": "^7.2.8",
 		"@sveltejs/adapter-static": "^3.0.11",

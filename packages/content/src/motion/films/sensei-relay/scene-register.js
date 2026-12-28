@@ -17,10 +17,15 @@ kit.scene('register', {
         (i === 0 ? '<g class="register-crowned">' + W.node('register-ctl', 'spark', 'ctl') + '</g>' : '') + '</g>';
     });
     let tags = '<div class="tag ctl register-tag" style="left:560px;top:530px">Controller</div>';
-    W.relay.con.forEach((p, i) => { tags += '<div class="tag con register-tag" style="left:' + p[0] + 'px;top:' + (p[1] + 92) + 'px">Contributor</div>'; });
+    // Each contributor's tag stands beside its node, clear of the next node down (film review 2026-12-28); the
+    // right-most node has no room beside it, so its tag hangs below it, in the column of its neighbours' tags.
+    W.relay.con.forEach((p, i) => {
+      const x = i === 2 ? W.relay.con[1][0] + 94 : p[0] + 94, y = i === 2 ? p[1] + 122 : p[1];
+      tags += '<div class="tag con register-tag register-side" style="left:' + x + 'px;top:' + y + 'px">Contributor</div>';
+    });
     kit.stage.append(kit.h('<div class="ground"><div class="cam register-cam"><svg class="art" viewBox="0 0 1920 1080">' + W.board('register-bg') +
       '<g class="register-wires">' + W.relay.wires('register-wire') + '</g>' + art + '</svg>' + tags + '</div>' +
-      '<div class="words register-words" style="left:110px;bottom:90px;width:820px"><h2 class="line register-line">Sensei Relay connects them.</h2><p class="sub register-sub">One assistant registers as controller. The rest join as contributors.</p></div></div>'));
+      '<div class="words register-words" style="left:110px;top:70px;width:1020px"><h2 class="line register-line" style="font-size:72px">Sensei Relay connects them.</h2><p class="sub register-sub">One assistant registers as controller. The rest join as contributors.</p></div></div>'));
     const q = (s) => kit.stage.querySelector(s);
     this.cam = q('.register-cam');
     this.cells = [...kit.stage.querySelectorAll('.register-cell')].map((g) => ({ g, wall: g.querySelector('.register-wall'), band: g.querySelector('.register-node-band') }));
@@ -30,7 +35,7 @@ kit.scene('register', {
     this.line = q('.register-line'); this.sub = q('.register-sub');
     this.from = W.crew.map(c => [c.x, c.y]);
     this.to = [W.relay.ctl].concat(W.relay.con);
-    W.portrait(kit, {"hoist": [".register-words"], "frame": [470, 1400], "crop": [460, 90, 1300, 920], "css": ".register-words{left:70px!important;right:auto!important;top:140px!important;bottom:auto!important;width:940px!important;max-width:none!important;}"});
+    W.portrait(kit, {"hoist": [".register-words"], "frame": [470, 1400], "crop": [460, 90, 1400, 920], "css": ".register-words{left:70px!important;right:auto!important;top:140px!important;bottom:auto!important;width:940px!important;max-width:none!important;}"});
   },
   render(t) {
     this.cam.style.transform = 'scale(' + lerp(1.0, 1.025, eio(seg(t, 0, 7.5))) + ')';
@@ -50,7 +55,11 @@ kit.scene('register', {
     this.crowned.style.opacity = eo(seg(t, 3.4, 3.8));
     this.crowned.setAttribute('transform', 'scale(' + lerp(0.8, 1, eob(seg(t, 3.4, 3.8), 1.8)).toFixed(3) + ')');
     this.wires.forEach((w, i) => { w.style.strokeDasharray = '1'; w.style.strokeDashoffset = 1 - eo(seg(t, 5.0 + i * 0.25, 5.7 + i * 0.25)); });
-    this.tags.forEach((g, i) => { const p = seg(t, 5.0 + i * 0.25, 5.4 + i * 0.25); g.style.opacity = eo(p); g.style.transform = 'translate(-50%, ' + lerp(14, 0, eo(p)) + 'px)'; });
+    this.tags.forEach((g, i) => {
+      const p = seg(t, 5.0 + i * 0.25, 5.4 + i * 0.25), d = lerp(14, 0, eo(p));
+      g.style.opacity = eo(p);
+      g.style.transform = g.classList.contains('register-side') ? 'translate(' + (-d) + 'px, -50%)' : 'translate(-50%, ' + d + 'px)';
+    });
     TextFx.fadeFromRight(this.line, t, 0.2);
     this.sub.style.opacity = eo(seg(t, 2.9, 3.5));
     this.sub.style.transform = 'translateX(' + lerp(28, 0, eo(seg(t, 2.9, 3.5))) + 'px)';

@@ -26,7 +26,7 @@ kit.scene('define', {
     Object.assign(this, { K: kit, cam: q('.define-cam'), head: q('.define-head'), arcs: all('.define-arc'), sts: all('.define-st'), bands: all('.define-st-n-band'), tags: all('.define-tag'), ticks: all('.define-tick'), panels: all('.define-panel') });
     // Timed to the voiceover: each step lands as the take starts it (concept, requirements, verified).
     this.on = [2.4, 4.8, 11.0];
-    W.portrait(kit, {"hoist": [".define-head", ".define-panel"], "frame": [860, 1000], "crop": [880, 150, 940, 880], "css": ".define-head{left:70px!important;right:auto!important;top:140px!important;bottom:auto!important;width:940px!important;max-width:none!important;}.define-panel{left:70px!important;right:auto!important;top:420px!important;bottom:auto!important;width:864px!important;max-width:none!important}"});
+    W.portrait(kit, {"hoist": [".define-head", ".define-panel"], "frame": [860, 1000], "crop": [880, 110, 940, 920], "css": ".define-head{left:70px!important;right:auto!important;top:140px!important;bottom:auto!important;width:940px!important;max-width:none!important;}.define-panel{left:70px!important;right:auto!important;top:420px!important;bottom:auto!important;width:864px!important;max-width:none!important}"});
   },
   render(t) {
     W.push(this.cam, t, 18, 1, 1.03, this.K);
@@ -39,7 +39,10 @@ kit.scene('define', {
       W.cycState(this.sts[i], this.bands[i], this.tags[i], this.ticks[i], i, p, now, done, this.K);
       // The arc to the next station draws as we move on.
       const a = this.arcs[i];
-      a.style.strokeDashoffset = nx !== undefined ? (1 - eio(seg(t, nx - 0.6, nx))).toFixed(3) : 1;
+      const drawn = nx !== undefined ? eio(seg(t, nx - 0.6, nx)) : 0;
+      a.style.strokeDashoffset = (1 - drawn).toFixed(3);
+      // Undrawn, its round cap would still leave a dot beside the tile.
+      a.style.opacity = drawn > 0.001 ? 1 : 0;
       a.style.stroke = 'var(--main)';
     }
     this.panels.forEach((pn, i) => {

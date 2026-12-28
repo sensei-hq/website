@@ -17,7 +17,7 @@ describe('articles data', () => {
   it('every section of a short-filmed article shows a figure', () => {
     for (const a of ARTICLES.filter((a) => a.video === 'short')) {
       for (const s of a.sections) {
-        expect(s.figure || s.motion, `${a.slug}/${s.id}`).toBeTruthy();
+        expect(s.motion, `${a.slug}/${s.id}`).toBeTruthy();
         if (s.motion) expect(s.caption, `${a.slug}/${s.id} caption`).toBeTruthy();
       }
     }
@@ -30,6 +30,25 @@ describe('articles data', () => {
         expect(f, `${a.slug}/${s.id} film ${s.motion.film}`).toBeDefined();
         expect(f!.scenes.some((sc) => sc.id === s.motion!.scene), `${a.slug}/${s.id} scene ${s.motion.scene}`).toBe(true);
       }
+    }
+  });
+  it('ai-security-essentials renders its top10 section from the film scene', () => {
+    const a = ARTICLES.find((x) => x.slug === 'ai-security-essentials')!;
+    const s = a.sections.find((x) => x.id === 'top10')!;
+    expect(s.motion).toEqual({ film: 'ai-security-essentials', scene: 'top10' });
+    expect(s.caption, 'caption describes the scene, not numbers').toBeTruthy();
+    expect(s.caption).not.toMatch(/numbers are/i);
+  });
+  it('ai-security-essentials renders its pillars section from the film scene', () => {
+    const a = ARTICLES.find((x) => x.slug === 'ai-security-essentials')!;
+    const s = a.sections.find((x) => x.id === 'pillars')!;
+    expect(s.motion).toEqual({ film: 'ai-security-essentials', scene: 'responsible' });
+    expect(s.caption, 'motion figure keeps its caption').toBeTruthy();
+  });
+  it('a short article plays its Short film even when a wide same-slug film exists', () => {
+    for (const slug of ['what-is-code-quality', 'mitigate-ai-quality-risks']) {
+      const a = ARTICLES.find((x) => x.slug === slug)!;
+      expect(a.film).toBe(`short-${slug}`);
     }
   });
   it('tags are lower-case and hyphenated', () => {

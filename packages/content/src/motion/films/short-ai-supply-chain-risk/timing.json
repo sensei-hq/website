@@ -1,0 +1,23 @@
+{
+  "scenes": {
+    "hook": {
+      "voice": 0.6
+    },
+    "parts": {
+      "voice": 0.6,
+      "dur": 8.3
+    },
+    "swap": {
+      "voice": 0.6,
+      "dur": 6.8
+    },
+    "pin": {
+      "voice": 0.6,
+      "dur": 8.2
+    },
+    "close": {
+      "voice": 0.6,
+      "dur": 6.8
+    }
+  }
+}

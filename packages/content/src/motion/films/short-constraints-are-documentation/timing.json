@@ -1,0 +1,23 @@
+{
+  "scenes": {
+    "hook": {
+      "voice": 0.6,
+      "dur": 6.5
+    },
+    "bad": {
+      "voice": 0.6,
+      "dur": 6.9
+    },
+    "rules": {
+      "voice": 0.6,
+      "dur": 7.8
+    },
+    "read": {
+      "voice": 0.6,
+      "dur": 8.6
+    },
+    "close": {
+      "voice": 0.6
+    }
+  }
+}

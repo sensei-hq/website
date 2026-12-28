@@ -1,0 +1,22 @@
+{
+  "scenes": {
+    "hook": {
+      "voice": 0.6
+    },
+    "view": {
+      "voice": 0.6,
+      "dur": 7.7
+    },
+    "matview": {
+      "voice": 0.6,
+      "dur": 8.3
+    },
+    "refresh": {
+      "voice": 0.6,
+      "dur": 8.5
+    },
+    "close": {
+      "voice": 0.6
+    }
+  }
+}

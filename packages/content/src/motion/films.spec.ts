@@ -139,6 +139,26 @@ describe('motion films', () => {
     });
   }
 
+  // The player plays timing.json's running time as written, while the site's index (FILMS) never lets a scene run
+  // shorter than it was animated. A timing shorter than the design makes the two disagree: the next scene starts
+  // inside this one's slot in the show and the render, and every later scene drifts against its voice.
+  it('no timing.json runs a scene shorter than it was animated', () => {
+    const timings = import.meta.glob<{ scenes?: Record<string, { dur?: number; holds?: [number, number][] }> }>(
+      './films/*/timing.json',
+      { eager: true, import: 'default' }
+    );
+    const short: string[] = [];
+    for (const f of FILMS) {
+      const tm = timings[`./films/${f.slug}/timing.json`]?.scenes ?? {};
+      for (const s of f.scenes) {
+        const t = tm[s.id];
+        const min = s.design + (t?.holds ?? []).reduce((n, h) => n + h[1], 0);
+        if (t?.dur !== undefined && t.dur < min - 1e-6) short.push(`${f.slug}/${s.id}: ${t.dur} < ${min}`);
+      }
+    }
+    expect(short).toEqual([]);
+  });
+
   it('prefers JSON scenes where they exist, modules elsewhere', () => {
     for (const id of ['hook', 'problem', 'pair', 'sensei', 'close']) {
       expect(hasJsonScene('measure-right-work', id), id).toBe(true);
@@ -154,6 +174,71 @@ describe('motion films', () => {
       expect(validateScene(spec), path).toEqual([]);
       const [, slug, id] = path.match(/\.\/films\/(.+)\/scene-(.+)\.json/)!;
       expect(film(slug)?.scenes.some((s) => s.id === id), path).toBe(true);
+    }
+  });
+});
+
+describe('ai-security-essentials scenes', () => {
+  const sceneJs = (id: string) =>
+    readFileSync(new URL(`./films/ai-security-essentials/scene-${id}.js`, import.meta.url), 'utf8');
+
+  it('scene 2 drops its cards top-to-bottom in voiceover order', () => {
+    const js = sceneJs('top10');
+    const cols = [...js.matchAll(/col\('([^']+)', \[([^\]]+)\]\)/g)].map((m) => ({
+      title: m[1],
+      ids: [...m[2].matchAll(/'(\d+)'/g)].map((d) => d[1]),
+    }));
+    expect(cols.map((c) => c.title)).toEqual(['What goes in', 'What comes out', 'What it can do']);
+    const flat = cols.flatMap((c) => c.ids);
+    expect([...flat].sort()).toEqual(['01', '02', '03', '04', '05', '06', '07', '08', '09', '10']);
+
+    // Column order follows the take: each risk sits where the voiceover names it.
+    const lines = voiceScripts['./films/ai-security-essentials/voice/en.json'] as {
+      scene: string;
+      text: string;
+    }[];
+    const take = lines.find((l) => l.scene === 'top10')!.text;
+    const cue: Record<string, string> = {
+      '01': 'injection',
+      '05': 'poisoning',
+      '04': 'supply chain',
+      '09': 'retrieval',
+      '02': 'leaks',
+      '07': 'misinformation',
+      '08': 'exposed context',
+      '10': 'unchecked output',
+      '03': 'excessive agency',
+      '06': 'runaway',
+    };
+    for (const id of flat) expect(take.indexOf(cue[id]), `cue ${id}`).toBeGreaterThanOrEqual(0);
+    const byVo = [...flat].sort((a, b) => take.indexOf(cue[a]) - take.indexOf(cue[b]));
+    expect(flat, 'card order follows the voiceover').toEqual(byVo);
+
+    // Land times run top-to-bottom within each column, so no card drops out of place.
+    const land = js
+      .match(/const LAND = \[([^\]]+)\]/)![1]
+      .split(',')
+      .map(Number);
+    expect(land).toHaveLength(10);
+    for (const c of cols) {
+      const times = c.ids.map((id) => land[Number(id) - 1]);
+      expect([...times].sort((a, b) => a - b), c.title).toEqual(times);
+    }
+  });
+
+  it('scene 2 cards carry no number badges', () => {
+    const js = sceneJs('top10');
+    expect(js, 'no badge element').not.toContain('<b>');
+    expect(js, 'no badge column').not.toContain('64px');
+  });
+
+  it('keeps inverted ink surfaces dark in dark mode', () => {
+    for (const [scene, cls] of [
+      ['responsible', 'responsible-base'],
+      ['hook', 'hook-tag'],
+    ]) {
+      const m = sceneJs(scene).match(new RegExp(`class="([^"]*\\b${cls}\\b[^"]*)"`));
+      expect(m?.[1].split(/\s+/), cls).toContain('night');
     }
   });
 });

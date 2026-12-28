@@ -1,19 +1,21 @@
 {
   "scenes": {
     "hook": {
-      "dur": 5.1
+      "voice": 0.6
     },
     "captions": {
-      "dur": 5.1
+      "voice": 0.6
     },
     "keyboard": {
-      "dur": 7.1
+      "dur": 7.1,
+      "voice": 0.6
     },
     "chrome": {
-      "dur": 6.3
+      "dur": 6.3,
+      "voice": 0.6
     },
     "close": {
-      "dur": 4.7
+      "voice": 0.6
     }
   }
 }

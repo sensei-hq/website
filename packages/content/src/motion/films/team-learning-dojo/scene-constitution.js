@@ -5,8 +5,8 @@ kit.scene('constitution', {
     kit.css('.constitution-c { left:880px; top:160px; width:520px; height:660px; box-sizing:border-box; padding:24px 26px; border-color:var(--main); border-width:3px; box-shadow:0 16px 34px rgba(0,0,0,.09) }' +
       '.constitution-c h4 { margin:0 0 12px; font-size:22px; font-weight:600; letter-spacing:0.1em; color:var(--mute) }' +
       '.constitution-r { display:flex; gap:12px; align-items:center; padding:10px 0; border-top:2px solid var(--hair); font-size:22px; line-height:1.25 }' +
-      '.constitution-r i { flex:none; font-style:normal; font-size:15px; font-weight:700; letter-spacing:0.06em; padding:4px 9px; border-radius:6px; background:var(--hair); color:var(--second) } .constitution-r i.m { background:var(--accent); color:var(--ground) } .constitution-r i.q { background:var(--main); color:var(--ground) }' +
-      '.constitution-pack { position:absolute; left:1460px; width:360px; box-sizing:border-box; padding:16px 20px; border-radius:16px; background:var(--tile); border:2px solid var(--hair); box-shadow:0 8px 18px rgba(0,0,0,.05) }' +
+      '.constitution-r i { flex:none; width:150px; box-sizing:border-box; text-align:center; font-style:normal; font-size:15px; font-weight:700; letter-spacing:0.06em; padding:4px 9px; border-radius:6px; background:var(--hair); color:var(--second) } .constitution-r i.m { background:var(--accent); color:var(--ground) } .constitution-r i.q { background:var(--main); color:var(--ground) }' +
+      '.constitution-pack { position:absolute; left:1460px; width:360px; height:132px; box-sizing:border-box; padding:16px 20px; border-radius:16px; background:var(--tile); border:2px solid var(--hair); box-shadow:0 8px 18px rgba(0,0,0,.05) }' +
       '.constitution-pack b { display:block; font-size:25px; font-weight:600 } .constitution-pack span { font-size:19px; color:var(--mute) } .constitution-pack.on { border-color:var(--jade); border-width:3px }');
     // Your own constitution: your rules, plus the rules of the packs you adopt. Real rules from Sensei's bundled packs.
     const own = [['Use the repository pattern', 'R'], ['Small, single-purpose changes', 'R']];
@@ -16,7 +16,7 @@ kit.scene('constitution', {
     kit.stage.append(kit.h('<div class="ground"><div class="cam constitution-cam"><svg class="art" viewBox="0 0 1920 1080">' + W.board('constitution-bg') + '</svg>' +
       '<div class="card constitution-c"><h4>YOUR CONSTITUTION</h4>' + own.map(([s, k]) => '<div class="constitution-r">' + tag(k) + s + '</div>').join('') +
       add.map(([s, k]) => '<div class="constitution-r constitution-add">' + tag(k) + s + '</div>').join('') + '</div>' +
-      P.map(([b, s], i) => '<div class="constitution-pack" style="top:' + (190 + i * 150) + 'px"><b>' + b + '</b><span>' + s + '</span></div>').join('') + '</div>' +
+      P.map(([b, s], i) => '<div class="constitution-pack" style="top:' + (180 + i * 156) + 'px"><b>' + b + '</b><span>' + s + '</span></div>').join('') + '</div>' +
       W.head('constitution-head', 'Your rules', 'Start with your own constitution.', 'Even solo, Sensei follows rules you set. Adopt proven packs to add more.', 'left:110px;top:300px;width:680px') + '</div>'));
     const q = (s) => kit.stage.querySelector(s), all = (s) => [...kit.stage.querySelectorAll(s)];
     Object.assign(this, { K: kit, cam: q('.constitution-cam'), head: q('.constitution-head'), c: q('.constitution-c'), own: all('.constitution-r:not(.constitution-add)'), add: all('.constitution-add'), packs: all('.constitution-pack') });

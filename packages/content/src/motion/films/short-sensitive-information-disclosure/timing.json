@@ -1,0 +1,21 @@
+{
+  "scenes": {
+    "hook": {
+      "voice": 0.6
+    },
+    "sources": {
+      "voice": 0.6,
+      "dur": 7.5
+    },
+    "asked": {
+      "voice": 0.6
+    },
+    "reach": {
+      "voice": 0.6
+    },
+    "close": {
+      "voice": 0.6,
+      "dur": 6.8
+    }
+  }
+}

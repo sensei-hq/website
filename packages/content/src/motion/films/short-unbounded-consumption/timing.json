@@ -1,0 +1,23 @@
+{
+  "scenes": {
+    "hook": {
+      "voice": 0.6
+    },
+    "flood": {
+      "voice": 0.6,
+      "dur": 7.7
+    },
+    "bill": {
+      "voice": 0.6,
+      "dur": 6.4
+    },
+    "limits": {
+      "voice": 0.6,
+      "dur": 8.0
+    },
+    "close": {
+      "voice": 0.6,
+      "dur": 6.7
+    }
+  }
+}
