@@ -21,8 +21,8 @@
 		"test:unit": "vitest run"
 	},
 	"dependencies": {
-		"@senseihq/emaki": "^0.8.0",
-		"@senseihq/emaki-svelte": "^0.8.0",
+		"@senseihq/emaki": "^0.14.0",
+		"@senseihq/emaki-svelte": "^0.14.0",
 		"@site/content": "workspace:*"
 	},
 	"peerDependencies": {

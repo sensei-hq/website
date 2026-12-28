@@ -5,7 +5,7 @@
     "": {
       "name": "sensei-site",
       "devDependencies": {
-        "@senseihq/emaki-cli": "0.13.1",
+        "@senseihq/emaki-cli": "0.14.0",
         "playwright": "1.65.0",
       },
     },
@@ -13,8 +13,8 @@
       "name": "@site/articles",
       "version": "0.0.0",
       "dependencies": {
-        "@senseihq/emaki": "^0.8.0",
-        "@senseihq/emaki-svelte": "^0.8.0",
+        "@senseihq/emaki": "^0.14.0",
+        "@senseihq/emaki-svelte": "^0.14.0",
         "@site/content": "workspace:*",
       },
       "devDependencies": {
@@ -36,7 +36,7 @@
       "version": "0.0.0",
       "dependencies": {
         "@rokkit/ui": "^1.15.2",
-        "@senseihq/emaki": "^0.8.0",
+        "@senseihq/emaki": "^0.14.0",
       },
       "devDependencies": {
         "@types/node": "^25.9.9",
@@ -96,9 +96,9 @@
         "@rokkit/themes": "^1.15.2",
         "@rokkit/ui": "^1.15.2",
         "@rokkit/unocss": "^1.15.2",
-        "@senseihq/emaki": "^0.8.0",
-        "@senseihq/emaki-posting": "^0.8.0",
-        "@senseihq/emaki-svelte": "^0.8.0",
+        "@senseihq/emaki": "^0.14.0",
+        "@senseihq/emaki-posting": "^0.14.0",
+        "@senseihq/emaki-svelte": "^0.14.0",
         "@site/articles": "workspace:*",
         "@site/content": "workspace:*",
         "@site/platform-detect": "workspace:*",
@@ -138,8 +138,8 @@
       "version": "0.1.0",
       "dependencies": {
         "@rokkit/ui": "^1.15.2",
-        "@senseihq/emaki": "^0.8.0",
-        "@senseihq/emaki-svelte": "^0.8.0",
+        "@senseihq/emaki": "^0.14.0",
+        "@senseihq/emaki-svelte": "^0.14.0",
         "@site/articles": "workspace:*",
         "@site/content": "workspace:*",
         "@site/ui": "workspace:*",
@@ -424,13 +424,13 @@
 
     "@rolldown/pluginutils": ["@rolldown/pluginutils@1.0.1", "", {}, "sha512-2j9bGt5Jh8hj+vPtgzPtl72j0yRxHAyumoo6TNfAjsLB04UtpSvPbPcDcBMxz7n+9CYB0c1GxQFxYRg2jimqGw=="],
 
-    "@senseihq/emaki": ["@senseihq/emaki@0.8.0", "", {}, "sha512-g87oQnhZUjrBijF/5weFlrvXKKOFayTg1paLoOJAO9oZNzQvw7LmRnIWSRqsG5AtRk2Ysk970hD/Pq7/N877mg=="],
+    "@senseihq/emaki": ["@senseihq/emaki@0.14.0", "", {}, "sha512-wcPGHV6ocD1vk7Ngs4BdwUvPsejigESgr1vZpc3EACBMto2x17XuGki/h5P8+FtqU223HazFSjKqhchAeicC1A=="],
 
-    "@senseihq/emaki-cli": ["@senseihq/emaki-cli@0.13.1", "", { "dependencies": { "@senseihq/emaki": "0.13.1", "@senseihq/emaki-posting": "0.13.1", "sade": "^1.8.1" }, "peerDependencies": { "playwright": ">=1.40" }, "optionalPeers": ["playwright"], "bin": { "emaki": "src/index.js" } }, "sha512-w6TNBZZ7IhOUVWQb7XYACgy9f518sTLQdw4XHJqbz+eN/bmu1D/bdGXf7syT/N8vIkJDSqif0y9r7jF3jk59jA=="],
+    "@senseihq/emaki-cli": ["@senseihq/emaki-cli@0.14.0", "", { "dependencies": { "@senseihq/emaki": "0.14.0", "@senseihq/emaki-posting": "0.14.0", "sade": "^1.8.1" }, "peerDependencies": { "playwright": ">=1.40" }, "optionalPeers": ["playwright"], "bin": { "emaki": "src/index.js" } }, "sha512-aVO5ubbCUtJaqONjwGHdoY/ZEcQjqIN9JjVZcrKcos2+ogE1yh2cmQThG17HVEX5H+NXz6C1/XMZITFZrX/Ysw=="],
 
-    "@senseihq/emaki-posting": ["@senseihq/emaki-posting@0.8.0", "", {}, "sha512-IrJT5OAGYtqBpE7hRDGN7C/hhfgwwgD8E0nTrduNFl3MzHT/7hd5ethnBOs0T0I/E72inAw1tslpqd/ZA+xbig=="],
+    "@senseihq/emaki-posting": ["@senseihq/emaki-posting@0.14.0", "", {}, "sha512-gAp6tTbBzxiotDg9q2h6kJMcpEurANKQdpKrT7DfprG3m6IbY01ispNstiQV4beGGbkC0jydHCJ1tQQhkB8G1A=="],
 
-    "@senseihq/emaki-svelte": ["@senseihq/emaki-svelte@0.8.0", "", { "dependencies": { "@senseihq/emaki": "0.8.0" }, "peerDependencies": { "svelte": "^5.0.0" } }, "sha512-FPVhzzKv+bDjXYmt0FoXtKZIHHqVm/GzTxfGYTDbbmhfll4/Nkj4xrTj1fmvKSiE35y2ToTLHO/XnN+4A27W8g=="],
+    "@senseihq/emaki-svelte": ["@senseihq/emaki-svelte@0.14.0", "", { "dependencies": { "@senseihq/emaki": "0.14.0" }, "peerDependencies": { "svelte": "^5.0.0" } }, "sha512-Gp2BxKSqPrJb3a2jAwKU7SKu2AqUQwAq6kS1dYtTlu6aPDoGzyjBwV9GmEUCMp3CIEpF6/v9gQ02VToGL9zz1w=="],
 
     "@shikijs/core": ["@shikijs/core@4.6.0", "", { "dependencies": { "@shikijs/primitive": "4.6.0", "@shikijs/types": "4.6.0", "@shikijs/vscode-textmate": "^10.1.0", "@types/hast": "^3.0.5", "hast-util-to-html": "^9.0.6" } }, "sha512-bfd4OKgvoyXYiYmMRuleA656P4V7M/Du9lcTl38Ngm6KszMj7bq4J1IGZwSYR4c95Tv5UQALtYNWUwaI9UT3xw=="],
 
@@ -1053,10 +1053,6 @@
     "zwitch": ["zwitch@2.0.4", "", {}, "sha512-bXE4cR/kVZhKZX/RjPEflHaKVhUVl85noU3v6b8apfQEc1x4A+zBxjZ4lN8LqGd6WZ3dl98pY4o717VFmoPp+A=="],
 
     "@cspotcode/source-map-support/@jridgewell/trace-mapping": ["@jridgewell/trace-mapping@0.3.9", "", { "dependencies": { "@jridgewell/resolve-uri": "^3.0.3", "@jridgewell/sourcemap-codec": "^1.4.10" } }, "sha512-3Belt6tdc8bPgAtbcmdtNJlirVoTmEb5e2gC94PnkwEW9jI6CAHUeoG85tjWP5WquqfavoMtMwiG4P926ZKKuQ=="],
-
-    "@senseihq/emaki-cli/@senseihq/emaki": ["@senseihq/emaki@0.13.1", "", {}, "sha512-2AkAvh+ycAZswyyQzjGyMSaT+7po/IB/GeG1VZZvNmt0Zz60aOF0Us5FfVjvY/umdz10PN5pBUFjrlzSGMTQBg=="],
-
-    "@senseihq/emaki-cli/@senseihq/emaki-posting": ["@senseihq/emaki-posting@0.13.1", "", {}, "sha512-SZwwRPA26RAY0gsB0jC74lBw63qSVDNYb3rPCjJkNch1xBNXm5uTxjT+SvYJLlavmlNccYTqfrICEoU+llH13g=="],
 
     "@sveltejs/vite-plugin-svelte/magic-string": ["magic-string@1.4.5", "", { "dependencies": { "@jridgewell/sourcemap-codec": "^1.6.0" } }, "sha512-oLLC2+YvQUfAa+vxoufE/yc1icb87M9iXIRqAoR/2EhE/8cb3SF/+Gi0c2By1B+5Vz2e2vQtUvHiu1+63Znh+w=="],
 

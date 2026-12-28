@@ -49,15 +49,16 @@ test('Sensei product site renders at /sensei', async ({ page }) => {
 });
 
 test('Download buttons point at the real releases page', async ({ page }) => {
-  // Binaries ship on sensei-hq/sensei-releases, the download host (sensei#538),
-  // with version-pinned asset names — so both CTAs link the release page
-  // instead of guessing a filename.
+  // Binaries ship on sensei-hq/sensei-releases, the download host (sensei#538), with version-pinned asset names.
+  // Both download buttons link there: the latest release page, or — once the client has detected the platform
+  // (#45, tests/sensei-download.spec.ts) — that platform's installer on the latest release. Never a guessed file
+  // anywhere else, whichever lands first. "All platforms" always links the release page.
   await page.goto('/sensei');
-  const ctas = page.getByRole('link', { name: /download sensei/i });
+  const ctas = page.getByRole('link', { name: /download (sensei|for )/i });
   await expect(ctas).toHaveCount(2);
-  for (const cta of await ctas.all()) {
-    await expect(cta).toHaveAttribute('href', 'https://github.com/sensei-hq/sensei-releases/releases/latest');
-  }
+  const RELEASE = /^https:\/\/github\.com\/sensei-hq\/sensei-releases\/releases\/(latest|download\/[^/]+\/[^/]+)$/;
+  for (const cta of await ctas.all()) await expect(cta).toHaveAttribute('href', RELEASE);
+  await expect(page.getByRole('link', { name: /all platforms/i })).toHaveAttribute('href', 'https://github.com/sensei-hq/sensei-releases/releases/latest');
 });
 
 test('FAQ answers match the shipped product', async ({ page }) => {
