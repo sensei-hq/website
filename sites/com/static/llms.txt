@@ -77,7 +77,9 @@ All data stored locally at ~/.sensei/. Nothing sent to external servers.
 
 ## Links
 
+- Source: https://github.com/sensei-hq/sensei
+- Engine source: https://github.com/sensei-hq/sensei-core
+- Issues: https://github.com/sensei-hq/sensei/issues
 - Releases: https://github.com/sensei-hq/sensei-releases
-- Issues: https://github.com/sensei-hq/sensei-releases/issues
 - Homebrew: brew install sensei-hq/tap/sensei
-- License: proprietary
+- License: app, daemon, CLI and MCP server MIT; engine (sensei-core) FSL-1.1-ALv2, each version Apache-2.0 after two years

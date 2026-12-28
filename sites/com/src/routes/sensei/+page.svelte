@@ -21,13 +21,14 @@
     Tone
   } from '$lib/sensei-surfaces-data';
 
-  // The source repo is private; binaries and the public issue tracker live on
-  // the binaries-only sensei-releases repo (sensei#538). Assets carry the
-  // version in their names, so the server resolves the latest release's
-  // assets (+page.server.ts, #45) and the primary CTA links the visitor's
-  // platform installer directly. Until the platform is detected — no-JS,
-  // unknown platform, unresolved release — the button keeps the
-  // releases-page link; it never guesses a file.
+  // Source and issues live on sensei-hq/sensei (MIT); binaries on the
+  // sensei-releases download host (sensei#538). Assets carry the version in
+  // their names, so the server resolves the latest release's assets
+  // (+page.server.ts, #45) and the primary CTA links the visitor's platform
+  // installer directly. Until the platform is detected — no-JS, unknown
+  // platform, unresolved release — the button keeps the releases-page link;
+  // it never guesses a file.
+  const SOURCE = 'https://github.com/sensei-hq/sensei';
   const RELEASES = 'https://github.com/sensei-hq/sensei-releases';
   const RELEASES_URL = `${RELEASES}/releases/latest`;
 
@@ -144,7 +145,8 @@
       { label: 'Terms', href: `${base}/terms` },
     ]},
     { title: 'Support', links: [
-      { label: 'Issues', href: `${RELEASES}/issues` },
+      { label: 'Source', href: SOURCE },
+      { label: 'Issues', href: `${SOURCE}/issues` },
     ]},
   ];
 </script>
