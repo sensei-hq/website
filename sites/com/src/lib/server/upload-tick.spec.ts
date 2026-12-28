@@ -7,7 +7,8 @@ import { DEFAULT_PACING } from './upload-schedule';
 const creds = { clientId: 'c', clientSecret: 's', refreshToken: 'r' };
 const bytes = (s: string) => new TextEncoder().encode(s).buffer as ArrayBuffer;
 const ARTICLES = [{ slug: 'old', date: '2026-11-20' }, { slug: 'mid', date: '2026-12-01' }];
-const NOW = new Date('2026-12-28T16:00:00Z');
+// The memory store stamps posts with the real clock, so the tick's clock starts an hour after it.
+const NOW = new Date(Date.now() + 3600_000);
 
 function fakeYouTube() {
   const uploads: string[] = [];
