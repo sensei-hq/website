@@ -17,11 +17,12 @@ kit.scene('map', {
       fs.map((f, j) => '<g><rect x="' + (960 + k * 290) + '" y="' + (320 + j * 100) + '" width="250" height="78" rx="12" style="fill:var(--tile);stroke:' + (k === 0 && j === 0 ? 'var(--accent)' : 'var(--hair)') + ';stroke-width:' + (k === 0 && j === 0 ? 5 : 3) + '"/>' +
         '<text x="' + (980 + k * 290) + '" y="' + (367 + j * 100) + '" style="font:22px var(--mono);fill:var(--second)">' + f + '</text></g>').join('')).join('');
     // L2: limits.ts's symbols, with a caller and a callee.
-    const S = [['RateLimiter', 1240, 360], ['allow()', 1240, 470], ['reset()', 1240, 580]];
-    let l2 = '<rect x="1160" y="300" width="300" height="360" rx="18" style="fill:var(--tile);stroke:var(--accent);stroke-width:4"/><text x="1180" y="340" style="font:22px var(--mono);fill:var(--mute)">limits.ts</text>' +
+    // The file's label sits in its own band above the symbols (the label's baseline 328, the first symbol from 355).
+    const S = [['RateLimiter', 1240, 385], ['allow()', 1240, 495], ['reset()', 1240, 605]];
+    let l2 = '<rect x="1160" y="290" width="300" height="380" rx="18" style="fill:var(--tile);stroke:var(--accent);stroke-width:4"/><text x="1180" y="328" style="font:22px var(--mono);fill:var(--mute)">limits.ts</text>' +
       S.map(([n, x, y]) => '<g><rect x="1190" y="' + (y - 30) + '" width="240" height="60" rx="10" style="fill:var(--ground);stroke:var(--main);stroke-width:3"/><text x="1210" y="' + (y + 8) + '" style="font:22px var(--mono);fill:var(--second)">' + n + '</text></g>').join('') +
-      '<path d="M1030 470 H1190" style="stroke:var(--main);stroke-width:4" marker-end="url(#map-h)"/><text x="900" y="478" style="font:22px var(--mono);fill:var(--mute)">login()</text><text x="900" y="440" style="font:600 18px var(--sans);letter-spacing:.1em;fill:var(--mute)">CALLER</text>' +
-      '<path d="M1430 470 H1580" style="stroke:var(--main);stroke-width:4" marker-end="url(#map-h)"/><text x="1590" y="478" style="font:22px var(--mono);fill:var(--mute)">store.get()</text><text x="1590" y="440" style="font:600 18px var(--sans);letter-spacing:.1em;fill:var(--mute)">CALLEE</text>';
+      '<path d="M1030 495 H1190" style="stroke:var(--main);stroke-width:4" marker-end="url(#map-h)"/><text x="900" y="503" style="font:22px var(--mono);fill:var(--mute)">login()</text><text x="900" y="465" style="font:600 18px var(--sans);letter-spacing:.1em;fill:var(--mute)">CALLER</text>' +
+      '<path d="M1430 495 H1580" style="stroke:var(--main);stroke-width:4" marker-end="url(#map-h)"/><text x="1590" y="503" style="font:22px var(--mono);fill:var(--mute)">store.get()</text><text x="1590" y="465" style="font:600 18px var(--sans);letter-spacing:.1em;fill:var(--mute)">CALLEE</text>';
     kit.stage.append(kit.h('<div class="ground"><div class="cam map-cam"><svg class="art" viewBox="0 0 1920 1080">' + W.board('map-bg') +
       '<defs><marker id="map-h" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 Z" style="fill:var(--main)"/></marker></defs>' +
       '<g class="map-l0">' + l0 + '</g><g class="map-l1">' + l1 + '</g><g class="map-l2">' + l2 + '</g></svg>' +

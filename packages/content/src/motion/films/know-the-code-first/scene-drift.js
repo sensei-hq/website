@@ -9,7 +9,8 @@ kit.scene('drift', {
       '.drift-badge { position:absolute; left:1350px; top:720px; transform:translate(-50%,0); padding:14px 28px; border-radius:999px; background:var(--accent); color:var(--ground); font-size:30px; font-weight:600 }');
     kit.stage.append(kit.h('<div class="ground"><div class="cam drift-cam"><svg class="art" viewBox="0 0 1920 1080">' + W.board('drift-bg') +
       '<path class="drift-link" pathLength="1" d="M1200 420 Q1300 360 1420 430" style="fill:none;stroke:var(--jade);stroke-width:5"/>' +
-      '<g transform="translate(1310 386)"><g class="drift-x">' + W.cross('') + '</g></g></svg>' +
+      // The cross sits on the link in the gap between the cards (1310 to 1390), where no card covers it.
+      '<g transform="translate(1350 400)"><g class="drift-x">' + W.cross('') + '</g></g></svg>' +
       '<div class="drift-c" style="left:880px"><h4>README.md</h4><p>To sign a user in, call <code class="drift-ref">LoginService.authenticate()</code> with their credentials.</p></div>' +
       '<div class="drift-c" style="left:1390px"><h4>login-service.ts</h4><pre>class <b>LoginService</b> {\n  <b class="drift-new">authenticateWithCredentials</b>(\n    user, password\n  ) { … }\n}</pre></div>' +
       '<div class="drift-badge">Doc drift: 3</div></div>' +

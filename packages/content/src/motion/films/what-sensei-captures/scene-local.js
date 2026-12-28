@@ -6,7 +6,7 @@ kit.scene('local', {
       '.local-ev { left:960px; top:270px; width:600px; box-sizing:border-box; padding:22px 26px; font-family:var(--mono); font-size:24px; line-height:1.7; box-shadow:0 12px 26px rgba(0,0,0,.06) }' +
       '.local-ev span { color:var(--mute) } .local-sec { position:relative; display:inline-block } .local-sec s { text-decoration:none }' +
       '.local-sec u { position:absolute; inset:2px -4px; border-radius:6px; background:var(--second); transform-origin:0 50% }' +
-      '.local-red { left:1260px; top:560px } .local-db { position:absolute; left:960px; top:640px; display:flex; gap:14px }' +
+      '.local-red { left:1260px; top:560px } .local-db { position:absolute; left:1260px; top:640px; display:flex; gap:14px; transform:translateX(-50%) }' +
       '.local-db span { padding:10px 20px; border-radius:12px; background:var(--tile); border:2px solid var(--hair); font-size:24px; font-weight:500 }');
     // The machine boundary. Captured events are stored inside it; a secret in one is blacked out as it is captured.
     kit.stage.append(kit.h('<div class="ground"><div class="cam local-cam"><svg class="art" viewBox="0 0 1920 1080">' + W.board('local-bg') +

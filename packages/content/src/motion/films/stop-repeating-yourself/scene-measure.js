@@ -5,7 +5,7 @@ kit.scene('measure', {
     kit.css('.measure-chart { left:880px; top:140px; width:940px; height:680px; box-sizing:border-box; padding:28px 34px; box-shadow:0 14px 30px rgba(0,0,0,.07) }' +
       '.measure-chart h4 { margin:0; font-size:24px; font-weight:600; letter-spacing:0.08em; color:var(--mute) }' +
       '.measure-note { position:absolute; right:34px; top:30px; font-size:20px; color:var(--mute) }' +
-      '.measure-verdict { left:1180px; top:860px }');
+      '.measure-verdict { left:1575px; top:860px }');
     // Illustrative only: no real numbers. Before the rule, sessions often needed correcting; after, more land first time.
     const v = [0.40, 0.36, 0.44, 0.39, 0.35, 0.43, 0.41, 0.52, 0.57, 0.61, 0.66, 0.63, 0.70, 0.73];
     this.v = v; this.base = 760; this.H = 460;

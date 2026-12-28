@@ -19,7 +19,7 @@ kit.scene('sensei', {
     const q = (s) => kit.stage.querySelector(s), all = (s) => [...kit.stage.querySelectorAll(s)];
     Object.assign(this, { K: kit, cam: q('.sensei-cam'), head: q('.sensei-head'), cols: all('.sensei-col'), ms: all('.sensei-m'), link: q('.sensei-link'), pair: q('.sensei-pair') });
     this.pairIdx = [0, 6];
-    W.portrait(kit, { hoist: ['.sensei-head'], frame: [640, 1000], crop: [865, 110, 970, 720], css: '.sensei-head{left:70px!important;top:150px!important;width:940px!important}' });
+    W.portrait(kit, { hoist: ['.sensei-head'], frame: [640, 1000], crop: [832, 110, 1052, 720], css: '.sensei-head{left:70px!important;top:150px!important;width:940px!important}' });
   },
   render(t) {
     W.push(this.cam, t, 9, 1, 1.02, this.K);
@@ -27,6 +27,8 @@ kit.scene('sensei', {
     this.cols.forEach((c, i) => W.fade(c, t, 0.8 + i * 0.35, this.K));
     this.ms.forEach((m, i) => m.classList.toggle('on', this.pairIdx.includes(i) && t > 3.6));
     W.draw(this.link, t, 3.8, 4.8, this.K);
+    // Hidden until it starts to draw: undrawn, its round cap showed as a lone red dot (film review 2026-12-28).
+    this.link.style.opacity = eo(seg(t, 3.8, 3.85));
     W.pop(this.pair, t, 4.8, this.K, 'translate(-50%,0)');
   },
 });

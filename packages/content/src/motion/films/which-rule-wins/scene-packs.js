@@ -18,9 +18,21 @@ kit.scene('packs', {
       W.head('packs-head', 'Rule sets', 'Start from packs that already work.', 'Proven rule sets for security, testing, design, compliance and your stack.', 'left:110px;top:300px;width:700px') + '</div>'));
     const q = (s) => kit.stage.querySelector(s), all = (s) => [...kit.stage.querySelectorAll(s)];
     Object.assign(this, { K: kit, cam: q('.packs-cam'), head: q('.packs-head'), packs: all('.packs-p'), note: q('.packs-note') });
+    this.ready = false;
     W.portrait(kit, { hoist: ['.packs-head'], frame: [600, 1120], crop: [870, 160, 960, 780], css: '.packs-head{left:70px!important;top:150px!important;width:940px!important}' });
   },
+  // Once the fonts have set the text: the titles in a row share the height of the tallest, so the tier badges and
+  // first rules line up across the row ('Design principles (SOLID)' runs to three lines).
+  layout() {
+    for (let r = 0; r < this.packs.length; r += 4) {
+      const hs = this.packs.slice(r, r + 4).map((p) => p.querySelector('h4'));
+      const h = Math.max(...hs.map((e) => e.offsetHeight));
+      hs.forEach((e) => { e.style.minHeight = h + 'px'; });
+    }
+    this.ready = true;
+  },
   render(t) {
+    if (!this.ready) this.layout();
     W.push(this.cam, t, 14, 1, 1.015, this.K);
     W.showHead(this.head, t, -0.4, this.K);
     this.packs.forEach((p, i) => W.fade(p, t, 1.0 + i * 1.0, this.K, 0.5, 18));

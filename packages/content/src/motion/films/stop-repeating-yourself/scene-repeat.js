@@ -6,7 +6,7 @@ kit.scene('repeat', {
       '.repeat-you { right:120px; max-width:640px; background:var(--main); color:var(--ground); border-bottom-right-radius:6px }' +
       '.repeat-ai { left:900px; width:520px; height:68px; background:var(--tile); border:2px solid var(--hair); border-bottom-left-radius:6px; display:flex; flex-direction:column; justify-content:center; gap:12px }' +
       '.repeat-ai i { display:block; height:10px; border-radius:5px; background:var(--hair) }' +
-      '.repeat-n { position:absolute; left:-30px; top:-24px; min-width:58px; height:58px; padding:0 12px; box-sizing:border-box; border-radius:29px; background:var(--accent); color:var(--ground); font-size:28px; font-weight:700; display:flex; align-items:center; justify-content:center; box-shadow:0 0 0 6px var(--board) }');
+      '.repeat-n { position:absolute; left:-52px; top:-24px; min-width:58px; height:58px; padding:0 12px; box-sizing:border-box; border-radius:29px; background:var(--accent); color:var(--ground); font-size:28px; font-weight:700; display:flex; align-items:center; justify-content:center; box-shadow:0 0 0 6px var(--board) }');
     // You and the AI, in turn. The same correction keeps coming back.
     const M = [['you', 'Use the repository pattern, not raw queries.', 140, ''], ['ai', '', 262], ['you', 'Don’t add a comment to every line.', 360, ''],
       ['ai', '', 482], ['you', 'Again: use the repository pattern.', 580, '×2'], ['ai', '', 702], ['you', 'No raw queries. Repository pattern.', 800, '×3']];

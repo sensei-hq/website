@@ -30,12 +30,13 @@ kit.scene('trend', {
     W.push(this.cam, t, 8.5, 1, 1.02, this.K);
     W.showHead(this.head, t, -0.4, this.K);
     this.chart.style.opacity = eo(seg(t, 0.5, 1.0));
-    W.draw(this.b, t, 1.2, 3.2, this.K);
-    W.fade(this.lb, t, 3.0, this.K);
-    this.db.style.opacity = eo(seg(t, 3.0, 3.3));
-    W.draw(this.a, t, 3.2, 5.2, this.K);
-    W.fade(this.la, t, 5.0, this.K);
-    this.da.style.opacity = eo(seg(t, 5.0, 5.3));
+    // Green first, as the voice says it: 'Eight percent and falling beats four percent and climbing.'
+    W.draw(this.a, t, 1.2, 3.2, this.K);
+    W.fade(this.la, t, 3.0, this.K);
+    this.da.style.opacity = eo(seg(t, 3.0, 3.3));
+    W.draw(this.b, t, 3.2, 5.2, this.K);
+    W.fade(this.lb, t, 5.0, this.K);
+    this.db.style.opacity = eo(seg(t, 5.0, 5.3));
     // The verdict lands on "trajectory".
     W.pop(this.va, t, 6.2, this.K, 'translate(-50%,0)');
   },

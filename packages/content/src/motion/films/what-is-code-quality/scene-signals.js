@@ -15,7 +15,7 @@ kit.scene('signals', {
     let nest = '';
     [0, 1, 2, 3, 4].forEach((d) => { nest += '<rect class="signals-nest" x="' + (1404 + d * 34) + '" y="' + (318 + d * 26) + '" width="' + (260 - d * 34) + '" height="12" rx="6" style="fill:' + (d >= 3 ? 'var(--accent)' : 'var(--main)') + '"/>'; });
     // Coverage: the code a test would notice breaking.
-    const cov = '<rect x="944" y="700" width="380" height="26" rx="13" style="fill:var(--hair)"/><rect class="signals-cov" x="944" y="700" width="0" height="26" rx="13" style="fill:var(--jade)"/>';
+    const cov = '<rect class="signals-covbg" x="944" y="700" width="380" height="26" rx="13" style="fill:var(--hair)"/><rect class="signals-cov" x="944" y="700" width="0" height="26" rx="13" style="fill:var(--jade)"/>';
     // Churn: files changed per day.
     const ch = [0.3, 0.5, 0.35, 0.8, 0.45, 0.95, 0.6, 0.4];
     let churn = '';
@@ -27,7 +27,7 @@ kit.scene('signals', {
       W.head('signals-head', 'What to look at', 'Signals you can measure.', 'Four that track quality over time.', 'left:110px;top:320px;width:700px') + '</div>'));
     const q = (s) => kit.stage.querySelector(s), all = (s) => [...kit.stage.querySelectorAll(s)];
     Object.assign(this, { K: kit, cam: q('.signals-cam'), head: q('.signals-head'), cards: all('.signals-card'), dup: all('.signals-dup'), nest: all('.signals-nest'),
-      cov: q('.signals-cov'), pct: q('.signals-pct'), churn: all('.signals-churn') });
+      cov: q('.signals-cov'), covbg: q('.signals-covbg'), pct: q('.signals-pct'), churn: all('.signals-churn') });
     W.portrait(kit, { hoist: ['.signals-head'], frame: [600, 1080], crop: [890, 160, 940, 650], css: '.signals-head{left:70px!important;top:150px!important;width:940px!important}' });
   },
   render(t) {
@@ -41,6 +41,8 @@ kit.scene('signals', {
       g.firstChild.style.stroke = t > at[0] + 0.6 + k * 0.3 + 0.2 ? 'var(--accent)' : 'var(--hair)';
     });
     this.nest.forEach((r, d) => { r.style.opacity = eo(seg(t, at[1] + 0.3 + d * 0.22, at[1] + 0.6 + d * 0.22)); });
+    // The empty track comes in with its Coverage card, not before it.
+    this.covbg.style.opacity = eo(seg(t, at[2], at[2] + 0.5));
     const cp = eio(seg(t, at[2] + 0.4, at[2] + 1.6));
     this.cov.setAttribute('width', (380 * 0.72 * cp).toFixed(1));
     this.pct.textContent = Math.round(72 * cp);

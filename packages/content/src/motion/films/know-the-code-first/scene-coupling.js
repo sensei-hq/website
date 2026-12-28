@@ -9,16 +9,18 @@ kit.scene('coupling', {
     let svg = ['ui-api', 'ui-jobs', 'api-auth', 'api-billing', 'jobs-billing', 'auth-db', 'billing-db'].map((p) => band(...p.split('-'), 'coupling-b', 'var(--wire)')).join('');
     svg += band('db', 'api', 'coupling-up', 'var(--accent)');
     svg += '<path class="coupling-cy" pathLength="1" d="M1060 630 Q1140 560 1270 630" style="fill:none;stroke:var(--amber);stroke-width:7;stroke-linecap:round"/><path class="coupling-cy" pathLength="1" d="M1290 650 Q1160 720 1040 650" style="fill:none;stroke:var(--amber);stroke-width:7;stroke-linecap:round"/>';
-    svg += '<path class="coupling-hid" pathLength="1" d="M' + c('ui') + ' Q1600 420 ' + c('billing') + '" style="fill:none;stroke:var(--accent);stroke-width:6;stroke-dasharray:12 12;stroke-linecap:round"/>';
+    // The co-change arc swings wide of jobs, clear of the ui-jobs band, into billing's top-right corner.
+    svg += '<path class="coupling-hid" pathLength="1" d="M' + c('ui') + ' Q1900 380 ' + c('billing') + '" style="fill:none;stroke:var(--accent);stroke-width:6;stroke-dasharray:12 12;stroke-linecap:round"/>';
     svg += Object.entries(M).map(([k, [x, y]]) => '<g class="coupling-m"><rect x="' + x + '" y="' + y + '" width="200" height="100" rx="16" style="fill:var(--tile);stroke:var(--main);stroke-width:3"/><text x="' + (x + 100) + '" y="' + (y + 62) + '" text-anchor="middle" style="font:400 34px var(--display);fill:var(--second)">' + k + '</text></g>').join('');
+    // Callouts stand in clear ground: under db (the upward band starts there), under auth (the cycle's end) and under billing (the arc's end).
     kit.stage.append(kit.h('<div class="ground"><div class="cam coupling-cam"><svg class="art" viewBox="0 0 1920 1080">' + W.board('coupling-bg') + svg + '</svg>' +
-      '<span class="tag hot coupling-t1" style="left:1060px;top:700px">Upward: db calls api</span>' +
-      '<span class="tag coupling-t2" style="left:1160px;top:510px;background:var(--amber);color:var(--ground);border-color:var(--amber)">Cycle</span>' +
-      '<span class="tag hot coupling-t3" style="left:1600px;top:520px">Change together 14×, no import</span></div>' +
+      '<span class="tag hot coupling-t1" style="left:1180px;top:880px">Upward: db calls api</span>' +
+      '<span class="tag coupling-t2" style="left:990px;top:696px;background:var(--amber);color:var(--ground);border-color:var(--amber)">Cycle</span>' +
+      '<span class="tag hot coupling-t3" style="left:1560px;top:700px">Change together 14×, no import</span></div>' +
       W.head('coupling-head', 'What it hides', 'See what the code hides.', 'Layers broken upward, cycles, and files that always change together with nothing linking them.', 'left:110px;top:300px;width:680px') + '</div>'));
     const q = (s) => kit.stage.querySelector(s), all = (s) => [...kit.stage.querySelectorAll(s)];
     Object.assign(this, { K: kit, cam: q('.coupling-cam'), head: q('.coupling-head'), mods: all('.coupling-m'), bands: all('.coupling-b'), up: q('.coupling-up'), cy: all('.coupling-cy'), hid: q('.coupling-hid'), t: all('.coupling-cam .tag') });
-    W.portrait(kit, { hoist: ['.coupling-head'], frame: [620, 1080], crop: [880, 180, 1000, 700], css: '.coupling-head{left:70px!important;top:150px!important;width:940px!important}' });
+    W.portrait(kit, { hoist: ['.coupling-head'], frame: [620, 1080], crop: [880, 180, 1000, 780], css: '.coupling-head{left:70px!important;top:150px!important;width:940px!important}' });
   },
   render(t) {
     W.push(this.cam, t, 12, 1, 1.02, this.K);
