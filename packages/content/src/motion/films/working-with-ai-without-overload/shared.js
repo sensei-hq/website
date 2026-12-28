@@ -90,7 +90,9 @@ W.portrait = function (kit, spec) {
   [...ground.children].forEach((el) => { if (!lifted.includes(el)) inner.appendChild(el); });
   const [fy, fh] = spec.frame;
   const [cx, cy, cw, ch] = spec.crop;
-  const s = Math.min(PW / cw, fh / ch);
+  // A side gutter, so what stands at the crop edge never lands on the frame edge (film review 2026-12-28).
+  const G = 48;
+  const s = Math.min((PW - 2 * G) / cw, fh / ch);
   const frame = document.createElement('div');
   frame.className = 'pt-frame';
   frame.style.cssText = 'position:absolute;left:0;top:' + fy + 'px;width:' + PW + 'px;height:' + fh + 'px;overflow:hidden';
