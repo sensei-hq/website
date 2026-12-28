@@ -1,7 +1,16 @@
+import { execFileSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
 import { test, expect } from '@playwright/test';
 
 // /admin/films: the film consistency review, each issue opening its scene in the show (Access is bypassed in dev).
+// The posting desk (/admin) reads the local D1 that wrangler --local writes; a fresh checkout (CI) has no tables yet.
+const APP = fileURLToPath(new URL('..', import.meta.url));
+
 test.describe('Film review', () => {
+  test.beforeAll(() => {
+    execFileSync('bunx', ['wrangler', 'd1', 'migrations', 'apply', 'DB', '--local'], { cwd: APP, stdio: 'pipe' });
+  });
+
   test('the posting desk links the film review', async ({ page }) => {
     await page.goto('/admin');
     await page.getByRole('link', { name: /Film review/ }).click();
