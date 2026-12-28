@@ -20,6 +20,7 @@ test.describe('Film review', () => {
 
   test('previews an issue in place, at its scene', async ({ page }) => {
     await page.goto('/admin/films?status=all');
+    await page.waitForLoadState('networkidle'); // hydrated: a click before Svelte binds is lost
     const first = page.locator('section.film[data-film="sensei-relay"] li.issue').first();
     await first.getByRole('button', { name: 'Preview' }).click();
     await expect(first.locator('iframe')).toHaveAttribute('src', /^\/show\/sensei-relay\?o=(landscape|portrait)&slide=\d+$/);
@@ -27,6 +28,7 @@ test.describe('Film review', () => {
 
   test('filters by severity and status', async ({ page }) => {
     await page.goto('/admin/films?status=all');
+    await page.waitForLoadState('networkidle'); // hydrated: a click before Svelte binds is lost
     const all = await page.locator('li.issue').count();
     await page.getByRole('radio', { name: 'High' }).check();
     const high = await page.locator('li.issue').count();

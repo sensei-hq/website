@@ -1,4 +1,4 @@
-import { readdirSync } from 'node:fs';
+import { existsSync, readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { test, expect, type Page } from '@playwright/test';
 import { probeClips, type Clip } from './support/clip-probe';
@@ -17,7 +17,7 @@ const PENDING = new Set([
   'short-prompt-injection-one-email', 'short-schemas-as-namespaces', 'short-sensitive-information-disclosure',
   'short-unbounded-consumption', 'short-views-vs-materialized-views',
 ]);
-const FILMS = readdirSync(FILMS_DIR).filter((f) => !PENDING.has(f)).sort();
+const FILMS = readdirSync(FILMS_DIR).filter((f) => existsSync(`${FILMS_DIR}/${f}/film.json`) && !PENDING.has(f)).sort();
 
 type ShowApi = { meta: { scenes: { id: string; start: number; dur: number }[] }; ready: Promise<unknown>; seek: (t: number) => Promise<void> };
 const show = (page: Page) => page.evaluate(() => (window as unknown as { __show: ShowApi }).__show.meta);
