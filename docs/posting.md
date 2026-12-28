@@ -181,7 +181,9 @@ upload quota (each upload spends most of a day's default quota). `/admin/uploads
 - **awaiting approval**: staged YouTube videos of live articles not yet approved for exactly what is staged, with
   **Approve all** (review any of them first at `/admin/catalog/<slug>`);
 - **the schedule**: the approved backlog in order, oldest article first, with the expected time of each;
-- **last uploads** with their outcome, and any video set aside after 3 failed attempts (restage it).
+- **last uploads** with their outcome, and any video set aside after 3 failed attempts (restage it). A refusal for
+  YouTube's daily quota is not counted as a failed attempt: the video stays first in line, and nothing is tried again
+  until the quota resets (midnight Pacific) or one gap has passed, whichever is later.
 
 Every hour `.github/workflows/upload-tick.yml` calls `POST /api/uploads/tick`, which uploads the next video when its
 slot has come, from the site's worker (the same upload as Publish in the catalog). The tick uploads only what you

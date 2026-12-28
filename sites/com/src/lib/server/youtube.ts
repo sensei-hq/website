@@ -16,8 +16,13 @@ async function ok(r: Response, what: string): Promise<Response> {
   if (r.ok) return r;
   let why = `${r.status}`;
   try {
-    const j = (await r.json()) as { error?: { message?: string } | string; error_description?: string };
-    why = typeof j.error === 'string' ? `${j.error}${j.error_description ? `: ${j.error_description}` : ''}` : (j.error?.message ?? why);
+    const j = (await r.json()) as { error?: { message?: string; errors?: { reason?: string }[] } | string; error_description?: string };
+    if (typeof j.error === 'string') why = `${j.error}${j.error_description ? `: ${j.error_description}` : ''}`;
+    else {
+      // The reason code (quotaExceeded, uploadLimitExceeded, …) tells a quota refusal from a bad video.
+      const reason = j.error?.errors?.[0]?.reason;
+      why = `${j.error?.message ?? why}${reason ? ` (${reason})` : ''}`;
+    }
   } catch { /* not JSON: the status says it */ }
   throw new Error(`YouTube ${what}: ${why}`);
 }
