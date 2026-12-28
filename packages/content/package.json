@@ -28,7 +28,7 @@
 	},
 	"dependencies": {
 		"@rokkit/ui": "^1.15.2",
-		"@senseihq/emaki": "^0.8.0"
+		"@senseihq/emaki": "^0.14.0"
 	},
 	"peerDependencies": {
 		"svelte": "^5.57.3"
