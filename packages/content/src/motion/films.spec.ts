@@ -139,6 +139,26 @@ describe('motion films', () => {
     });
   }
 
+  // The player plays timing.json's running time as written, while the site's index (FILMS) never lets a scene run
+  // shorter than it was animated. A timing shorter than the design makes the two disagree: the next scene starts
+  // inside this one's slot in the show and the render, and every later scene drifts against its voice.
+  it('no timing.json runs a scene shorter than it was animated', () => {
+    const timings = import.meta.glob<{ scenes?: Record<string, { dur?: number; holds?: [number, number][] }> }>(
+      './films/*/timing.json',
+      { eager: true, import: 'default' }
+    );
+    const short: string[] = [];
+    for (const f of FILMS) {
+      const tm = timings[`./films/${f.slug}/timing.json`]?.scenes ?? {};
+      for (const s of f.scenes) {
+        const t = tm[s.id];
+        const min = s.design + (t?.holds ?? []).reduce((n, h) => n + h[1], 0);
+        if (t?.dur !== undefined && t.dur < min - 1e-6) short.push(`${f.slug}/${s.id}: ${t.dur} < ${min}`);
+      }
+    }
+    expect(short).toEqual([]);
+  });
+
   it('prefers JSON scenes where they exist, modules elsewhere', () => {
     for (const id of ['hook', 'problem', 'pair', 'sensei', 'close']) {
       expect(hasJsonScene('measure-right-work', id), id).toBe(true);

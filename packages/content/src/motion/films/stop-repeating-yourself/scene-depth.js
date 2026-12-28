@@ -11,12 +11,12 @@ kit.scene('depth', {
     const ic = '<span class="depth-ic"><svg viewBox="-24 -24 48 48">' + W.cross('depth-x') + '</svg><svg viewBox="-24 -24 48 48">' + W.tick('depth-v') + '</svg></span>';
     const rows = bar.map((s) => '<div class="depth-row">' + ic + '<span>' + s + '</span></div>').join('');
     // Reviewers that assume the plan is wrong, each asking what was missed.
-    this.R = [[1730, 230, 'tri', 'Empty report?'], [1730, 520, 'ring', 'Very large export?'], [1730, 810, 'grid', 'Who may export?']];
+    this.R = [[1700, 230, 'tri', 'Empty report?'], [1700, 520, 'ring', 'Very large export?'], [1700, 810, 'grid', 'Who may export?']];
     let art = '';
     this.R.forEach(([x, y, k], i) => {
       art += '<path class="depth-wire" pathLength="1" style="fill:none;stroke:var(--wire);stroke-width:6;stroke-linecap:round"/>' + '<g class="depth-rev" transform="translate(' + x + ' ' + y + ')">' + W.node('depth-node', k, 'hot', 110) + '</g>';
     });
-    const flags = this.R.map(([x, y, , s]) => '<span class="depth-flag" style="left:' + (x - 120) + 'px;top:' + (y + 62) + 'px">' + s + '</span>').join('');
+    const flags = this.R.map(([x, y, , s]) => '<span class="depth-flag" style="left:' + x + 'px;top:' + (y + 76) + 'px">' + s + '</span>').join('');
     kit.stage.append(kit.h('<div class="ground"><div class="cam depth-cam"><svg class="art" viewBox="0 0 1920 1080">' + W.board('depth-bg') + art + '</svg>' +
       '<div class="card depth-req"><h4>REQUEST · BEFORE WORK STARTS</h4><h3>Add CSV export to reports</h3>' + rows + '</div>' + flags + '</div>' +
       W.head('depth-head', 'Thin asks', 'Gaps get caught before work starts.', '', 'left:110px;top:110px;width:700px') +
@@ -29,14 +29,14 @@ kit.scene('depth', {
       css: '.depth-head{left:70px!important;top:120px!important;width:940px!important} .depth-checks{left:70px!important;top:1400px!important;width:940px!important} .chk{font-size:36px!important;padding:18px 24px!important}' });
   },
   // Once the fonts have set the text: the request is centred on the board's height, and a curved connector runs from the
-  // middle of its right edge to each reviewer.
+  // middle of its right edge to each reviewer, turning close to the request so it passes left of the gap labels.
   layout() {
     const top = Math.round((1080 - this.req.offsetHeight) / 2);
     this.req.style.top = top + 'px';
     const x = this.req.offsetLeft + this.req.offsetWidth, y = top + this.req.offsetHeight / 2;
     this.R.forEach(([rx, ry], i) => {
       const ex = rx - 62;
-      this.wires[i].setAttribute('d', 'M' + x + ' ' + y + ' C' + (x + 90) + ' ' + y + ' ' + (ex - 90) + ' ' + ry + ' ' + ex + ' ' + ry);
+      this.wires[i].setAttribute('d', 'M' + x + ' ' + y + ' C' + (x + 30) + ' ' + y + ' ' + (x + 30) + ' ' + ry + ' ' + ex + ' ' + ry);
     });
     this.ready = true;
   },
@@ -64,7 +64,7 @@ kit.scene('depth', {
       this.wires[i].style.strokeDashoffset = (1 - eio(seg(t, 9.2 + i * 0.3, 9.8 + i * 0.3))).toFixed(3);
       const f = seg(t, 10.0 + i * 0.4, 10.4 + i * 0.4), fl = this.flags[i];
       fl.style.opacity = eo(f);
-      fl.style.transform = 'scale(' + lerp(0.6, 1, eob(f, 1.8)).toFixed(3) + ')';
+      fl.style.transform = 'translate(-50%,0) scale(' + lerp(0.6, 1, eob(f, 1.8)).toFixed(3) + ')';
       fl.style.borderColor = t > 11.8 + i * 0.3 ? 'var(--jade)' : 'var(--accent)';
     });
     W.showChecks(this.checks, t, 4.6, 4.4, this.K);

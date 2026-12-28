@@ -10,7 +10,7 @@ kit.scene('loop', {
     const C = [[1350, 250], [1640, 600], [1060, 600]];
     const arc = (a, b, bend) => { const mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2, dx = b[0] - a[0], dy = b[1] - a[1]; return 'M' + a + ' Q' + (mx - dy * bend).toFixed(0) + ' ' + (my + dx * bend).toFixed(0) + ' ' + b; };
     const arcs = [[[1480, 290], [1640, 520]], [[1510, 650], [1190, 650]], [[1060, 520], [1220, 290]]].map(([a, b], i) =>
-      '<path class="loop-a" pathLength="1" d="' + arc(a, b, -0.18) + '" style="fill:none;stroke:var(--wire);stroke-width:6;stroke-linecap:round" marker-end="url(#loop-head)"/>').join('');
+      '<path class="loop-a" pathLength="1" d="' + arc(a, b, -0.18) + '" style="fill:none;stroke:var(--wire);stroke-width:6;stroke-linecap:round" marker-end="none"/>').join('');
     kit.stage.append(kit.h('<div class="ground"><div class="cam loop-cam"><svg class="art" viewBox="0 0 1920 1080">' + W.board('loop-bg') +
       '<defs><marker id="loop-head" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" style="fill:var(--wire)"/></marker></defs>' + arcs + '</svg>' +
       '<div class="loop-n" style="left:' + C[0][0] + 'px;top:' + C[0][1] + 'px"><b>Observe</b><span>Sessions, git, the code</span></div>' +
@@ -27,7 +27,9 @@ kit.scene('loop', {
     W.showHead(this.head, t, -0.4, this.K);
     const at = [1.0, 3.0, 5.0];
     this.nodes.forEach((n, i) => { W.pop(n, t, at[i], this.K, 'translate(-50%,-50%)'); });
-    this.arcs.forEach((a, i) => W.draw(a, t, at[i] + 0.6, at[i] + 1.6, this.K));
+    // The arrowhead joins its arc once the line has reached it: on an undrawn path it floated alone, and the round cap
+    // left a dot (film review 2026-12-28).
+    this.arcs.forEach((a, i) => { const p = W.draw(a, t, at[i] + 0.6, at[i] + 1.6, this.K); a.setAttribute('marker-end', p >= 0.98 ? 'url(#loop-head)' : 'none'); a.style.opacity = p > 0.001 ? 1 : 0; });
     this.acts.forEach((a, i) => W.fade(a, t, 5.8 + i * 0.2, this.K, 0.4, 10));
     // Then it keeps going round: the active step steps on every 1.4 s.
     const k = t < 7.6 ? -1 : Math.floor((t - 7.6) / 1.4) % 3;

@@ -3,7 +3,7 @@ const { seg, eo, eio, eob, lerp, clamp01 } = kit;
 kit.scene('resolve', {
   init(kit) {
     kit.css('.resolve-r { position:absolute; left:1000px; width:700px; height:70px; box-sizing:border-box; display:flex; align-items:center; gap:14px; padding:0 18px; border-radius:12px; background:var(--tile); border:2px solid var(--hair); font-size:22px; box-shadow:0 6px 14px rgba(0,0,0,.04) }' +
-      '.resolve-r i { flex:none; width:118px; font-style:normal; font-size:15px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; padding:4px 0; text-align:center; border-radius:6px; color:var(--ground) }' +
+      '.resolve-r i { flex:none; width:132px; font-style:normal; font-size:14px; font-weight:700; letter-spacing:.05em; text-transform:uppercase; padding:4px 0; text-align:center; border-radius:6px; color:var(--ground) }' +
       '.resolve-r em { margin-left:auto; font-style:normal; font-size:17px; letter-spacing:.06em; text-transform:uppercase; color:var(--mute) }' +
       '.resolve-r u { position:absolute; left:-40px; top:19px; width:28px; height:30px; text-decoration:none }' +
       '.resolve-steps { position:absolute; left:880px; top:180px; display:flex; gap:10px; flex-wrap:wrap; width:940px } .resolve-steps span { padding:8px 16px; border-radius:999px; font-size:20px; font-weight:600; background:var(--tile); border:2px solid var(--hair); color:var(--mute) }' +

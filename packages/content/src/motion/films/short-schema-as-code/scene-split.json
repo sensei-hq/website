@@ -45,9 +45,9 @@
     { "kind": "effect", "effect": "showHead", "target": ".split-head", "t0": -0.4 },
     { "kind": "effect", "effect": "fade", "target": ".split-card", "count": 2, "t0": 0.6, "stagger": 0.4 },
     { "kind": "effect", "effect": "fade", "target": ".split-card .chk", "count": 6, "t0": 1.2, "stagger": 0.3 },
-    { "kind": "effect", "effect": "pop", "target": ".split-vs", "t0": 3.4 }
+    { "kind": "effect", "effect": "pop", "target": ".split-vs", "t0": 3.4, "base": "translate(-50%,0)" }
   ],
-  "css": ".split-card { box-sizing:border-box; padding:26px 28px 30px } .split-title { margin:0 0 18px; font-size:24px; font-weight:600; letter-spacing:0.1em } .split-title.ok { color:var(--jade) } .split-title.mute { color:var(--mute) } .split-card .chk { margin:0 0 12px; font-size:30px } .split-loose i { background:var(--mute)!important } .split-loose i::after { display:none } .split-vs { left:1360px; top:470px }",
+  "css": ".split-card { box-sizing:border-box; padding:26px 28px 30px } .split-title { margin:0 0 18px; font-size:24px; font-weight:600; letter-spacing:0.1em } .split-title.ok { color:var(--jade) } .split-title.mute { color:var(--mute) } .split-card .chk { margin:0 0 12px; font-size:30px } .split-loose i { background:var(--mute)!important } .split-loose i::after { display:none } .split-vs { left:1360px; top:404px }",
   "portrait": {
     "hoist": [".split-head"],
     "frame": [700, 920],

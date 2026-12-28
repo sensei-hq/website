@@ -10,9 +10,9 @@ kit.scene('today', {
       '.today-ftr h4 { margin:0; font-size:19px; font-weight:600; letter-spacing:0.08em; color:var(--mute) } .today-ftr b { display:block; font-family:var(--display); font-weight:400; font-size:54px; color:var(--jade) }' +
       '.today-sup { position:absolute; left:910px; width:880px; height:56px; box-sizing:border-box; display:flex; align-items:center; gap:14px; padding:0 20px; border-radius:12px; background:var(--ground); border:2px solid var(--hair); font-size:23px }' +
       '.today-sup i { flex:none; width:12px; height:12px; border-radius:50%; background:var(--main) }' +
-      '.today-ses { position:absolute; left:910px; top:742px; display:flex; gap:10px } .today-ses span { width:166px; height:40px; border-radius:10px; background:var(--ground); border:2px solid var(--hair) }');
+      '.today-ses { position:absolute; left:910px; top:748px; width:880px; display:flex; gap:10px } .today-ses span { flex:1; box-sizing:border-box; height:40px; border-radius:10px; background:var(--ground); border:2px solid var(--hair) }');
     kit.stage.append(kit.h('<div class="ground"><div class="cam today-cam"><svg class="art" viewBox="0 0 1920 1080">' + W.board('today-bg') + '</svg>' +
-      W.win('today-win', 880, 160, 940, 640, 'Today') +
+      W.win('today-win', 880, 160, 940, 660, 'Today') +
       '<div class="today-hero"><h4>ONE THING TODAY</h4><p>Auth keeps being edited before it’s read.</p><p class="today-rcpt">From <u>3 sessions</u> this week · see the receipts</p>' +
       '<div class="today-acts"><span>Apply</span><span>Review</span><span>Dismiss</span></div></div>' +
       '<div class="today-ftr"><h4>FIRST TURN</h4><b>68%</b><svg viewBox="0 0 200 40" style="width:100%;height:40px"><path class="today-spark" pathLength="1" d="M0 34 L30 30 L60 32 L90 24 L120 22 L150 16 L200 8" style="fill:none;stroke:var(--jade);stroke-width:4"/></svg></div>' +
@@ -22,7 +22,7 @@ kit.scene('today', {
     const q = (s) => kit.stage.querySelector(s), all = (s) => [...kit.stage.querySelectorAll(s)];
     Object.assign(this, { K: kit, cam: q('.today-cam'), head: q('.today-head'), win: q('.today-win'), hero: q('.today-hero'), rcpt: q('.today-rcpt'), acts: all('.today-acts span'),
       ftr: q('.today-ftr'), spark: q('.today-spark'), sup: all('.today-sup'), ses: all('.today-ses span') });
-    W.portrait(kit, { hoist: ['.today-head'], frame: [600, 1080], crop: [870, 150, 960, 660], css: '.today-head{left:70px!important;top:150px!important;width:940px!important}' });
+    W.portrait(kit, { hoist: ['.today-head'], frame: [600, 1080], crop: [870, 150, 960, 690], css: '.today-head{left:70px!important;top:150px!important;width:940px!important}' });
   },
   render(t) {
     W.push(this.cam, t, 12.5, 1, 1.02, this.K);

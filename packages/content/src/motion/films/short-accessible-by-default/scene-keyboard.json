@@ -24,7 +24,7 @@
   "portrait": {
     "hoist": [".keyboard-head"],
     "frame": [700, 920],
-    "crop": [830, 230, 990, 470],
+    "crop": [853, 230, 1013, 470],
     "css": ".keyboard-head{left:70px!important;top:150px!important;width:940px!important}"
   }
 }

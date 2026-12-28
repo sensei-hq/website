@@ -4,7 +4,7 @@ kit.scene('together', {
   init(kit) {
     kit.css('.together-n { position:absolute; transform:translate(-50%,-50%); width:250px; box-sizing:border-box; padding:14px 16px; text-align:center; border-radius:16px; background:var(--tile); border:2px solid var(--hair); box-shadow:0 10px 22px rgba(0,0,0,.06) }' +
       '.together-n b { display:block; font-size:24px; font-weight:600 } .together-n span { display:block; margin-top:4px; font-size:18px; line-height:1.3; color:var(--mute) } .together-n.on { border-width:3px }' +
-      '.together-mid { position:absolute; left:1350px; top:500px; transform:translate(-50%,-50%); width:300px; text-align:center; font-family:var(--display); font-size:30px; line-height:1.25 }');
+      '.together-mid { position:absolute; left:1200px; top:400px; width:300px; height:200px; display:flex; align-items:center; justify-content:center; text-align:center; font-family:var(--display); font-size:30px; line-height:1.25 }');
     // The loop between the two, as five steps around a ring.
     const cx = 1350, cy = 500, rx = 360, ry = 270;
     const N = [['Sensei learns', 'From your sessions, on your machine', 'var(--accent)'], ['You share', 'Opt-in, previewed, anonymised', 'var(--accent)'], ['The dōjō consolidates', 'Triage and approval', 'var(--jade)'],
@@ -24,7 +24,8 @@ kit.scene('together', {
   render(t) {
     W.push(this.cam, t, 12, 1, 1.02, this.K);
     W.showHead(this.head, t, -0.4, this.K);
-    W.draw(this.ring, t, 0.6, 2.0, this.K);
+    // The ring grows out of the first step as it pops (1.6), so no bare arc shows before it.
+    W.draw(this.ring, t, 1.7, 3.1, this.K);
     // Each step lights as the dot reaches it; then the dot keeps circling.
     const f = t < 1.6 ? 0 : (t - 1.6) / 7.0, L = this.ring.getTotalLength(), pt = this.ring.getPointAtLength((f % 1) * L);
     this.dot.setAttribute('cx', pt.x.toFixed(1)); this.dot.setAttribute('cy', pt.y.toFixed(1)); this.dot.style.opacity = eo(seg(t, 1.4, 1.8));

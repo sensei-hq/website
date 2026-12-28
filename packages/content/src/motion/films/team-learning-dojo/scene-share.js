@@ -17,7 +17,7 @@ kit.scene('share', {
       '<div class="share-row"><b>Repository</b><span class="share-name">acme/billing<s></s></span><em>anonymised</em></div>' +
       '<div class="share-row"><b>Evidence</b><span>4 sessions, as counts</span></div></div>' +
       '<div class="share-btn">Share</div><div class="card share-dojo">Your dōjō</div>' +
-      '<svg class="art" viewBox="0 0 1920 1080"><path class="share-fly" pathLength="1" d="M1440 700 Q1560 640 1640 520" style="fill:none;stroke:var(--jade);stroke-width:5;stroke-dasharray:1 1;stroke-linecap:round"/>' +
+      '<svg class="art" viewBox="0 0 1920 1080"><path class="share-fly" pathLength="1" d="M1404 720 C1500 720 1500 450 1580 450" style="fill:none;stroke:var(--jade);stroke-width:5;stroke-dasharray:1 1;stroke-linecap:round"/>' +
       '<g transform="translate(1700 400)">' + W.node('share-team', 'ring', 'ok', 96) + '</g>' + W.pointer('share-ptr') + '</svg></div>' +
       W.head('share-head', 'Share what works', 'Share it, on your terms.', 'A rule that works for you can go to your dōjō: previewed, anonymised, confirmed.', 'left:110px;top:320px;width:680px') + '</div>'));
     const q = (s) => kit.stage.querySelector(s), all = (s) => [...kit.stage.querySelectorAll(s)];

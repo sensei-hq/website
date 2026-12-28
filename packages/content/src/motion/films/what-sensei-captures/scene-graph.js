@@ -12,9 +12,11 @@ kit.scene('graph', {
     const blobs = [[1005, 470, 170, 160], [1420, 330, 150, 110], [1280, 710, 160, 110]];
     let svg = blobs.map(([x, y, rx, ry]) => '<ellipse class="graph-blob" cx="' + x + '" cy="' + y + '" rx="' + rx + '" ry="' + ry + '" style="fill:color-mix(in srgb, var(--jade) 9%, transparent);stroke:color-mix(in srgb, var(--jade) 35%, transparent);stroke-width:2;stroke-dasharray:6 8"/>').join('');
     svg += E.map(([a, b]) => '<line class="graph-e" data-a="' + a + '" data-b="' + b + '" x1="' + N[a][1] + '" y1="' + N[a][2] + '" x2="' + N[b][1] + '" y2="' + N[b][2] + '" pathLength="1" style="stroke:' + (a === 10 ? 'var(--accent)' : 'var(--wire)') + ';stroke-width:4;' + (a === 10 ? 'stroke-dasharray:8 8;' : '') + '"/>').join('');
+    // File labels sit beside their tiles, clear of the edges to their symbols (below them, edges ran through the names);
+    // api/login.ts goes above, right-aligned to its tile, as edges come in on both its sides.
     svg += N.map(([k, x, y, l], i) => '<g class="graph-n" data-i="' + i + '">' + (k === 'f' ? '<rect x="' + (x - 34) + '" y="' + (y - 40) + '" width="68" height="80" rx="10" style="fill:var(--tile);stroke:var(--main);stroke-width:4"/>'
       : k === 'd' ? '<path d="M' + (x - 34) + ' ' + (y - 42) + ' h48 l20 20 v64 h-68 z" style="fill:var(--tile);stroke:var(--accent);stroke-width:4"/>' : '<circle cx="' + x + '" cy="' + y + '" r="18" style="fill:var(--main)"/>') +
-      (l ? '<text x="' + x + '" y="' + (y + 72) + '" text-anchor="middle" style="font:20px var(--mono);fill:var(--mute)">' + l + '</text>' : '') + '</g>').join('');
+      (l ? '<text x="' + (k !== 'f' ? x : i === 7 ? x + 34 : x + 50) + '" y="' + (k !== 'f' ? y + 72 : i === 7 ? y - 54 : y + 7) + '" text-anchor="' + (k !== 'f' ? 'middle' : i === 7 ? 'end' : 'start') + '" style="font:20px var(--mono);fill:var(--mute)">' + l + '</text>' : '') + '</g>').join('');
     svg += '<circle class="graph-ping" cx="1420" cy="260" r="40" style="fill:none;stroke:var(--accent);stroke-width:5"/>';
     kit.stage.append(kit.h('<div class="ground"><div class="cam graph-cam"><svg class="art" viewBox="0 0 1920 1080">' + W.board('graph-bg') + svg + '</svg>' +
       '<span class="tag hot graph-tag" style="left:1420px;top:150px">Changed: only its slice re-indexed</span></div>' +

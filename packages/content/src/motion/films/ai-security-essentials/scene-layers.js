@@ -10,7 +10,7 @@ kit.scene('layers', {
     const stops = L.map(() => '<g class="layers-stop">' + W.tick('layers-tick') + '</g>').join('');
     kit.stage.append(kit.h('<div class="ground"><div class="cam layers-cam"><svg class="art" viewBox="0 0 1920 1080">' + W.board('layers-bg') + '</svg>' + slabs +
       '<svg class="art" viewBox="0 0 1920 1080">' + stops + '</svg></div>' +
-      W.head('layers-head', 'Bringing it together', 'Defence in depth.', 'No single control is enough. Layer them.', 'left:110px;top:330px;width:640px') + '</div>'));
+      W.head('layers-head', 'Bringing it together', 'Defence in depth.', 'No single control is enough. Layer them.', 'left:110px;top:80px;width:640px') + '</div>'));
     const q = (s) => kit.stage.querySelector(s), all = (s) => [...kit.stage.querySelectorAll(s)];
     Object.assign(this, { K: kit, cam: q('.layers-cam'), head: q('.layers-head'), slabs: all('.layers-slab'), stops: all('.layers-stop') });
     // Once the stack is built, each layer is checked in turn, from the foundation (Govern) up to Monitor.

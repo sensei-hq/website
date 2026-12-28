@@ -4,7 +4,7 @@ kit.scene('rules', {
   init(kit) {
     kit.css('.rules-chip { position:absolute; box-sizing:border-box; padding:12px 20px; border-radius:14px; font-size:24px; line-height:1.25; background:var(--tile); border:2px solid var(--accent); color:var(--second); white-space:nowrap; transform-origin:0 0; box-shadow:0 8px 18px rgba(0,0,0,.05) }' +
       '.rules-chip small { display:block; font-size:18px; font-weight:600; letter-spacing:0.06em; color:var(--mute) }' +
-      '.rules-mem { left:1250px; width:400px; box-sizing:border-box; padding:24px 28px; display:flex; flex-direction:column; gap:12px; border-left:12px solid var(--jade); box-shadow:0 14px 30px rgba(0,0,0,.07) }' +
+      '.rules-mem { left:1225px; width:340px; box-sizing:border-box; padding:24px 28px; display:flex; flex-direction:column; gap:12px; border-left:12px solid var(--jade); box-shadow:0 14px 30px rgba(0,0,0,.07) }' +
       '.rules-mem p { margin:0; font-size:30px; line-height:1.3; font-weight:500 } .rules-mem h5 { margin:0; font-size:20px; font-weight:600; letter-spacing:0.08em; color:var(--mute) }' +
       '.rules-st { align-self:flex-start; position:relative; height:38px; min-width:120px } .rules-st span { position:absolute; left:0; top:0; padding:6px 16px; border-radius:999px; font-size:22px; font-weight:600; white-space:nowrap }' +
       '.rules-st .a { background:var(--hair); color:var(--main) } .rules-st .b { background:var(--jade); color:var(--ground) }');
@@ -16,11 +16,11 @@ kit.scene('rules', {
     const chips = C.map(([s, d], i) => '<div class="rules-chip" style="left:0;top:0"><small>SESSION · ' + d.toUpperCase() + '</small>' + s + '</div>').join('');
     const mems = [['Use the repository pattern for data access.', 230], ['Comment the why, not every line.', 640]].map(([s, top]) =>
       '<div class="card rules-mem" style="top:' + top + 'px"><h5>RULE</h5><p>' + s + '</p><div class="rules-st"><span class="a">proposed</span><span class="b">in use</span></div></div>').join('');
-    this.N = [1790, 540];
+    this.N = [1720, 540];
     kit.stage.append(kit.h('<div class="ground"><div class="cam rules-cam"><svg class="art" viewBox="0 0 1920 1080">' + W.board('rules-bg') +
       '<path class="rules-wire" pathLength="1" style="fill:none;stroke:var(--jade);stroke-width:6;stroke-linecap:round"/><path class="rules-wire" pathLength="1" style="fill:none;stroke:var(--jade);stroke-width:6;stroke-linecap:round"/>' +
       '<g class="rules-node" transform="translate(' + this.N[0] + ' ' + this.N[1] + ')">' + W.node('rules-ai', 'spark', 'ok', 130) + '</g></svg>' +
-      chips + mems + '<span class="tag ok rules-tag" style="left:1790px;top:640px">Next session</span></div>' +
+      chips + mems + '<span class="tag ok rules-tag" style="left:1720px;top:640px">Next session</span></div>' +
       W.head('rules-head', 'From repeats to rules', 'Repeats become rules.', 'The AI loads them at the start of the next session.', 'left:110px;top:330px;width:640px') + '</div>'));
     const q = (s) => kit.stage.querySelector(s), all = (s) => [...kit.stage.querySelectorAll(s)];
     Object.assign(this, { K: kit, cam: q('.rules-cam'), head: q('.rules-head'), chips: all('.rules-chip'), mems: all('.rules-mem'), sts: all('.rules-st'),
@@ -28,12 +28,13 @@ kit.scene('rules', {
     this.ready = false;
     W.portrait(kit, { hoist: ['.rules-head'], frame: [560, 1300], crop: [880, 110, 1040, 860], css: '.rules-head{left:70px!important;top:140px!important;width:940px!important}' });
   },
-  // Each wire runs from the middle of a rule card's right edge to the middle of the next-session tile's left edge.
+  // Each wire runs from the middle of a rule card's right edge to the middle of the next-session tile's left edge: it
+  // turns close to the card and runs level into the tile, leaving the space under the tile to the Next session tag.
   layout() {
     const nx = this.N[0] - 65, ny = this.N[1];
     this.mems.forEach((m, i) => {
       const x = m.offsetLeft + m.offsetWidth, y = m.offsetTop + m.offsetHeight / 2;
-      this.wires[i].setAttribute('d', 'M' + x + ' ' + y + ' C' + (x + 50) + ' ' + y + ' ' + (nx - 50) + ' ' + ny + ' ' + nx + ' ' + ny);
+      this.wires[i].setAttribute('d', 'M' + x + ' ' + y + ' C' + (x + 20) + ' ' + y + ' ' + (x + 20) + ' ' + ny + ' ' + nx + ' ' + ny);
     });
     this.ready = true;
   },
