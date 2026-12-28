@@ -88,10 +88,17 @@ describe('nextUpload', () => {
       const st = { ...ready, posts: [post('other', last, status, 'x')] };
       const r = nextUpload(st, ARTICLES, TODAY, NOW, DEFAULT_PACING);
       expect(r.reason, status).toBe('waiting');
-      expect(r.at).toBe(new Date(NOW.getTime() + 3600_000).toISOString());
+      expect('at' in r && r.at).toBe(new Date(NOW.getTime() + 3600_000).toISOString());
     }
     const earlier = new Date(NOW.getTime() - (gap + 0.01) * 3600_000).toISOString();
     expect(nextUpload({ ...ready, posts: [post('other', earlier, 'posted', 'x')] }, ARTICLES, TODAY, NOW, DEFAULT_PACING)).toMatchObject({ reason: 'due', item: { slug: 'old' } });
+  });
+});
+
+describe('a dry run', () => {
+  it('is not an upload: it starts no gap', () => {
+    const st = state({ staged: [staged('old')], approvals: [approved('old')], posts: [{ ...post('x', NOW.toISOString(), 'posted', 'x'), status: 'dry-run' } as PostRow] });
+    expect(nextUpload(st, ARTICLES, TODAY, NOW, DEFAULT_PACING)).toMatchObject({ reason: 'due' });
   });
 });
 

@@ -36,7 +36,7 @@ function sized(body: ReadableStream | ArrayBuffer, size: number): ReadableStream
   return t.readable;
 }
 
-export async function uploadToYouTube(c: YtCreds, u: YtUpload, fetchFn: typeof fetch = fetch): Promise<{ id: string; url: string }> {
+export async function uploadToYouTube(c: YtCreds, u: YtUpload, fetchFn: typeof fetch = fetch): Promise<{ id: string; url: string; warnings?: string[] }> {
   const tok = await ok(await fetchFn('https://oauth2.googleapis.com/token', {
     method: 'POST',
     headers: { 'content-type': 'application/x-www-form-urlencoded' },
@@ -64,38 +64,49 @@ export async function uploadToYouTube(c: YtCreds, u: YtUpload, fetchFn: typeof f
   } as RequestInit), 'upload');
   const id = ((await sent.json()) as { id: string }).id;
 
+  // The video is on YouTube now: a refused caption or thumbnail (often the quota, spent by the upload) is a warning, so
+  // the post is recorded as posted and never uploaded twice.
+  const warnings: string[] = [];
+  const extra = async (what: string, send: () => Promise<Response>) => {
+    try { await ok(await send(), what); } catch (e) { warnings.push(e instanceof Error ? e.message : String(e)); }
+  };
   if (u.captions) {
     const b = boundary();
-    await ok(await fetchFn(`${API}/captions?part=snippet`, {
+    await extra('captions', () => fetchFn(`${API}/captions?part=snippet`, {
       method: 'POST', headers: { ...auth, 'content-type': `multipart/related; boundary=${b}` },
-      body: multipart(b, [{ type: 'application/json; charset=UTF-8', body: JSON.stringify({ snippet: { videoId: id, language: 'en', name: 'English' } }) }, { type: 'application/octet-stream', body: u.captions }]),
-    }), 'captions');
+      body: multipart(b, [{ type: 'application/json; charset=UTF-8', body: JSON.stringify({ snippet: { videoId: id, language: 'en', name: 'English' } }) }, { type: 'application/octet-stream', body: u.captions! }]),
+    }));
   }
   if (u.thumbnail) {
     const b = boundary();
-    await ok(await fetchFn(`${API}/thumbnails/set?videoId=${id}`, {
+    await extra('thumbnail', () => fetchFn(`${API}/thumbnails/set?videoId=${id}`, {
       method: 'POST', headers: { ...auth, 'content-type': `multipart/related; boundary=${b}` },
-      body: multipart(b, [{ type: 'image/jpeg', body: u.thumbnail }]),
-    }), 'thumbnail');
+      body: multipart(b, [{ type: 'image/jpeg', body: u.thumbnail! }]),
+    }));
   }
-  return { id, url: u.short ? `https://www.youtube.com/shorts/${id}` : `https://www.youtube.com/watch?v=${id}` };
+  const url = u.short ? `https://www.youtube.com/shorts/${id}` : `https://www.youtube.com/watch?v=${id}`;
+  return warnings.length ? { id, url, warnings } : { id, url };
 }
 
 const bytesOf = async (body: ReadableStream | ArrayBuffer) => (body instanceof ArrayBuffer ? body : new Response(body).arrayBuffer());
 
-/**
- * Publishes an article's staged YouTube video: the admin's click approves exactly the staged content and uploads it.
- * The post is recorded either way (posted with its link, or failed with the reason); the catalog reads the posted one.
- */
-export async function publishStaged(o: {
-  store: PostingStore; media: MediaStore; creds: YtCreds; actor: string; slug: string; fetchFn?: typeof fetch;
-}): Promise<{ ok: true; url: string } | { ok: false; error: string }> {
-  const { store, media, slug, actor } = o;
+type Staged = Awaited<ReturnType<PostingStore['readAll']>>['staged'][number];
+interface UploadOptions { store: PostingStore; media: MediaStore; creds: YtCreds; slug: string; fetchFn?: typeof fetch }
+type Result = { ok: true; url: string } | { ok: false; error: string };
+
+/** The staged YouTube post of an article, unless this exact content is already on YouTube. */
+async function stagedFor(store: PostingStore, slug: string): Promise<Staged | string> {
   const st = await store.readAll();
   const staged = st.staged.find((s) => s.slug === slug && s.channel === 'youtube');
-  if (!staged) return { ok: false, error: `No YouTube video is staged for ${slug}` };
-  if (st.posts.some((p) => p.slug === slug && p.channel === 'youtube' && p.status === 'posted')) return { ok: false, error: `${slug} is already on YouTube` };
+  if (!staged) return `No YouTube video is staged for ${slug}`;
+  // A restaged video (new content) may go again; the same content never twice.
+  const posted = st.posts.some((p) => p.slug === slug && p.channel === 'youtube' && p.status === 'posted' && p.content_sha === staged.content_sha);
+  return posted ? `${slug} is already on YouTube` : staged;
+}
 
+/** Checks the staged files against the bucket, then uploads; `ready` runs last (an approval check) before anything goes. */
+async function upload(o: UploadOptions, staged: Staged, actor: string, ready: () => Promise<string | null>): Promise<Result> {
+  const { store, media, slug } = o;
   const refs = staged.post.media;
   const video = refs.find((m) => m.type.startsWith('video'));
   if (!video) return { ok: false, error: `The staged post for ${slug} has no video` };
@@ -104,7 +115,8 @@ export async function publishStaged(o: {
     if (!h) return { ok: false, error: `${m.key} is missing from the bucket; restage it` };
     if (h.sha256 !== m.sha256) return { ok: false, error: `${m.key} changed since it was staged; restage it` };
   }
-  if (!(await store.approve(actor, slug, 'youtube', staged.content_sha))) return { ok: false, error: `${slug} was restaged; reload and check it again` };
+  const refused = await ready();
+  if (refused) return { ok: false, error: refused };
 
   const record = (p: { status: 'posted' | 'failed'; url?: string; external_id?: string; detail?: string }) =>
     store.recordPost(actor, { slug, channel: 'youtube', content_sha: staged.content_sha, ...p });
@@ -120,11 +132,35 @@ export async function publishStaged(o: {
       title: p.title ?? slug, description: p.description, tags: p.tags, short: p.short,
       video: { body: file.body, size: file.size }, captions: await extra('.srt'), thumbnail: await extra('-thumb.jpg'),
     }, o.fetchFn);
-    await record({ status: 'posted', url: r.url, external_id: r.id });
+    await record({ status: 'posted', url: r.url, external_id: r.id, ...(r.warnings ? { detail: r.warnings.join('; ') } : {}) });
     return { ok: true, url: r.url };
   } catch (e) {
     const detail = e instanceof Error ? e.message : String(e);
     await record({ status: 'failed', detail });
     return { ok: false, error: detail };
   }
+}
+
+/**
+ * Publishes an article's staged YouTube video: the admin's click approves exactly the staged content and uploads it.
+ * The post is recorded either way (posted with its link, or failed with the reason); the catalog reads the posted one.
+ */
+export async function publishStaged(o: UploadOptions & { actor: string }): Promise<Result> {
+  const staged = await stagedFor(o.store, o.slug);
+  if (typeof staged === 'string') return { ok: false, error: staged };
+  return upload(o, staged, o.actor, async () =>
+    (await o.store.approve(o.actor, o.slug, 'youtube', staged.content_sha)) ? null : `${o.slug} was restaged; reload and check it again`);
+}
+
+/**
+ * The scheduler's upload: only content the owner already approved goes, and the scheduler approves nothing itself.
+ * Recorded as the scheduler's post.
+ */
+export async function publishScheduled(o: UploadOptions): Promise<Result> {
+  const staged = await stagedFor(o.store, o.slug);
+  if (typeof staged === 'string') return { ok: false, error: staged };
+  const st = await o.store.readAll();
+  const approved = st.approvals.some((a) => a.slug === o.slug && a.channel === 'youtube' && a.content_sha === staged.content_sha && !a.revoked_at);
+  if (!approved) return { ok: false, error: `${o.slug} is not approved for what is staged` };
+  return upload(o, staged, 'scheduler', async () => null);
 }

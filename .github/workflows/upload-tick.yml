@@ -1,0 +1,31 @@
+name: upload-tick
+
+# Scheduled YouTube uploads: every hour, ask the site to upload the next approved, due video if its slot has come
+# (sites/com/src/routes/api/uploads/tick). The site keeps the schedule and the YouTube keys; /admin/uploads sets the
+# gap (4–6 hours by default) and approves the backlog. Nothing uploads while posting is paused in /admin.
+#
+# Setup, once: the repository secret UPLOAD_TICK_SECRET, and the same value as the Pages secret UPLOAD_TICK_SECRET
+# of the sensei-hq.com project (docs/posting.md, "Scheduled uploads").
+
+on:
+  schedule:
+    - cron: '23 * * * *'
+  workflow_dispatch:
+
+concurrency:
+  group: upload-tick
+  cancel-in-progress: false
+
+jobs:
+  tick:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Upload the next video if its slot has come
+        env:
+          SECRET: ${{ secrets.UPLOAD_TICK_SECRET }}
+        run: |
+          if [ -z "$SECRET" ]; then echo "UPLOAD_TICK_SECRET is not set"; exit 1; fi
+          code=$(curl -sS -o out.json -w '%{http_code}' -X POST https://sensei-hq.com/api/uploads/tick -H "authorization: Bearer $SECRET" --max-time 840)
+          cat out.json; echo
+          [ "$code" = "200" ]

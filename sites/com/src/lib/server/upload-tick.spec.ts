@@ -64,4 +64,16 @@ describe('runTick', () => {
     expect(await run(s, yt)).toMatchObject({ paused: true });
     expect(yt.uploads).toEqual([]);
   });
+
+  it('a video refused before upload (its file is gone) counts as a failed attempt, so it cannot block the queue', async () => {
+    const s = await desk();
+    await s.media.put('old/v.mp4', bytes('changed'), { contentType: 'video/mp4', sha256: 'other' });
+    const yt = fakeYouTube();
+    const at = (h: number) => new Date(NOW.getTime() + h * 3600_000);
+    for (const h of [0, 7, 14]) expect(await run(s, yt, at(h)), `${h}`).toMatchObject({ failed: 'old' });
+    expect(await run(s, yt, at(21))).toMatchObject({ uploaded: 'mid' });
+    const fails = (await s.readAll()).posts.filter((p) => p.slug === 'old');
+    expect(fails.map((p) => [p.status, p.detail])).toEqual(Array(3).fill(['failed', 'old/v.mp4 changed since it was staged; restage it']));
+  });
 });
+

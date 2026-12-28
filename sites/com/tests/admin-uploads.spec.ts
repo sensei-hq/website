@@ -16,10 +16,13 @@ test.describe('Scheduled uploads', () => {
     sql("DELETE FROM approvals WHERE content_sha = 'e2e-up'");
     sql(`INSERT OR REPLACE INTO staged (slug, channel, post, content_sha, staged_by, staged_at) VALUES ('schema-as-code', 'youtube', '${POST}', 'e2e-up', 'e2e', '2026-11-29T00:00:00Z')`);
     sql("INSERT OR REPLACE INTO settings (key, value) VALUES ('upload_gap_min_hours', '4'), ('upload_gap_max_hours', '6')");
+    // The schedule is empty while posting is paused (the desk starts paused).
+    sql("INSERT OR REPLACE INTO settings (key, value) VALUES ('paused', '0')");
   });
   test.afterAll(() => {
     sql("DELETE FROM approvals WHERE content_sha = 'e2e-up'");
     sql("DELETE FROM staged WHERE content_sha = 'e2e-up'");
+    sql("INSERT OR REPLACE INTO settings (key, value) VALUES ('paused', '1')");
   });
 
   test('the posting desk links the upload schedule', async ({ page }) => {
@@ -44,10 +47,11 @@ test.describe('Scheduled uploads', () => {
   test('a staged video awaiting approval is listed; approving the backlog puts it on the schedule', async ({ page }) => {
     await page.goto('/admin/uploads');
     await page.waitForLoadState('networkidle');
-    await expect(page.locator('section.awaiting li', { hasText: 'schema-as-code' })).toBeVisible();
+    const row = (section: string) => page.locator(`section.${section} li`).filter({ has: page.locator('a[href="/admin/catalog/schema-as-code"]') });
+    await expect(row('awaiting')).toBeVisible();
     await page.getByRole('button', { name: /Approve all \d+ for YouTube/ }).click();
     await expect(page.locator('.okmsg')).toContainText('Approved');
-    await expect(page.locator('section.plan li', { hasText: 'schema-as-code' })).toBeVisible();
-    await expect(page.locator('section.awaiting li', { hasText: 'schema-as-code' })).toHaveCount(0);
+    await expect(row('plan')).toBeVisible();
+    await expect(row('awaiting')).toHaveCount(0);
   });
 });
