@@ -15,6 +15,7 @@ function fakeYouTube(o: { fail?: string } = {}) {
     if (url.startsWith('https://oauth2.googleapis.com/token')) return Response.json({ access_token: 'atok' });
     if (url.includes('/upload/youtube/v3/videos?uploadType=resumable')) {
       if (o.fail === 'init') return Response.json({ error: { message: 'quota exceeded' } }, { status: 403 });
+      if (o.fail === 'quota') return Response.json({ error: { message: 'The request cannot be completed because you have exceeded your quota.', errors: [{ reason: 'quotaExceeded' }] } }, { status: 403 });
       return new Response(null, { headers: { location: 'https://upload.example/session-1' } });
     }
     if (url === 'https://upload.example/session-1') return Response.json({ id: 'NEWID' });
@@ -57,6 +58,11 @@ describe('uploadToYouTube', () => {
     // Retrying a "failed" post would upload the same video twice; captions cost quota the video already spent.
     const r = await uploadToYouTube(creds, { title: 'T', video: { body: bytes('MP4'), size: 3 }, captions: bytes('1'), thumbnail: bytes('JPG') }, fakeYouTube({ fail: 'captions' }).fetchFn);
     expect(r).toEqual({ id: 'NEWID', url: 'https://www.youtube.com/watch?v=NEWID', warnings: ['YouTube captions: quota exceeded'] });
+  });
+
+  it("names YouTube's reason code with its message, so a quota refusal can be told apart", async () => {
+    await expect(uploadToYouTube(creds, { title: 'T', video: { body: bytes('x'), size: 1 } }, fakeYouTube({ fail: 'quota' }).fetchFn))
+      .rejects.toThrow('YouTube upload: The request cannot be completed because you have exceeded your quota. (quotaExceeded)');
   });
 
   it('says what YouTube refused', async () => {
