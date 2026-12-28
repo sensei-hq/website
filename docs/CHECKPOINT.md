@@ -1,25 +1,24 @@
-# Checkpoint — video pipeline onto emaki-cli (2026-11-30)
+# Checkpoint — film consistency fixes (2026-12-28, branch fix/film-consistency)
 
-**Slice:** done. The film pipeline and narration run on emaki-cli 0.13.0; the Python film tools are retired.
+**Slice:** fix what the 2026-12-28 film review found on screen (arrows, alignment, gaps, clipping, order).
 
 ## Done
-- emaki 0.11.0–0.13.0 published. Website #33 (pipeline on emaki) and #34 (narration via
-  `bun run voice:sync` = `emaki voice-web --published`; sync_voice.py removed) merged into develop.
-- Real narration sync: 17 films in sensei-hq-media; manifest includes short-roles-in-one-place.
-- Cleanup: films/tools/retired deleted; takes.pre-emaki backups deleted after a byte-for-byte match with
-  production/ (takes folders are symlinks to production/<film>/en/takes); merged branches pruned.
+- `/admin/films`: the review (132 issues, 45 designed films, 14 awaiting design), preview / open in show (00dd9ca).
+- Red tests: `sites/com/tests/film-frames.spec.ts` (no picture cut by the frame edge, 16 films fail) and the
+  timing rule in `films.spec.ts` (6513ab5); admin page tests (b7dc7e3, green).
+- Timing drift fixed: roles-in-one-place, scenes-as-data run each scene its animated length (405082a).
 
 ## Remaining
-1. films/tools still holds campaign.py, carousel.py, gen_takes.py, uploader.py (the dev voice route runs
-   gen_takes.py); launchd plist points at a missing post.py and is not loaded.
-2. emaki follow-up (optional): name the missing libass (ffmpeg-full) when --captions cannot burn.
-3. develop → main release not requested yet.
+1. Portrait crops / edge clipping in 16 films until film-frames.spec.ts is green.
+2. Non-clip issues (wires, alignment, order) per `sites/com/src/lib/film-review.json`; mark each `fixed`.
+3. Re-render published videos whose films changed; then the 14 pending Shorts (12 already live by date).
 
 ## Next command
-`bun run voice:sync` after each publish date (narrates newly published films).
+`cd sites/com && PORT=5173 bunx playwright test tests/film-frames.spec.ts`
 
 ## Open questions
-- Short end cards show `sensei-hq.com/articles/<slug>` on screen for library articles (301s to .org; works).
+- Re-render and re-post already-published videos after the fixes, or fix forward only?
 
 ## Known broken
-- None. The 16 staged videos await owner review at /admin/catalog/<slug>.
+- 12 live articles (Dec 17–28) show placeholder figures; their film card cannot load (logo 'brand').
+- Paused: site-split Phase C (sites/org home live, 3c1c0e1; next C2 /projects/<lib> pages).
