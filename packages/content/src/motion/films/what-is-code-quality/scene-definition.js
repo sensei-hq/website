@@ -2,10 +2,10 @@
 const { seg, eo, eio, eob, lerp, clamp01 } = kit;
 kit.scene('definition', {
   init(kit) {
-    kit.css('.definition-steps { position:absolute; left:930px; top:820px; display:flex; gap:16px }' +
+    kit.css('.definition-steps { position:absolute; left:1356px; top:820px; transform:translateX(-50%); display:flex; gap:16px; white-space:nowrap }' +
       '.definition-steps span { padding:10px 22px; border-radius:999px; font-size:28px; font-weight:600; background:var(--tile); border:2px solid var(--hair); color:var(--mute) }' +
       '.definition-steps span.on { background:var(--main); border-color:var(--main); color:var(--ground) }' +
-      '.definition-ok { left:1350px; top:740px }');
+      '.definition-ok { left:1356px; top:740px }');
     // A codebase as twelve file tiles. One is found, changed once, and every tile's checks come back green.
     const X = (c) => 940 + c * 214, Y = (r) => 190 + r * 178, cells = [];
     for (let r = 0; r < 3; r++) for (let c = 0; c < 4; c++) cells.push([X(c), Y(r)]);

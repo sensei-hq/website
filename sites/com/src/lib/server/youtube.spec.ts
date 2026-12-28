@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { memoryStore } from '@senseihq/emaki-posting';
-import { uploadToYouTube, publishStaged, type YtCreds } from './youtube';
+import { uploadToYouTube, publishStaged, publishScheduled, type YtCreds } from './youtube';
 
 // Publishing from the site's worker: the staged video goes from the private bucket straight to YouTube.
 const creds: YtCreds = { clientId: 'cid', clientSecret: 'csecret', refreshToken: 'rtok' };
@@ -18,6 +18,7 @@ function fakeYouTube(o: { fail?: string } = {}) {
       return new Response(null, { headers: { location: 'https://upload.example/session-1' } });
     }
     if (url === 'https://upload.example/session-1') return Response.json({ id: 'NEWID' });
+    if (o.fail === 'captions' && url.includes('/captions')) return Response.json({ error: { message: 'quota exceeded' } }, { status: 403 });
     if (url.includes('/captions') || url.includes('/thumbnails/set')) return Response.json({});
     return new Response('unexpected', { status: 500 });
   }) as typeof fetch;
@@ -50,6 +51,12 @@ describe('uploadToYouTube', () => {
     expect(yt.calls.map((c) => new URL(c.url).pathname)).toEqual([
       '/token', '/upload/youtube/v3/videos', '/session-1', '/upload/youtube/v3/captions', '/upload/youtube/v3/thumbnails/set',
     ]);
+  });
+
+  it('a video that uploaded stays uploaded when its captions or thumbnail are refused: a warning, not a failure', async () => {
+    // Retrying a "failed" post would upload the same video twice; captions cost quota the video already spent.
+    const r = await uploadToYouTube(creds, { title: 'T', video: { body: bytes('MP4'), size: 3 }, captions: bytes('1'), thumbnail: bytes('JPG') }, fakeYouTube({ fail: 'captions' }).fetchFn);
+    expect(r).toEqual({ id: 'NEWID', url: 'https://www.youtube.com/watch?v=NEWID', warnings: ['YouTube captions: quota exceeded'] });
   });
 
   it('says what YouTube refused', async () => {
@@ -101,5 +108,52 @@ describe('publishStaged', () => {
     expect(r.ok).toBe(false);
     const st = await s.readAll();
     expect(st.posts.map((p) => [p.status, p.detail])).toEqual([['failed', expect.stringMatching(/quota exceeded/)]]);
+  });
+
+  it('records a post whose captions were refused as posted, with the warning, so it is not uploaded again', async () => {
+    const s = await desk();
+    const r = await publishStaged({ store: s, media: s.media, creds, actor: 'j', slug: 'ready', fetchFn: fakeYouTube({ fail: 'captions' }).fetchFn });
+    expect(r).toEqual({ ok: true, url: 'https://www.youtube.com/shorts/NEWID' });
+    const st = await s.readAll();
+    expect(st.posts.map((p) => [p.status, p.detail])).toEqual([['posted', 'YouTube captions: quota exceeded']]);
+  });
+
+  it('uploads a restaged video again: the new content is not what is on YouTube', async () => {
+    const s = await desk();
+    await publishStaged({ store: s, media: s.media, creds, actor: 'j', slug: 'ready', fetchFn: fakeYouTube().fetchFn });
+    await s.media.put('ready/short.mp4', bytes('MP4 v2'), { contentType: 'video/mp4', sha256: 'v2' });
+    await s.stage('mac', 'ready', 'youtube', { title: 'Ready', short: true, media: [{ key: 'ready/short.mp4', sha256: 'v2', type: 'video/mp4' }] });
+    const r = await publishStaged({ store: s, media: s.media, creds, actor: 'j', slug: 'ready', fetchFn: fakeYouTube().fetchFn });
+    expect(r).toEqual({ ok: true, url: 'https://www.youtube.com/shorts/NEWID' });
+    expect((await s.readAll()).posts.filter((p) => p.status === 'posted')).toHaveLength(2);
+  });
+});
+
+describe('publishScheduled', () => {
+  async function desk() {
+    const s = memoryStore();
+    await s.media.put('ready/short.mp4', bytes('MP4'), { contentType: 'video/mp4', sha256: 'v1' });
+    const sha = await s.stage('mac', 'ready', 'youtube', { title: 'Ready', short: true, media: [{ key: 'ready/short.mp4', sha256: 'v1', type: 'video/mp4' }] });
+    return { s, sha };
+  }
+
+  it('uploads only what the owner approved, and records the post as the scheduler without approving anything', async () => {
+    const { s, sha } = await desk();
+    await s.approve('jerry@example.com', 'ready', 'youtube', sha);
+    const r = await publishScheduled({ store: s, media: s.media, creds, slug: 'ready', fetchFn: fakeYouTube().fetchFn });
+    expect(r).toEqual({ ok: true, url: 'https://www.youtube.com/shorts/NEWID' });
+    const st = await s.readAll();
+    expect(st.approvals.map((a) => a.approved_by)).toEqual(['jerry@example.com']);
+    expect(st.posts.map((p) => [p.slug, p.status])).toEqual([['ready', 'posted']]);
+    expect((await s.recentAudit(1))[0]).toMatchObject({ actor: 'scheduler' });
+  });
+
+  it('refuses, and uploads nothing, when the staged content is not approved', async () => {
+    const { s } = await desk();
+    const yt = fakeYouTube();
+    const r = await publishScheduled({ store: s, media: s.media, creds, slug: 'ready', fetchFn: yt.fetchFn });
+    expect(r).toEqual({ ok: false, error: 'ready is not approved for what is staged' });
+    expect(yt.calls).toEqual([]);
+    expect((await s.readAll()).posts).toEqual([]);
   });
 });

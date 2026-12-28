@@ -23,7 +23,7 @@
 		"voice:sync": "emaki voice-web --published"
 	},
 	"devDependencies": {
-		"@senseihq/emaki-cli": "0.13.1",
+		"@senseihq/emaki-cli": "0.14.0",
 		"playwright": "1.65.0"
 	}
 }

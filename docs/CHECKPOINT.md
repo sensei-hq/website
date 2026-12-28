@@ -1,25 +1,26 @@
-# Checkpoint — video pipeline onto emaki-cli (2026-11-30)
+# Checkpoint — film consistency fixes (2026-12-28, branch fix/film-consistency)
 
-**Slice:** done. The film pipeline and narration run on emaki-cli 0.13.0; the Python film tools are retired.
+**Slice:** fix what the 2026-12-28 film review found on screen. Fixes done; release steps remain.
 
 ## Done
-- emaki 0.11.0–0.13.0 published. Website #33 (pipeline on emaki) and #34 (narration via
-  `bun run voice:sync` = `emaki voice-web --published`; sync_voice.py removed) merged into develop.
-- Real narration sync: 17 films in sensei-hq-media; manifest includes short-roles-in-one-place.
-- Cleanup: films/tools/retired deleted; takes.pre-emaki backups deleted after a byte-for-byte match with
-  production/ (takes folders are symlinks to production/<film>/en/takes); merged branches pruned.
+- `/admin/films`: the review page (issues, preview / open in show, filters, 14 awaiting design).
+- 132 of 133 issues fixed, 1 won't fix (mitigate-ai-quality-risks#3: a 2 px browser-rendering offset).
+- Tests: film-frames.spec.ts (all 45 designed films whole at the edges), timing rule, a spec per film
+  (sites/com/tests/film-<film>.spec.ts, packages/content/src/motion/review/). Unit, check, full e2e green.
 
 ## Remaining
-1. films/tools still holds campaign.py, carousel.py, gen_takes.py, uploader.py (the dev voice route runs
-   gen_takes.py); launchd plist points at a missing post.py and is not loaded.
-2. emaki follow-up (optional): name the missing libass (ffmpeg-full) when --captions cannot burn.
-3. develop → main release not requested yet.
+1. Push the branch and open a PR to develop (not pushed yet).
+2. Re-render the changed films (`emaki render`) and decide whether to re-upload already-posted videos.
+3. The 14 placeholder Shorts (12 live by date, tomorrow's too): design them, then drop them from
+   PENDING in film-frames.spec.ts.
 
 ## Next command
-`bun run voice:sync` after each publish date (narrates newly published films).
+`git push -u origin fix/film-consistency` then open the PR.
 
 ## Open questions
-- Short end cards show `sensei-hq.com/articles/<slug>` on screen for library articles (301s to .org; works).
+- Re-post already-published videos after re-render, or fix forward only?
+- Move the Dec 29/30 placeholder Shorts' publish dates until they are designed?
 
 ## Known broken
-- None. The 16 staged videos await owner review at /admin/catalog/<slug>.
+- 12 live articles (Dec 17–28) show placeholder figures; their film card cannot load (logo 'brand').
+- Paused: site-split Phase C (sites/org home live, 3c1c0e1; next C2 /projects/<lib> pages).

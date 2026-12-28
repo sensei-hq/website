@@ -73,13 +73,27 @@ W.portrait = function (kit, spec) {
   [...ground.children].forEach((el) => { if (!lifted.includes(el)) inner.appendChild(el); });
   const [fy, fh] = spec.frame;
   const [cx, cy, cw, ch] = spec.crop;
-  const s = Math.min(PW / cw, fh / ch);
+  // A side gutter, so what stands at the crop edge never lands on the frame edge (film review 2026-12-28).
+  const G = 48;
+  const s = Math.min((PW - 2 * G) / cw, fh / ch);
   const frame = document.createElement('div');
   frame.className = 'pt-frame';
   frame.style.cssText = 'position:absolute;left:0;top:' + fy + 'px;width:' + PW + 'px;height:' + fh + 'px;overflow:hidden';
   inner.style.cssText = 'position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;transform:translate(' +
     ((PW - cw * s) / 2 - cx * s).toFixed(1) + 'px,' + ((fh - ch * s) / 2 - cy * s).toFixed(1) + 'px) scale(' + s.toFixed(4) + ')';
   frame.appendChild(inner);
+  // The board (dot grid and vignette) covers the whole portrait frame, not just the band: cropped into the band its
+  // vignette ended in hard grey edges (film review 2026-12-28). The dots keep the band's scale and phase.
+  const board = inner.querySelector('.board'), pat = inner.querySelector('pattern');
+  if (board && pat) {
+    board.style.display = 'none';
+    const id = pat.id + '-pt', d = 48 * s, ox = (PW - cw * s) / 2 - cx * s, oy = fy + (fh - ch * s) / 2 - cy * s;
+    ground.prepend(kit.h('<svg class="pt-board" style="position:absolute;left:0;top:0;width:100%;height:100%"><defs>' +
+      '<pattern id="' + id + '" width="' + d.toFixed(2) + '" height="' + d.toFixed(2) + '" x="' + ox.toFixed(1) + '" y="' + oy.toFixed(1) + '" patternUnits="userSpaceOnUse">' +
+      '<circle cx="' + (d / 2).toFixed(2) + '" cy="' + (d / 2).toFixed(2) + '" r="' + (2.6 * s).toFixed(2) + '" style="fill:var(--dot)"/></pattern>' +
+      '<radialGradient id="' + id + '-v"><stop offset="0.55" style="stop-color:var(--board);stop-opacity:0"/><stop offset="1" style="stop-color:var(--second);stop-opacity:0.10"/></radialGradient></defs>' +
+      '<rect width="100%" height="100%" fill="url(#' + id + ')"/><rect width="100%" height="100%" fill="url(#' + id + '-v)"/></svg>'));
+  }
   ground.appendChild(frame);
   lifted.forEach((el) => ground.appendChild(el));
   if (spec.css) kit.css(spec.css);

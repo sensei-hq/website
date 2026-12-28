@@ -171,6 +171,29 @@ A link written in index.json (`social.youtube`) still wins.
 3. At 06:41 Chicago on the article's date the job posts them and records the links; the commit triggers a rebuild, so
    the article embeds the video and links the posts.
 
+## Scheduled uploads (/admin/uploads)
+
+A backlog of videos goes to YouTube one at a time, a few hours apart, so a catch-up never runs into YouTube's daily
+upload quota (each upload spends most of a day's default quota). `/admin/uploads` shows:
+
+- **the gap**: each video waits between *at least* and *at most* hours (default 4–6, stable per video) after the last
+  upload attempt, posted or failed;
+- **awaiting approval**: staged YouTube videos of live articles not yet approved for exactly what is staged, with
+  **Approve all** (review any of them first at `/admin/catalog/<slug>`);
+- **the schedule**: the approved backlog in order, oldest article first, with the expected time of each;
+- **last uploads** with their outcome, and any video set aside after 3 failed attempts (restage it).
+
+Every hour `.github/workflows/upload-tick.yml` calls `POST /api/uploads/tick`, which uploads the next video when its
+slot has come, from the site's worker (the same upload as Publish in the catalog). The tick uploads only what you
+approved, in the schedule's order, and nothing while posting is paused. If a video uploads but its captions or
+thumbnail are refused (often the quota), it is recorded as posted with a warning and never uploaded twice. A restaged
+video (new content) goes again once approved; the same content never does.
+
+Setup, once: generate a secret (`openssl rand -hex 32`) and set it as the repository secret `UPLOAD_TICK_SECRET`
+(`gh secret set UPLOAD_TICK_SECRET`) and as the Pages secret of the same name on the sensei-hq.com project
+(`bunx wrangler pages secret put UPLOAD_TICK_SECRET --project-name website`). The site's YouTube keys
+(`YT_CLIENT_ID`, `YT_CLIENT_SECRET`, `YT_REFRESH_TOKEN`) are the ones the catalog's Publish already uses.
+
 ## Making a piece on the Mac (emaki-cli)
 
 The pipeline is `@senseihq/emaki-cli`; `emaki.config.json` at the repo root says where this site keeps its films,

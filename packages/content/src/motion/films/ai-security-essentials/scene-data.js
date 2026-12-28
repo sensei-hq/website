@@ -27,7 +27,7 @@ kit.scene('data', {
     const q = (s) => kit.stage.querySelector(s), all = (s) => [...kit.stage.querySelectorAll(s)];
     Object.assign(this, { K: kit, cam: q('.data-cam'), head: q('.data-head'), checks: q('.data-checks'), prompt: q('.data-prompt'), chips: all('.data-chip'), reds: all('.data-redact'), scan: q('.data-scan'),
       w1: q('.data-w1'), w2: q('.data-w2'), out: q('.data-out'), g: q('.data-g'), t0: q('.data-t0'), t1: q('.data-t1'), t2: q('.data-t2'), t3: q('.data-t3') });
-    W.portrait(kit, {"hoist": [".data-head", ".data-checks"], "frame": [620, 600], "crop": [90, 460, 1040, 470], "css": ".data-head{left:70px!important;right:auto!important;top:140px!important;bottom:auto!important;width:940px!important;max-width:none!important;}.data-checks{left:70px!important;right:auto!important;top:1260px!important;bottom:auto!important;width:940px!important;max-width:none!important} .chk{font-size:36px!important;padding:18px 24px!important}"});
+    W.portrait(kit, {"hoist": [".data-head", ".data-checks"], "frame": [620, 600], "crop": [80, 460, 1120, 470], "css": ".data-head{left:70px!important;right:auto!important;top:140px!important;bottom:auto!important;width:940px!important;max-width:none!important;}.data-checks{left:70px!important;right:auto!important;top:1260px!important;bottom:auto!important;width:940px!important;max-width:none!important} .chk{font-size:36px!important;padding:18px 24px!important}"});
   },
   render(t) {
     const { AI, S, G } = this;

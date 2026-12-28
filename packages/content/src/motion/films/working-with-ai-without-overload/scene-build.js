@@ -17,14 +17,14 @@ kit.scene('build', {
     kit.stage.append(kit.h('<div class="ground"><div class="cam build-cam"><svg class="art" viewBox="0 0 1920 1080">' + W.board('build-bg') +
       '<circle class="build-glow" cx="' + C[0] + '" cy="' + C[1] + '" r="' + W.cyc.r + '" style="fill:none;stroke:var(--jade);stroke-width:16"/>' +
       W.cyc.arcs('build-arc') + W.cyc.stations('build-st') + ticks + '</svg>' + W.cyc.tags('build-tag') +
-      '<div class="build-mid" style="position:absolute;left:' + C[0] + 'px;top:' + C[1] + 'px;transform:translate(-50%,-50%);text-align:center;font-family:var(--display, serif);font-size:44px;line-height:1.15;width:340px">Verified at every step</div></div>' + panels +
+      '<div class="build-mid" style="position:absolute;left:' + C[0] + 'px;top:' + C[1] + 'px;transform:translate(-50%,-50%);text-align:center;font-family:var(--display, serif);font-size:44px;line-height:1.15;width:260px">Verified at every step</div></div>' + panels +
       W.head('build-head', 'The cycle I follow', 'Then build in steps you can check.', '', 'left:110px;top:80px;width:840px') + '</div>'));
     const q = (s) => kit.stage.querySelector(s), all = (s) => [...kit.stage.querySelectorAll(s)];
     Object.assign(this, { K: kit, cam: q('.build-cam'), head: q('.build-head'), arcs: all('.build-arc'), sts: all('.build-st'), bands: all('.build-st-n-band'), tags: all('.build-tag'), ticks: all('.build-tick'),
       panels: all('.build-panel'), mk: all('.build-mk'), phs: all('.build-ph'), glow: q('.build-glow'), mid: q('.build-mid') });
     // Timed to the voiceover: design, then the plan, then results, each as the take starts it.
     this.on = [-3, -2, -1, 1.0, 12.2, 15.4];
-    W.portrait(kit, {"hoist": [".build-head", ".build-panel"], "frame": [980, 920], "crop": [860, 150, 980, 920], "css": ".build-head{left:70px!important;right:auto!important;top:140px!important;bottom:auto!important;width:940px!important;max-width:none!important;}.build-panel{left:70px!important;right:auto!important;top:420px!important;bottom:auto!important;width:864px!important;max-width:none!important}"});
+    W.portrait(kit, {"hoist": [".build-head", ".build-panel"], "frame": [980, 920], "crop": [860, 110, 980, 940], "css": ".build-head{left:70px!important;right:auto!important;top:140px!important;bottom:auto!important;width:940px!important;max-width:none!important;}.build-panel{left:70px!important;right:auto!important;top:420px!important;bottom:auto!important;width:864px!important;max-width:none!important}"});
   },
   render(t) {
     W.push(this.cam, t, 18, 1.03, 1.06, this.K);
@@ -37,7 +37,10 @@ kit.scene('build', {
       W.cycState(this.sts[i], this.bands[i], this.tags[i], this.ticks[i], i, 1, now, done, this.K);
       const a = this.arcs[i];
       const end = nx !== undefined ? nx : 17.2;
-      a.style.strokeDashoffset = (1 - eio(seg(t, end - 0.6, end))).toFixed(3);
+      const drawn = eio(seg(t, end - 0.6, end));
+      a.style.strokeDashoffset = (1 - drawn).toFixed(3);
+      // Undrawn, its round cap would still leave a dot beside the tile.
+      a.style.opacity = drawn > 0.001 ? 1 : 0;
       a.style.stroke = full > 0.5 ? 'var(--jade)' : 'var(--main)';
     }
     // The loop closes: the whole ring settles in jade, verified all the way round.

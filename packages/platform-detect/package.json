@@ -1,0 +1,20 @@
+{
+	"name": "@site/platform-detect",
+	"private": true,
+	"license": "UNLICENSED",
+	"version": "0.0.0",
+	"type": "module",
+	"description": "Zero-dependency platform detection for sensei-hq sites: UA-CH primary, UA-string fallback, resolved to a download asset kind (#45).",
+	"exports": {
+		".": "./src/index.ts"
+	},
+	"scripts": {
+		"check": "tsc --noEmit -p tsconfig.json",
+		"test:unit": "vitest run"
+	},
+	"devDependencies": {
+		"@types/node": "^25.9.9",
+		"typescript": "^6.0.3",
+		"vitest": "^4.1.12"
+	}
+}

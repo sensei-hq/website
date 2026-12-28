@@ -16,7 +16,14 @@
 
     <h2>License</h2>
     <p>
-      Sensei is proprietary software © Sensei HQ.
+      Sensei's source is public on GitHub. The desktop app, daemon API, CLI and MCP
+      server (<a href="https://github.com/sensei-hq/sensei">sensei-hq/sensei</a>) are
+      MIT-licensed. The engine they run on
+      (<a href="https://github.com/sensei-hq/sensei-core">sensei-hq/sensei-core</a>) is
+      source-available under the Functional Source License, FSL-1.1-ALv2: use it freely
+      for anything except a competing commercial product, and each version becomes
+      Apache-2.0 two years after its release. The Dōjō team service is proprietary.
+      © Sensei HQ.
     </p>
 
     <h2>Use at your own risk</h2>
@@ -59,7 +66,7 @@
     <h2>Contact</h2>
     <p>
       Questions about these terms can be directed to the project maintainers via
-      <a href="https://github.com/sensei-hq/sensei-releases/issues">GitHub Issues</a>.
+      <a href="https://github.com/sensei-hq/sensei/issues">GitHub Issues</a>.
     </p>
   </div>
 </PageShell>
