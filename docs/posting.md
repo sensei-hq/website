@@ -1,8 +1,9 @@
 # Posting: the admin, approvals and automatic posting
 
 `/admin` shows the posting timeline, previews the next piece (the article exactly as it will publish, the video, and
-the text for each channel) and holds your approval per channel. A GitHub Actions job posts approved pieces to YouTube,
-Instagram and X every morning. Nothing is posted unless all of these hold:
+the text for each channel) and holds your approval per channel. A GitHub Actions job posts approved pieces to Instagram
+and X every morning; YouTube goes out from the scheduled uploads (below), a few hours apart within the daily quota, and
+the morning job posts it only when run with *only* = `youtube`. Nothing is posted unless all of these hold:
 
 1. you approved that channel for **exactly** the content staged (video and text, by sha256 fingerprint; restaging
    anything voids the approval);

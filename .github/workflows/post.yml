@@ -1,6 +1,7 @@
 name: post
 
-# Posts what Jerry approved in https://sensei-hq.com/admin (YouTube, Instagram, X). Nothing goes out unless it is
+# Posts what Jerry approved in https://sensei-hq.com/admin (Instagram, X; YouTube only when *only* names it, since the
+# site's scheduled uploads, /admin/uploads, pace YouTube within its daily quota). Nothing goes out unless it is
 # approved for exactly the content staged, its article's date has come, and posting is not paused in /admin.
 # POST_MODE (a repository variable) must be "live" to post for real; anything else is a dry run, which reports what it
 # would post to /admin. Setup and secrets: docs/posting.md.

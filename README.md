@@ -44,8 +44,8 @@ bun run test:scripts # posting scripts (python)
   If `packages/content/src/motion/films/<slug>/` exists, the article plays that film (the slideshow, then YouTube once `social.youtube`
   is set), and each section whose id is a scene id shows that scene. An article is published at the first build on or
   after its `publish_date` in
-  America/Chicago, and `.github/workflows/daily-publish.yml` rebuilds every morning (needs the
-  `CLOUDFLARE_DEPLOY_HOOK` secret). `SHOW_DRAFTS=1 bun run dev` shows scheduled articles too.
+  America/Chicago, and `.github/workflows/daily-publish.yml` rebuilds both sites every morning (the
+  `CLOUDFLARE_DEPLOY_HOOK` and `CLOUDFLARE_DEPLOY_HOOK_ORG` secrets). `SHOW_DRAFTS=1 bun run dev` shows scheduled articles too.
   Product and tag pages, `sitemap.xml`, `articles/rss.xml` and `articles/feed.json` are generated from the same
   data. Production plans and scripts: `films/` (gitignored).
 

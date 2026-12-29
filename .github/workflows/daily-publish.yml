@@ -1,10 +1,11 @@
 name: daily-publish
 
-# The site is prerendered, so a scheduled article goes live at the first build on or after its date
-# (America/Chicago; see published() in packages/content/src/articles-data.ts). This rebuilds every morning.
+# The sites are prerendered, so a scheduled article goes live at the first build on or after its date
+# (America/Chicago; see published() in packages/content/src/articles-data.ts). This rebuilds both every morning.
 #
-# Setup, once: in Cloudflare, create a deploy hook for this site's production branch (Pages: Settings →
-# Builds & deployments → Deploy hooks), then add its URL as the repository secret CLOUDFLARE_DEPLOY_HOOK.
+# Each Pages project (website → sensei-hq.com, sensei-hq-org → sensei-hq.org) has a deploy hook for main (Pages:
+# Settings → Builds & deployments → Deploy hooks); their URLs are the repository secrets CLOUDFLARE_DEPLOY_HOOK and
+# CLOUDFLARE_DEPLOY_HOOK_ORG.
 
 on:
   schedule:
@@ -15,9 +16,15 @@ jobs:
   rebuild:
     runs-on: ubuntu-24.04
     steps:
-      - name: Trigger the Cloudflare build
+      - name: Trigger the Cloudflare builds
         env:
-          HOOK: ${{ secrets.CLOUDFLARE_DEPLOY_HOOK }}
+          COM: ${{ secrets.CLOUDFLARE_DEPLOY_HOOK }}
+          ORG: ${{ secrets.CLOUDFLARE_DEPLOY_HOOK_ORG }}
         run: |
-          if [ -z "$HOOK" ]; then echo "CLOUDFLARE_DEPLOY_HOOK is not set"; exit 1; fi
-          curl -fsS -X POST "$HOOK"
+          failed=0
+          for site in COM ORG; do
+            hook="${!site}"
+            if [ -z "$hook" ]; then echo "::error::the deploy hook for $site is not set"; failed=1; continue; fi
+            curl -fsS -X POST "$hook" > /dev/null && echo "$site: build started" || { echo "::error::$site: the deploy hook failed"; failed=1; }
+          done
+          exit $failed
