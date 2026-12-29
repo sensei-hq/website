@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { ApprovalRow, DeskState, PostRow, StagedRow } from '@senseihq/emaki-posting';
-import { DEFAULT_PACING, gapHours, nextUpload, readyToUpload, uploadPlan } from './upload-schedule';
+import { DEFAULT_PACING, gapHours, isQuotaFailure, nextPacificMidnight, nextUpload, readyToUpload, uploadPlan } from './upload-schedule';
 
 // Scheduled uploads: one approved, due YouTube video at a time, spaced so a backlog never trips YouTube's daily quota.
 const staged = (slug: string, sha = `${slug}-v1`): StagedRow =>
@@ -92,6 +92,51 @@ describe('nextUpload', () => {
     }
     const earlier = new Date(NOW.getTime() - (gap + 0.01) * 3600_000).toISOString();
     expect(nextUpload({ ...ready, posts: [post('other', earlier, 'posted', 'x')] }, ARTICLES, TODAY, NOW, DEFAULT_PACING)).toMatchObject({ reason: 'due', item: { slug: 'old' } });
+  });
+});
+
+describe("YouTube's daily quota", () => {
+  // The quota resets at midnight Pacific. A quota refusal is no fault of the video: it does not count as a strike, and
+  // nothing is tried again until the quota is back.
+  const QUOTA = 'YouTube upload: The request cannot be completed because you have exceeded your quota. (quotaExceeded)';
+  const quotaFail = (slug: string, at: string) => ({ ...post(slug, at, 'failed'), detail: QUOTA }) as PostRow;
+
+  it('tells a quota refusal from other failures', () => {
+    expect(isQuotaFailure(QUOTA)).toBe(true);
+    expect(isQuotaFailure('YouTube upload: The user has exceeded the number of videos they may upload. (uploadLimitExceeded)')).toBe(true);
+    expect(isQuotaFailure('YouTube upload: Media type not supported (invalidVideoFile)')).toBe(false);
+    expect(isQuotaFailure(null)).toBe(false);
+  });
+
+  it('knows the next midnight Pacific, standard and daylight time', () => {
+    expect(new Date(nextPacificMidnight(Date.parse('2026-12-28T16:00:00Z'))).toISOString()).toBe('2026-12-29T08:00:00.000Z');
+    expect(new Date(nextPacificMidnight(Date.parse('2026-12-29T07:59:00Z'))).toISOString()).toBe('2026-12-29T08:00:00.000Z');
+    expect(new Date(nextPacificMidnight(Date.parse('2026-12-29T08:00:00Z'))).toISOString()).toBe('2026-12-30T08:00:00.000Z');
+    expect(new Date(nextPacificMidnight(Date.parse('2027-07-01T12:00:00Z'))).toISOString()).toBe('2027-07-02T07:00:00.000Z');
+  });
+
+  it('quota refusals are not strikes: a video refused three times for quota stays in the queue', () => {
+    const st = state({ staged: [staged('old')], approvals: [approved('old')], posts: ['20', '21', '22'].map((d) => quotaFail('old', `2026-12-${d}T00:00:00Z`)) });
+    expect(readyToUpload(st, ARTICLES, TODAY).map((s) => s.slug)).toEqual(['old']);
+  });
+
+  it('after a quota refusal, waits until just after the quota resets (or one gap, if that is later)', () => {
+    const st = state({ staged: [staged('old')], approvals: [approved('old')], posts: [quotaFail('old', '2026-12-28T15:00:00Z')] });
+    // Refused at 07:00 Pacific: the gap would allow 11:00–13:00 Pacific, but the quota is back only at midnight.
+    const r = nextUpload(st, ARTICLES, TODAY, new Date('2026-12-28T22:00:00Z'), DEFAULT_PACING);
+    expect(r).toMatchObject({ reason: 'waiting', at: '2026-12-29T08:05:00.000Z' });
+    expect(nextUpload(st, ARTICLES, TODAY, new Date('2026-12-29T08:06:00Z'), DEFAULT_PACING)).toMatchObject({ reason: 'due', item: { slug: 'old' } });
+    // Refused at 23:00 Pacific: the reset is an hour away, so the gap decides.
+    const late = state({ ...st, posts: [quotaFail('old', '2026-12-29T07:00:00Z')] });
+    const gap = gapHours('old', DEFAULT_PACING);
+    expect(nextUpload(late, ARTICLES, TODAY, new Date('2026-12-29T07:30:00Z'), DEFAULT_PACING))
+      .toMatchObject({ reason: 'waiting', at: new Date(Date.parse('2026-12-29T07:00:00Z') + gap * 3600_000).toISOString() });
+  });
+
+  it('the plan starts after the reset too', () => {
+    const st = state({ staged: [staged('old'), staged('mid')], approvals: [approved('old'), approved('mid')], posts: [quotaFail('old', '2026-12-28T15:00:00Z')] });
+    const plan = uploadPlan(st, ARTICLES, TODAY, new Date('2026-12-28T22:00:00Z'), DEFAULT_PACING);
+    expect(plan[0]).toEqual({ slug: 'old', at: '2026-12-29T08:05:00.000Z' });
   });
 });
 
