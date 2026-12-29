@@ -40,3 +40,22 @@ class PostImportsWithoutFilms(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class YouTubeIsLeftToTheScheduledUploads(unittest.TestCase):
+    """The site's hourly tick (/admin/uploads) paces YouTube a few hours apart within the daily quota; the daily poster
+    must not upload the backlog in one go, so it posts YouTube only when asked to by name."""
+
+    def setUp(self):
+        sys.path.insert(0, str(SCRIPTS))
+        import post
+        self.wanted = post.wanted
+
+    def test_skips_youtube_by_default(self):
+        self.assertFalse(self.wanted('youtube', None))
+        for ch in ('instagram_reel', 'instagram_carousel', 'x'):
+            self.assertTrue(self.wanted(ch, None))
+
+    def test_posts_youtube_when_named(self):
+        self.assertTrue(self.wanted('youtube', ['youtube']))
+        self.assertFalse(self.wanted('x', ['youtube']))
