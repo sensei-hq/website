@@ -82,6 +82,16 @@
         "svelte": "^5.57.3",
       },
     },
+    "packages/upload-timer": {
+      "name": "@site/upload-timer",
+      "version": "0.0.0",
+      "devDependencies": {
+        "@types/node": "^25.9.9",
+        "typescript": "^6.0.3",
+        "vitest": "^4.1.12",
+        "wrangler": "^4.152.0",
+      },
+    },
     "sites/com": {
       "name": "site-com",
       "version": "0.22.1",
@@ -457,6 +467,8 @@
     "@site/platform-detect": ["@site/platform-detect@workspace:packages/platform-detect"],
 
     "@site/ui": ["@site/ui@workspace:packages/ui"],
+
+    "@site/upload-timer": ["@site/upload-timer@workspace:packages/upload-timer"],
 
     "@speed-highlight/core": ["@speed-highlight/core@1.2.24", "", {}, "sha512-qeW2e1l78afw8VhRPfPQ1Gjj+KU5XFQ/OFV5ti6eTa9bruO7mJyZtA4vw0ofqmA3tKCkROE9xLk3VZoeRc98nw=="],
 

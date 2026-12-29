@@ -1,0 +1,10 @@
+{
+	// Hourly clock for the site's scheduled YouTube uploads; the secret matches the site's UPLOAD_TICK_SECRET.
+	"name": "sensei-upload-timer",
+	"main": "src/index.ts",
+	"compatibility_date": "2026-12-01",
+	"workers_dev": false,
+	"triggers": { "crons": ["23 * * * *"] },
+	"vars": { "TICK_URL": "https://sensei-hq.com/api/uploads/tick" },
+	"observability": { "enabled": true }
+}
