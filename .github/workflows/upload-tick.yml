@@ -1,6 +1,8 @@
 name: upload-tick
 
-# Scheduled YouTube uploads: every hour, ask the site to upload the next approved, due video if its slot has come
+# One scheduled-upload tick, by hand. The hourly clock is the Cloudflare Worker sensei-upload-timer
+# (packages/upload-timer): GitHub ran this schedule only a few times a day, and two clocks could upload a video twice.
+# The tick asks the site to upload the next approved, due video if its slot has come
 # (sites/com/src/routes/api/uploads/tick). The site keeps the schedule and the YouTube keys; /admin/uploads sets the
 # gap (4–6 hours by default) and approves the backlog. Nothing uploads while posting is paused in /admin.
 #
@@ -8,8 +10,6 @@ name: upload-tick
 # of the sensei-hq.com project (docs/posting.md, "Scheduled uploads").
 
 on:
-  schedule:
-    - cron: '23 * * * *'
   workflow_dispatch:
 
 concurrency:

@@ -186,15 +186,21 @@ upload quota (each upload spends most of a day's default quota). `/admin/uploads
   YouTube's daily quota is not counted as a failed attempt: the video stays first in line, and nothing is tried again
   until the quota resets (midnight Pacific) or one gap has passed, whichever is later.
 
-Every hour `.github/workflows/upload-tick.yml` calls `POST /api/uploads/tick`, which uploads the next video when its
+Every hour at :23 the Worker `sensei-upload-timer` (`packages/upload-timer`, a Cloudflare Cron Trigger) calls
+`POST /api/uploads/tick`, which uploads the next video when its
 slot has come, from the site's worker (the same upload as Publish in the catalog). The tick uploads only what you
 approved, in the schedule's order, and nothing while posting is paused. If a video uploads but its captions or
 thumbnail are refused (often the quota), it is recorded as posted with a warning and never uploaded twice. A restaged
 video (new content) goes again once approved; the same content never does.
 
-Setup, once: generate a secret (`openssl rand -hex 32`) and set it as the repository secret `UPLOAD_TICK_SECRET`
-(`gh secret set UPLOAD_TICK_SECRET`) and as the Pages secret of the same name on the sensei-hq.com project
-(`bunx wrangler pages secret put UPLOAD_TICK_SECRET --project-name website`). The site's YouTube keys
+GitHub's scheduled runs came only a few times a day, so the clock is the Worker; **Actions → upload-tick → Run
+workflow** still runs one tick by hand (never on a schedule, so two clocks cannot upload the same video twice).
+
+Setup, once: generate a secret (`openssl rand -hex 32`) and set the same value as the Worker secret
+(`cd packages/upload-timer && bunx wrangler secret put UPLOAD_TICK_SECRET`, after `bun run deploy` there), the
+repository secret `UPLOAD_TICK_SECRET` (`gh secret set UPLOAD_TICK_SECRET`) and the Pages secret of the same name on
+the sensei-hq.com project (`bunx wrangler pages secret put UPLOAD_TICK_SECRET --project-name website`; it applies from
+the next deployment). The Worker's logs (Cloudflare → Workers → sensei-upload-timer → Logs) show each tick's answer. The site's YouTube keys
 (`YT_CLIENT_ID`, `YT_CLIENT_SECRET`, `YT_REFRESH_TOKEN`) are the ones the catalog's Publish already uses.
 
 ## Making a piece on the Mac (emaki-cli)
