@@ -12,13 +12,15 @@ from pathlib import Path
 from site_paths import ARTICLES_INDEX as INDEX
 E = os.environ
 req = urllib.request.Request(E.get('ADMIN_ORIGIN', 'https://sensei-hq.com').rstrip('/') + '/api/admin/schedule',
-                             headers={'CF-Access-Client-Id': E['POSTER_CLIENT_ID'], 'CF-Access-Client-Secret': E['POSTER_CLIENT_SECRET']})
+                             headers={'CF-Access-Client-Id': E['POSTER_CLIENT_ID'], 'CF-Access-Client-Secret': E['POSTER_CLIENT_SECRET'],
+                                      # Cloudflare's edge refuses Python's default User-Agent (error 1010).
+                                      'User-Agent': 'sensei-hq-schedule-sync'})
 try:
     with urllib.request.urlopen(req, timeout=60) as r:
         changes = {c['slug']: c['publish_date'] for c in json.loads(r.read())['changes']}
 except urllib.error.HTTPError as err:
-    # Cloudflare Access answers an unknown service token with an HTML page; the site answers JSON {reason}.
-    by = 'Cloudflare Access' if 'json' not in (err.headers.get('content-type') or '') else 'the site'
+    # Cloudflare (its edge, or Access) answers with text or HTML; the site answers JSON {reason}.
+    by = 'Cloudflare' if 'json' not in (err.headers.get('content-type') or '') else 'the site'
     sys.exit(f"sync_schedule.py: {err.code} from {by}: {err.read()[:300].decode('utf-8', 'replace')}")
 if not changes:
     print('no changes to the posting order'); sys.exit(0)

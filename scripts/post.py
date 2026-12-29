@@ -31,7 +31,8 @@ class Failed(Exception):
 
 
 def http(method, url, body=None, headers=None, timeout=600):
-    req = urllib.request.Request(url, data=body, method=method, headers=headers or {})
+    # Cloudflare's edge refuses Python's default User-Agent (error 1010) before Access sees the service token.
+    req = urllib.request.Request(url, data=body, method=method, headers={'User-Agent': 'sensei-hq-poster', **(headers or {})})
     try:
         with urllib.request.urlopen(req, timeout=timeout) as r:
             return r.status, dict(r.headers), r.read()
