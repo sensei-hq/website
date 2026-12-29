@@ -236,6 +236,12 @@ def need(*names):
         sys.exit(f"post.py: missing {', '.join(missing)}; see docs/posting.md (steps 4 and 6)")
 
 
+def wanted(channel, only):
+    """Whether this run posts a channel. YouTube goes out from the site's scheduled uploads (/admin/uploads), paced
+    within the daily quota, so it is posted here only when --only names it."""
+    return channel in only if only else channel != 'youtube'
+
+
 def main():
     need('POSTER_CLIENT_ID', 'POSTER_CLIENT_SECRET')
     live = '--live' in sys.argv
@@ -245,7 +251,7 @@ def main():
     failures = 0
     for item in q['items']:
         ch = item['channel']
-        if only and ch not in only:
+        if not wanted(ch, only):
             continue
         try:
             media = fetch_media(item)
