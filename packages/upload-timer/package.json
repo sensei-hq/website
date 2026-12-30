@@ -1,0 +1,19 @@
+{
+	"name": "@site/upload-timer",
+	"private": true,
+	"license": "UNLICENSED",
+	"version": "0.0.0",
+	"type": "module",
+	"description": "A Cloudflare Worker whose Cron Trigger calls sensei-hq.com/api/uploads/tick every hour; GitHub's scheduled runs were too irregular to pace the uploads.",
+	"scripts": {
+		"check": "tsc --noEmit -p tsconfig.json",
+		"test:unit": "vitest run",
+		"deploy": "wrangler deploy"
+	},
+	"devDependencies": {
+		"@types/node": "^25.9.9",
+		"typescript": "^6.0.3",
+		"vitest": "^4.1.12",
+		"wrangler": "^4.152.0"
+	}
+}
