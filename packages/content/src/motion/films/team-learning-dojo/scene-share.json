@@ -1,0 +1,368 @@
+{
+  "components": [
+    {
+      "type": "board",
+      "id": "share-bg"
+    },
+    {
+      "type": "box",
+      "id": "share-prev",
+      "cls": "card",
+      "box": [
+        900,
+        170,
+        600,
+        600
+      ],
+      "children": [
+        {
+          "type": "text",
+          "id": "share-prev-title",
+          "tag": "h4",
+          "text": "PREVIEW · WHAT WOULD BE SHARED"
+        },
+        {
+          "type": "text",
+          "id": "share-rule",
+          "text": "Reuse the existing rate limiter; don’t add a second one."
+        },
+        {
+          "type": "box",
+          "id": "share-row-1",
+          "cls": "share-row",
+          "children": [
+            {
+              "type": "text",
+              "id": "share-row-1-k",
+              "tag": "b",
+              "text": "Code"
+            },
+            {
+              "type": "raw",
+              "id": "share-row-1-v",
+              "html": "<span>Not shared</span>"
+            }
+          ]
+        },
+        {
+          "type": "box",
+          "id": "share-row-2",
+          "cls": "share-row",
+          "children": [
+            {
+              "type": "text",
+              "id": "share-row-2-k",
+              "tag": "b",
+              "text": "Transcript"
+            },
+            {
+              "type": "raw",
+              "id": "share-row-2-v",
+              "html": "<span>Not shared</span>"
+            }
+          ]
+        },
+        {
+          "type": "box",
+          "id": "share-row-3",
+          "cls": "share-row",
+          "children": [
+            {
+              "type": "text",
+              "id": "share-row-3-k",
+              "tag": "b",
+              "text": "Repository"
+            },
+            {
+              "type": "raw",
+              "id": "share-row-3-v",
+              "html": "<span class=\"share-name\">acme/billing<s class=\"share-strike\"></s></span><em class=\"share-em\">anonymised</em>"
+            }
+          ]
+        },
+        {
+          "type": "box",
+          "id": "share-row-4",
+          "cls": "share-row",
+          "children": [
+            {
+              "type": "text",
+              "id": "share-row-4-k",
+              "tag": "b",
+              "text": "Evidence"
+            },
+            {
+              "type": "raw",
+              "id": "share-row-4-v",
+              "html": "<span>4 sessions, as counts</span>"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "share-btn",
+      "text": "Share",
+      "box": [
+        1270,
+        689,
+        134,
+        60
+      ],
+      "font": {
+        "family": "Inter",
+        "weight": 600,
+        "size": 26,
+        "wrap": false
+      },
+      "pad": [
+        14,
+        30
+      ]
+    },
+    {
+      "type": "text",
+      "id": "share-dojo",
+      "cls": "card",
+      "text": "Your dōjō",
+      "box": [
+        1580,
+        330,
+        240,
+        240
+      ]
+    },
+    {
+      "type": "wire",
+      "id": "share-fly",
+      "a": "share-btn@right",
+      "c": [
+        1500,
+        600
+      ],
+      "b": "share-dojo@left",
+      "color": "var(--jade)"
+    },
+    {
+      "type": "node",
+      "id": "share-team",
+      "kind": "ring",
+      "tone": "ok",
+      "size": 96,
+      "x": 1700,
+      "y": 400
+    },
+    {
+      "type": "svg",
+      "id": "share-ptr",
+      "body": "<g class=\"share-ptr-x\"><g class=\"share-ptr-y\"><g class=\"share-ptr\"><path d=\"M4 8 L4 62 L18 49 L30 74 L42 68 L30 44 L48 44 Z\" style=\"fill:var(--shade)\"/><path d=\"M0 0 L0 56 L14 43 L26 68 L38 62 L26 38 L44 38 Z\" style=\"fill:var(--second);stroke:var(--ground);stroke-width:4;stroke-linejoin:round\"/></g></g></g>"
+    },
+    {
+      "type": "head",
+      "id": "share-head",
+      "eyebrow": "Share what works",
+      "line": "Share it, on your terms.",
+      "sub": "A rule that works for you can go to your dōjō: previewed, anonymised, confirmed.",
+      "style": "left:110px;top:320px;width:680px",
+      "at": "ground"
+    }
+  ],
+  "tracks": [
+    {
+      "kind": "effect",
+      "effect": "push",
+      "target": ".cam",
+      "t0": 0,
+      "dur": 12,
+      "from": 1,
+      "to": 1.02
+    },
+    {
+      "kind": "effect",
+      "effect": "showHead",
+      "target": ".share-head",
+      "t0": -0.4
+    },
+    {
+      "kind": "effect",
+      "effect": "fade",
+      "target": ".share-prev",
+      "t0": 0.8
+    },
+    {
+      "kind": "effect",
+      "effect": "fade",
+      "target": ".share-row",
+      "t0": 1.8,
+      "count": 4,
+      "stagger": 0.6,
+      "d": 0.4,
+      "dy": 10
+    },
+    {
+      "kind": "tween",
+      "target": ".share-strike",
+      "prop": "transform",
+      "template": "scaleX({v})",
+      "from": 0,
+      "to": 1,
+      "t0": 3.6,
+      "t1": 4.1,
+      "easing": "eio",
+      "decimals": 3
+    },
+    {
+      "kind": "tween",
+      "target": ".share-em",
+      "prop": "opacity",
+      "from": 0,
+      "to": 1,
+      "t0": 4.1,
+      "t1": 4.4,
+      "easing": "eo"
+    },
+    {
+      "kind": "effect",
+      "effect": "fade",
+      "target": ".share-btn",
+      "t0": 5.0
+    },
+    {
+      "kind": "effect",
+      "effect": "fade",
+      "target": ".share-dojo",
+      "t0": 5.0
+    },
+    {
+      "kind": "tween",
+      "target": ".share-team",
+      "prop": "opacity",
+      "from": 0,
+      "to": 1,
+      "t0": 5.2,
+      "t1": 5.6,
+      "easing": "eo"
+    },
+    {
+      "kind": "tween",
+      "target": ".share-ptr-x",
+      "prop": "transform",
+      "template": "translateX({v}px)",
+      "from": 1620,
+      "to": 1360,
+      "t0": 5.8,
+      "t1": 7.0,
+      "easing": "eio",
+      "decimals": 1
+    },
+    {
+      "kind": "tween",
+      "target": ".share-ptr-y",
+      "prop": "transform",
+      "template": "translateY({v}px)",
+      "from": 860,
+      "to": 712,
+      "t0": 5.8,
+      "t1": 7.0,
+      "easing": "eio",
+      "decimals": 1
+    },
+    {
+      "kind": "tween",
+      "target": ".share-ptr-x",
+      "prop": "opacity",
+      "from": 0,
+      "to": 1,
+      "t0": 5.6,
+      "t1": 6.0,
+      "easing": "eo"
+    },
+    {
+      "kind": "tween",
+      "target": ".share-ptr-y",
+      "prop": "opacity",
+      "from": 1,
+      "to": 0,
+      "t0": 8.6,
+      "t1": 9.0,
+      "easing": "eo"
+    },
+    {
+      "kind": "effect",
+      "effect": "swap",
+      "target": ".share-btn",
+      "indices": [
+        0
+      ],
+      "at": 7.1,
+      "addClass": "share-press"
+    },
+    {
+      "kind": "effect",
+      "effect": "swap",
+      "target": ".share-btn",
+      "indices": [
+        0
+      ],
+      "at": 7.4,
+      "addClass": "share-released"
+    },
+    {
+      "kind": "effect",
+      "effect": "swap",
+      "target": ".share-btn",
+      "indices": [
+        0
+      ],
+      "at": 7.2,
+      "style": {
+        "background": "var(--jade)"
+      },
+      "base": {
+        "background": "var(--main)"
+      }
+    },
+    {
+      "kind": "effect",
+      "effect": "draw",
+      "target": ".share-fly",
+      "t0": 7.4,
+      "t1": 8.4
+    },
+    {
+      "kind": "effect",
+      "effect": "swap",
+      "target": ".share-dojo",
+      "indices": [
+        0
+      ],
+      "at": 8.4,
+      "style": {
+        "borderStyle": "solid",
+        "borderColor": "var(--jade)"
+      },
+      "base": {
+        "borderStyle": "dashed",
+        "borderColor": "var(--hair)"
+      }
+    }
+  ],
+  "css": ".share-prev { padding:24px 30px; border-color:var(--main); border-width:3px; box-shadow:0 16px 34px rgba(0,0,0,.09) }.share-prev h4 { margin:0 0 14px; font-size:24px; font-weight:600; letter-spacing:0.1em; color:var(--mute) } .share-rule { font-family:var(--display); font-size:36px; line-height:1.2; margin:0 0 20px }.share-row { display:flex; gap:14px; align-items:center; padding:12px 0; border-top:2px solid var(--hair); font-size:25px } .share-row b { flex:none; width:170px; font-weight:600 }.share-row span { position:relative; white-space:nowrap } .share-row span s { position:absolute; left:-4px; right:-4px; top:50%; height:4px; background:var(--accent); transform-origin:0 50% }.share-row em { font-style:normal; color:var(--jade); font-weight:600; margin-left:8px }.share-btn { border-radius:999px; background:var(--main); color:var(--ground); text-align:center }.share-press:not(.share-released) { scale:0.94 }.share-dojo { padding:150px 16px 0; text-align:center; font-size:28px; font-weight:600; border-style:dashed; border-width:3px }",
+  "portrait": {
+    "hoist": [
+      ".share-head"
+    ],
+    "frame": [
+      640,
+      1000
+    ],
+    "crop": [
+      880,
+      150,
+      960,
+      640
+    ],
+    "css": ".share-head{left:70px!important;top:150px!important;width:940px!important}"
+  }
+}
