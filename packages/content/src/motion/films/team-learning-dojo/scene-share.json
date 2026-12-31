@@ -106,9 +106,9 @@
       "text": "Share",
       "box": [
         1270,
-        690,
-        122,
-        58
+        689,
+        134,
+        60
       ],
       "font": {
         "family": "Inter",
@@ -136,10 +136,7 @@
     {
       "type": "wire",
       "id": "share-fly",
-      "a": [
-        1404,
-        720
-      ],
+      "a": "share-btn@right",
       "c": [
         1500,
         600
