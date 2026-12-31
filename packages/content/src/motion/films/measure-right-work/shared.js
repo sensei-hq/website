@@ -92,7 +92,9 @@ W.portrait = function (kit, spec) {
   [...ground.children].forEach((el) => { if (!lifted.includes(el)) inner.appendChild(el); });
   const [fy, fh] = spec.frame;
   const [cx, cy, cw, ch] = spec.crop;
-  const s = Math.min(PW / cw, fh / ch);
+  // Mirror emaki 0.15's portraitTransform: a width-limited crop keeps a 48 px gutter, so the .js twins frame
+  // exactly like the JSON scenes do (motion-parity compares content, not the intentional reframing).
+  const s = Math.min((PW - 96) / cw, fh / ch);
   const frame = document.createElement('div');
   frame.className = 'pt-frame';
   frame.style.cssText = 'position:absolute;left:0;top:' + fy + 'px;width:' + PW + 'px;height:' + fh + 'px;overflow:hidden';
